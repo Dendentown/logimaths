@@ -177,6 +177,8 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
 #btnAct:hover{border-color:var(--accent);box-shadow:0 0 12px rgba(255,201,77,.25)}
 #actTitre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #btnAct .chev{color:var(--accent);font-size:13px;margin-left:2px}
+.tag svg{width:68%;height:68%;fill:none;stroke:#101a36;stroke-width:2.4;stroke-linecap:round}
+.tag svg .p{fill:#101a36;stroke:none}
 .tag{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:15px;color:#101a36;background:var(--c)}
 #menuAct{position:fixed;inset:0;background:rgba(5,10,25,.8);display:none;align-items:flex-start;justify-content:center;z-index:110;padding:16px;overflow:auto}
 #menuAct.ouvert{display:flex}
@@ -186,16 +188,15 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
 #menuAct h2{margin:0;font-size:22px;letter-spacing:.5px}
 #menuAct h2::first-letter{color:var(--accent)}
 .theme{margin-top:14px}
+.theme h3 .tag{width:34px;height:34px}
 .theme h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--c)}
 .theme h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c),transparent);opacity:.5}
 .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .tuile{position:relative;text-align:left;background:var(--block);color:var(--txt);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:14px;padding:11px 13px 11px 16px;cursor:pointer;font:inherit;overflow:hidden;transition:transform .12s,border-color .12s,box-shadow .12s}
 .tuile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .tuile:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}
-.tuile b{display:block;font-size:15px;margin-bottom:4px}
-.tuile small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:12px;line-height:1.3}
+.tuile b{display:block;font-size:15px}
 .tuile.actuelle{background:#fff;color:#101a36;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.55)}
-.tuile.actuelle small{color:#41507a}
 .tuile .etat{display:block;margin-bottom:3px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--c)}
 .tuile.actuelle .etat{color:#101a36}
 /* ---------- téléphone en portrait : blocs en haut, vérifications en bas ---------- */
@@ -1837,9 +1838,10 @@ document.addEventListener("contextmenu", e => { if (e.target.closest && e.target
 document.addEventListener("selectstart", e => { if (e.target.closest && e.target.closest("#palette,#ws,#nombres")) e.preventDefault(); });
 // menu rangé par thèmes ; en géométrie : Théorème de Pythagore 1, 2, 3 puis Réciproque et contraposée 1, 2
 const THEMES = [
-  { nom: "Arithmétique", icone: "÷", c: "#ffc94d" },
-  { nom: "Algèbre",      icone: "x", c: "#3fc1a5" },
-  { nom: "Géométrie",    icone: "△", c: "#5fa8ff" }
+  // icônes dessinées en SVG (trait sombre sur la pastille de couleur du thème)
+  { nom: "Arithmétique", c: "#ffc94d", icone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="2.1" class="p"/><path d="M4.5 12h15"/><circle cx="12" cy="18.4" r="2.1" class="p"/></svg>' },
+  { nom: "Algèbre",      c: "#3fc1a5", icone: '<svg viewBox="0 0 24 24"><path d="M6 6.5c2.6-1.6 4 .2 5 3.3l2 4.6c1 3.1 2.4 4.9 5 3.3"/><path d="M17.5 6.2c-3 .4-6.5 6-8.3 9.6-.9 1.8-2.2 2.4-3.7 1.8"/></svg>' },
+  { nom: "Géométrie",    c: "#5fa8ff", icone: '<svg viewBox="0 0 24 24"><path d="M5 19.5V4.5l14 15z" stroke-linejoin="round"/><path d="M5 15.5h4v4" stroke-width="1.6"/><circle cx="5" cy="4.5" r="1.7" class="p"/><circle cx="19" cy="19.5" r="1.7" class="p"/><circle cx="5" cy="19.5" r="1.7" class="p"/></svg>' }
 ];
 const themeDe = a => THEMES.find(t => t.nom === a.theme) || THEMES[0];
 THEMES.forEach(th => {
@@ -1851,11 +1853,8 @@ THEMES.forEach(th => {
 });
 function majBoutonAct(){
   const th = themeDe(act), tg = $("#actTag");
-  tg.textContent = th.icone; tg.style.setProperty("--c", th.c); tg.title = th.nom;
+  tg.innerHTML = th.icone; tg.style.setProperty("--c", th.c); tg.title = th.nom;
   $("#actTitre").textContent = act.titre;
-}
-function commencee(a){
-  try { const d = JSON.parse(localStorage.getItem("logimaths-" + a.id)); return d && d.blocks && d.blocks.length > 1; } catch(e){ return false; }
 }
 function ouvrirMenuAct(){
   const L = $("#menuListe"); L.innerHTML = "";
@@ -1865,11 +1864,8 @@ function ouvrirMenuAct(){
     sec.innerHTML = `<h3><span class="tag" style="--c:${th.c}">${th.icone}</span>${th.nom}</h3><div class="tuiles"></div>`;
     th.activites.forEach(([a, i]) => {
       const t = document.createElement("button"); t.className = "tuile" + (a === act ? " actuelle" : "");
-      const tmp = document.createElement("div"); tmp.innerHTML = a.consigne;
-      t.innerHTML = `${a === act ? '<span class="etat">▶ en cours</span>' : commencee(a) ? '<span class="etat">✎ commencée</span>' : ""}<b></b><small></small>`;
-      // la consigne sans le début commun « Fais un logigramme qui permet de… »
-      const c = tmp.textContent.replace(/^Fais un logigramme qui permet (de |d')/, "");
-      t.querySelector("b").textContent = a.titre; t.querySelector("small").textContent = c.charAt(0).toUpperCase() + c.slice(1);
+      t.innerHTML = `${a === act ? '<span class="etat">▶ en cours</span>' : ""}<b></b>`;
+      t.querySelector("b").textContent = a.titre;
       t.onclick = () => { fermerMenuAct(); if (a !== act){ $("#choixAct").value = i; $("#choixAct").dispatchEvent(new Event("change")); } };
       sec.querySelector(".tuiles").appendChild(t);
     });
