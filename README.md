@@ -23,10 +23,11 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « n est un multiple de 3 », « n n'est pas un multiple de 3 »
 
 ### Multiple de 3 (version 2)
-- Entrée : `n = [   ]` (n ne change jamais), avec la variable k affichée à côté
-- Actions : « k prend la valeur n », « k prend la valeur de la somme de ses chiffres » (le calcul s'affiche à côté du bloc en clignotant)
-- Conditions : « k ≥ 10 », « k = 3 », « k = 6 », « k = 9 »
+- Avec une boucle et une seule variable k. Entrée : `n = [   ]` (n ne change jamais), avec k affiché à côté, et l'historique de ses valeurs (k = 4539 → 21 → 3)
+- Actions : « k prend la valeur n », « k prend la valeur de la somme des chiffres de k » (la somme se construit chiffre par chiffre ; les chiffres de k clignotent dans la bulle et dans le Début)
+- Conditions : « Est-ce que k = 3, k = 6 ou k = 9 ? » (bulle : « 21 ≠ 3, 21 ≠ 6 et 21 ≠ 9 » ou « 3 = 3 / k = 3 »), « Est-ce que k < 10 ? »
 - Fin : « n est un multiple de 3 », « n n'est pas un multiple de 3 »
+- Idée : à chaque tour, k est remplacé par la somme de ses chiffres (4539 → 21 → 3) ; on s'arrête dès que k vaut 3, 6 ou 9 (multiple), ou dès que k < 10 sans être 3, 6 ou 9 (pas multiple).
 
 ### Multiple de 7
 - Entrée : `n = [   ]` (n ne change jamais)

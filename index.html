@@ -58,6 +58,8 @@ main{flex:1;display:flex;min-height:0}
 .pal.cond .face .formule{font-size:11.5px}
 .valcond{font-size:16px;font-weight:800;white-space:nowrap}
 .bulle-cond{padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.var{white-space:nowrap}
+.var .hist{opacity:.6;font-weight:400}
 .var.flash{animation:flashLigne var(--dflash) ease-out}
 .unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
 svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
@@ -456,23 +458,30 @@ const ACTIVITES = [
   {
     id: "multiple3",
     theme: "Arithmétique", titre: "Multiple de 3 (version 2)",
-    consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 3.",
-    largeurDepart: 290,
-    // n ne change jamais ; k sert au calcul (somme des chiffres)
+    consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 3, en remplaçant k par la somme de ses chiffres tant qu'il le faut.",
+    largeurDepart: 470,
+    // n ne change jamais ; k reçoit n, puis la somme de ses chiffres à chaque tour de boucle
     variables: ["k"],
+    historique: true,
     etatInitial: n => ({ n }),
     conditions: [
-      { key: "q10", texte: "Est-ce que k ≥ 10\u00a0?", test: e => e.k == null ? null : e.k >= 10, valeurs: e => e.k == null ? null : `${e.k} ${e.k >= 10 ? "≥" : "<"} 10` },
-      { key: "q3", texte: "Est-ce que k = 3\u00a0?", test: e => e.k == null ? null : e.k === 3, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 3 ? "=" : "≠"} 3` },
-      { key: "q6", texte: "Est-ce que k = 6\u00a0?", test: e => e.k == null ? null : e.k === 6, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 6 ? "=" : "≠"} 6` },
-      { key: "q9", texte: "Est-ce que k = 9\u00a0?", test: e => e.k == null ? null : e.k === 9, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 9 ? "=" : "≠"} 9` }
+      { key: "q369", texte: "Est-ce que k = 3, k = 6 ou k = 9\u00a0?", sansFormule: true,
+        test: e => e.k == null ? null : [3, 6, 9].includes(e.k),
+        valeurs: e => e.k == null ? null : ([3, 6, 9].includes(e.k) ? [`${e.k} = ${e.k}`, `k = ${e.k}`] : [`${e.k} ≠ 3, ${e.k} ≠ 6 et ${e.k} ≠ 9`]),
+        rappel: e => [String(e.k)] },
+      { key: "q10", texte: "Est-ce que k < 10\u00a0?", test: e => e.k == null ? null : e.k < 10, valeurs: e => e.k == null ? null : `${e.k} ${e.k < 10 ? "<" : "≥"} 10` }
     ],
     actions: [
       { key: "qn", texte: "k prend la valeur n", f: e => ({ ...e, k: e.n }) },
-      // le calcul de la somme des chiffres s'affiche à côté du bloc, en clignotant
-      { key: "qsomme", texte: "k prend la valeur de la somme de ses chiffres",
+      // la somme se construit chiffre par chiffre : chaque chiffre de k clignote dans la bulle et dans le Début
+      { key: "qsomme", texte: "k prend la valeur de la somme des chiffres de k",
         f: e => e.k == null ? null : ({ ...e, k: sommeChiffres(e.k) }),
-        detail: (n, e) => [`k = ${String(e.k).split("").join(" + ")}`, `= ${sommeChiffres(e.k)}`] }
+        detail: (n, e) => {
+          const ch = String(e.k).split(""), L = [];
+          ch.forEach((c, k) => L.push({ texte: "k = " + ch.slice(0, k).join(" + ") + (k ? " + " : "") + `<span class="unite clignote">${c}</span>`, chiffre: k, variable: "k" }));
+          if (ch.length > 1) L.push("= " + sommeChiffres(e.k));
+          return L;
+        } }
     ],
     sorties: [
       { key: "oui", texte: "n est un multiple de 3" },
@@ -480,9 +489,8 @@ const ACTIVITES = [
     ],
     attendu: n => (n % 3 === 0 ? "oui" : "non"),
     bilan: (n, e) => { const ch = [n]; while (ch[ch.length - 1] >= 10) ch.push(sommeChiffres(ch[ch.length - 1])); return ch.length > 1 ? `Sommes des chiffres : ${ch.join(" → ")}.` : ""; },
-    // chemins : sans tour de boucle (k = 3, 6, 9 ou autre) puis avec des tours de boucle (k = 3, 6, 9 ou autre)
-    // + chemins qui manquaient : 1 tour puis k = 9 (18) ou autre (22) ; 2 tours puis k = 3 (39) ou k = 6 (69)
-    nombres: [3, 6, 9, 7, 12, 15, 99, 58, 18, 22, 39, 69]
+    // chemins : sans tour (3, 7), un tour (12, 15, 18, 22), deux tours (4539, 99, 69, 58)
+    nombres: [3, 7, 12, 15, 18, 22, 4539, 99, 69, 58]
   },
   {
     id: "multiple7-i",
@@ -869,7 +877,7 @@ const SOLUTIONS = {
   "multiple10": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:400,y:200,key:"u0"},{id:3,type:"out",x:300,y:480,key:"oui"},{id:4,type:"out",x:640,y:480,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:3},{from:2,port:"non",to:4}] },
   "multiple5": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"u0"},{id:3,type:"cond",x:760,y:200,key:"u5"},{id:4,type:"out",x:530,y:500,key:"oui"},{id:5,type:"out",x:1000,y:500,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:4},{from:2,port:"non",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
   "multiple3-v1": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"somme"},{id:3,type:"cond",x:400,y:380,key:"s3"},{id:4,type:"out",x:300,y:680,key:"oui"},{id:5,type:"out",x:640,y:680,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
-  "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q10"},{id:4,type:"act",x:320,y:640,key:"qsomme"},{id:5,type:"cond",x:640,y:820,key:"q3"},{id:6,type:"cond",x:1020,y:820,key:"q6"},{id:7,type:"cond",x:1400,y:820,key:"q9"},{id:8,type:"out",x:1020,y:1110,key:"oui"},{id:9,type:"out",x:1640,y:1110,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:8},{from:5,port:"non",to:6},{from:6,port:"oui",to:8},{from:6,port:"non",to:7},{from:7,port:"oui",to:8},{from:7,port:"non",to:9}] },
+  "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q369"},{id:4,type:"out",x:400,y:680,key:"oui"},{id:5,type:"cond",x:860,y:640,key:"q10"},{id:6,type:"out",x:860,y:940,key:"non"},{id:7,type:"act",x:1320,y:900,key:"qsomme"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7},{from:7,port:"next",to:3}] },
   "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
@@ -1005,7 +1013,7 @@ function etatInitial(){
 }
 function sauver(){
   // on n'enregistre pas les lumières du dernier test
-  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash"];
+  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist"];
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
 }
 function charger(){
@@ -1181,7 +1189,12 @@ function texteBloc(b){
     if (act.variables){
       const vars = act.variables.map(x => {
         const val = b.cur ? b.cur[x] : undefined;
-        return `<span class="var${val != null ? " change" : ""}${(b.varFlash || []).includes(x) ? " flash" : ""}">${x} = ${val != null ? val : "?"}</span>`;
+        let txt = val != null ? String(val) : "?";
+        // un chiffre de la variable qui clignote (calcul de la somme de ses chiffres)
+        if (val != null && b.chiffreFlash != null && b.chiffreVar === x){ let k = -1; txt = [...txt].map(c => /\d/.test(c) && ++k === b.chiffreFlash ? `<span class="unite clignote">${c}</span>` : c).join(""); }
+        // les valeurs précédentes de la variable (k : 4539 → 21 → 3)
+        const h = act.historique && b.hist && b.hist[x] && b.hist[x].length ? `<span class="hist">${b.hist[x].join(" → ")} →</span> ` : "";
+        return `<span class="var${val != null ? " change" : ""}${(b.varFlash || []).includes(x) ? " flash" : ""}">${x} = ${h}${txt}</span>`;
       }).join("");
       return `${act.entree || "n ="} <span class="slot${i != null ? " plein" : ""}">${i != null ? aff(act.nombres[i]) : ""}</span>${vars}`;
     }
@@ -1286,6 +1299,11 @@ function cheminFleche(x1, y1, dir, x2, y2, a, t){
       const s = yt < y1 ? -1 : 1;
       return `M${x1} ${y1} Q${xa} ${y1} ${xa} ${y1 + s*r} L${xa} ${yt - s*r} Q${xa} ${yt} ${xa + r} ${yt} L${x2 - r} ${yt} Q${x2} ${yt} ${x2} ${yt + r} L${x2} ${y2}`;
     }
+  }
+  if (y2 < y1 - 20 && dir[1] === 1 && a.x > t.x + DIM[t.type].w){
+    // boucle qui revient d'un bloc placé à droite : on fait le tour par la droite, en angles arrondis
+    const r = 30, yb = y1 + 45, xs = a.x + DIM[a.type].w + 50, yt = y2 - 70;
+    return `M${x1} ${y1} L${x1} ${yb - r} Q${x1} ${yb} ${x1 + r} ${yb} L${xs - r} ${yb} Q${xs} ${yb} ${xs} ${yb - r} L${xs} ${yt + r} Q${xs} ${yt} ${xs - r} ${yt} L${x2 + r} ${yt} Q${x2} ${yt} ${x2} ${yt + r} L${x2} ${y2}`;
   }
   if (y2 < y1 - 20 && dir[1] === 1){
     // boucle : on passe à gauche, en laissant la place à la bulle de calcul du bloc
@@ -1665,7 +1683,7 @@ function majEtats(){
       const sl = el.querySelector(".slot"), txt = sl ? sl.textContent : "";
       if (txt) sl.innerHTML = txt.slice(0, -1) + `<span class="unite clignote">${txt.slice(-1)}</span>`;
     }
-    if (b.type === "start" && b.chiffreFlash != null){
+    if (b.type === "start" && b.chiffreFlash != null && !b.chiffreVar){
       // le k-ième chiffre de n clignote (les espaces des milliers ne comptent pas)
       const sl = el.querySelector(".slot");
       if (sl){ let k = -1; sl.innerHTML = [...sl.textContent].map(c => /\d/.test(c) && ++k === b.chiffreFlash ? `<span class="unite clignote">${c}</span>` : c).join(""); }
@@ -1678,7 +1696,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; });
   links.forEach(l => delete l.lit);
 }
 
@@ -1737,19 +1755,20 @@ async function executer(i, vitesse, token){
           if (typeof l === "object"){
             // ligne qui grandit : elle remplace la précédente ; seul le chiffre ajouté clignote, ici et dans le Début
             if (cur.bulleChiffre) cur.bulle.pop();
-            cur.bulle.push(l.texte); cur.bulleChiffre = true; delete cur.bulleNew; start.chiffreFlash = l.chiffre; majEtats();
+            cur.bulle.push(l.texte); cur.bulleChiffre = true; delete cur.bulleNew; start.chiffreFlash = l.chiffre; start.chiffreVar = l.variable; majEtats();
             await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
             continue;
           }
           if (cur.bulleChiffre) cur.bulle = cur.bulle.map(x => x.replace(/<span class="unite clignote">(\d)<\/span>/, "$1"));
-          delete cur.bulleChiffre; delete start.chiffreFlash;
+          delete cur.bulleChiffre; delete start.chiffreFlash; delete start.chiffreVar;
           cur.bulle.push(l); cur.bulleNew = cur.bulle.length - 1; majEtats();
           await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
         }
         // à la fin, la ligne n'a plus de chiffre qui clignote
         if (cur.bulleChiffre) cur.bulle = cur.bulle.map(x => x.replace(/<span class="unite clignote">(\d)<\/span>/, "$1"));
-        delete cur.bulleNew; delete cur.bulleChiffre; delete start.chiffreFlash; majEtats();
+        delete cur.bulleNew; delete cur.bulleChiffre; delete start.chiffreFlash; delete start.chiffreVar; majEtats();
       }
+      if (act.historique && act.variables) act.variables.forEach(x => { if (avant[x] != null && avant[x] !== v[x]) (start.hist = start.hist || {}, start.hist[x] = start.hist[x] || []).push(avant[x]); });
       if (!act.etatInitial || act.variables) start.cur = v;
       majEtats(); await attendre(delai(cur)/2);
       if (token !== runToken) return null;
@@ -1815,7 +1834,7 @@ async function executer(i, vitesse, token){
         }
         // 2e ligne : la condition écrite avec les lettres et le signe obtenu (ex. « BC² ≠ AB² + AC² »)
         const f = formuleDe(c.texte), signe = (/\s([=≠<>≥≤])\s/.exec(lignes[0]) || [])[1];
-        if (f && signe){
+        if (f && signe && !c.sansFormule){
           cur.valLignes = [lignes[0], f.replace(/\s[=≠<>≥≤]\s/, ` ${signe} `)]; majEtats();
           await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
         }
