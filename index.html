@@ -172,12 +172,40 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
 #bravo{position:fixed;inset:0;background:rgba(5,10,25,.75);display:none;align-items:center;justify-content:center;z-index:100}
 #bravo .carte{background:var(--panel);border:3px solid var(--ok);border-radius:16px;padding:28px 34px;text-align:center;max-width:420px}
 #bravo h2{margin:0 0 8px;color:var(--ok);font-size:28px}
+/* ---------- menu des activités ---------- */
+#btnAct{display:flex;align-items:center;gap:9px;max-width:420px;padding:6px 12px 6px 6px;border-radius:999px;border-width:2px;font-weight:700}
+#btnAct:hover{border-color:var(--accent);box-shadow:0 0 12px rgba(255,201,77,.25)}
+#actTitre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#btnAct .chev{color:var(--accent);font-size:13px;margin-left:2px}
+.tag{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:15px;color:#101a36;background:var(--c)}
+#menuAct{position:fixed;inset:0;background:rgba(5,10,25,.8);display:none;align-items:flex-start;justify-content:center;z-index:110;padding:16px;overflow:auto}
+#menuAct.ouvert{display:flex}
+#menuAct .carte{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 20px 20px;max-width:900px;width:100%;margin:auto 0;
+  background-image:radial-gradient(var(--grid) 1.4px,transparent 1.4px);background-size:22px 22px}
+#menuAct .tete{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+#menuAct h2{margin:0;font-size:22px;letter-spacing:.5px}
+#menuAct h2::first-letter{color:var(--accent)}
+.theme{margin-top:14px}
+.theme h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--c)}
+.theme h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c),transparent);opacity:.5}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tuile{position:relative;text-align:left;background:var(--block);color:var(--txt);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:14px;padding:11px 13px 11px 16px;cursor:pointer;font:inherit;overflow:hidden;transition:transform .12s,border-color .12s,box-shadow .12s}
+.tuile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.tuile:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.tuile b{display:block;font-size:15px;margin-bottom:4px}
+.tuile small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:12px;line-height:1.3}
+.tuile.actuelle{background:#fff;color:#101a36;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.55)}
+.tuile.actuelle small{color:#41507a}
+.tuile .etat{display:block;margin-bottom:3px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--c)}
+.tuile.actuelle .etat{color:#101a36}
 /* ---------- téléphone en portrait : blocs en haut, vérifications en bas ---------- */
 @media (max-width:760px) and (orientation:portrait){
   header{gap:6px 10px;padding:6px 10px}
   h1{font-size:19px}
-  header > div:has(select){flex:1;min-width:0}
-  #choixAct{width:100%;font-size:13px;padding:5px 6px}
+  #boiteAct{flex:1;min-width:0}
+  #btnAct{width:100%;max-width:none;font-size:13px;padding:4px 10px 4px 4px}
+  .tag{width:24px;height:24px;font-size:13px}
+  .tuiles{grid-template-columns:1fr 1fr}
   #btnVider,#btnPlein{padding:5px 9px}
   #btnVider .txt,#btnPlein .txt{display:none}
   #consigne{order:5;flex-basis:100%;min-width:0;font-size:12.5px;line-height:1.3;
@@ -206,7 +234,8 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
 @media (max-height:500px) and (orientation:landscape){
   header{padding:4px 10px;gap:8px;flex-wrap:nowrap}
   h1{font-size:17px}
-  #choixAct{font-size:12px;padding:4px 6px;max-width:240px}
+  #btnAct{font-size:12px;padding:3px 10px 3px 3px;max-width:260px}
+  .tag{width:22px;height:22px;font-size:12px}
   #consigne{flex:1;min-width:0;font-size:11.5px;line-height:1.25;cursor:pointer;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #consigne.ouvert{-webkit-line-clamp:unset;display:block}
@@ -262,13 +291,21 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
 <body>
 <header>
   <h1>Logi<b>maths</b></h1>
-  <div>
-    <select id="choixAct" class="btn"></select>
+  <div id="boiteAct">
+    <button class="btn" id="btnAct" title="Choisir une activité"><span id="actTag" class="tag"></span><span id="actTitre"></span><span class="chev">▾</span></button>
+    <select id="choixAct" hidden></select>
   </div>
   <div id="consigne"></div>
   <button class="btn" id="btnPlein" title="Plein écran">⛶<span class="txt"> Plein écran</span></button>
   <button class="btn" id="btnVider" title="Effacer le logigramme">🗑<span class="txt"> Tout effacer</span></button>
 </header>
+
+<div id="menuAct">
+  <div class="carte">
+    <div class="tete"><h2>Choisis une activité</h2><button class="btn" id="menuFermer" title="Fermer">✕</button></div>
+    <div id="menuListe"></div>
+  </div>
+</div>
 
 <main>
   <aside id="palette"></aside>
@@ -953,6 +990,7 @@ function charger(){
 function chargerActivite(i){
   act = ACTIVITES[i];
   $("#consigne").innerHTML = act.consigne;
+  if (typeof majBoutonAct === "function") majBoutonAct();
   const pal = $("#palette");
   pal.innerHTML = "<h3>Début</h3>";
   pal.appendChild(itemPalette("start", "debut", `${act.entree || "n ="} <span class="minislot"></span>`));
@@ -1798,13 +1836,52 @@ document.addEventListener("pointerdown", e => { if (blocChoisi != null && !(e.ta
 document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("#ws")) e.preventDefault(); });
 document.addEventListener("selectstart", e => { if (e.target.closest && e.target.closest("#palette,#ws,#nombres")) e.preventDefault(); });
 // menu rangé par thèmes ; en géométrie : Théorème de Pythagore 1, 2, 3 puis Réciproque et contraposée 1, 2
-["Arithmétique", "Algèbre", "Géométrie"].forEach(th => {
-  const g = document.createElement("optgroup"); g.label = th;
-  ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th)
-    .sort(([a], [b]) => th === "Arithmétique" ? 0 : (/^Théorème/.test(b.titre) - /^Théorème/.test(a.titre)) || a.titre.localeCompare(b.titre, "fr", { numeric: true }))
-    .forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
+const THEMES = [
+  { nom: "Arithmétique", icone: "÷", c: "#ffc94d" },
+  { nom: "Algèbre",      icone: "x", c: "#3fc1a5" },
+  { nom: "Géométrie",    icone: "△", c: "#5fa8ff" }
+];
+const themeDe = a => THEMES.find(t => t.nom === a.theme) || THEMES[0];
+THEMES.forEach(th => {
+  const g = document.createElement("optgroup"); g.label = th.nom;
+  th.activites = ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th.nom)
+    .sort(([a], [b]) => th.nom === "Arithmétique" ? 0 : (/^Théorème/.test(b.titre) - /^Théorème/.test(a.titre)) || a.titre.localeCompare(b.titre, "fr", { numeric: true }));
+  th.activites.forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
   $("#choixAct").appendChild(g);
 });
+function majBoutonAct(){
+  const th = themeDe(act), tg = $("#actTag");
+  tg.textContent = th.icone; tg.style.setProperty("--c", th.c); tg.title = th.nom;
+  $("#actTitre").textContent = act.titre;
+}
+function commencee(a){
+  try { const d = JSON.parse(localStorage.getItem("logimaths-" + a.id)); return d && d.blocks && d.blocks.length > 1; } catch(e){ return false; }
+}
+function ouvrirMenuAct(){
+  const L = $("#menuListe"); L.innerHTML = "";
+  THEMES.forEach(th => {
+    if (!th.activites.length) return;
+    const sec = document.createElement("section"); sec.className = "theme"; sec.style.setProperty("--c", th.c);
+    sec.innerHTML = `<h3><span class="tag" style="--c:${th.c}">${th.icone}</span>${th.nom}</h3><div class="tuiles"></div>`;
+    th.activites.forEach(([a, i]) => {
+      const t = document.createElement("button"); t.className = "tuile" + (a === act ? " actuelle" : "");
+      const tmp = document.createElement("div"); tmp.innerHTML = a.consigne;
+      t.innerHTML = `${a === act ? '<span class="etat">▶ en cours</span>' : commencee(a) ? '<span class="etat">✎ commencée</span>' : ""}<b></b><small></small>`;
+      // la consigne sans le début commun « Fais un logigramme qui permet de… »
+      const c = tmp.textContent.replace(/^Fais un logigramme qui permet (de |d')/, "");
+      t.querySelector("b").textContent = a.titre; t.querySelector("small").textContent = c.charAt(0).toUpperCase() + c.slice(1);
+      t.onclick = () => { fermerMenuAct(); if (a !== act){ $("#choixAct").value = i; $("#choixAct").dispatchEvent(new Event("change")); } };
+      sec.querySelector(".tuiles").appendChild(t);
+    });
+    L.appendChild(sec);
+  });
+  $("#menuAct").classList.add("ouvert");
+}
+function fermerMenuAct(){ $("#menuAct").classList.remove("ouvert"); }
+$("#btnAct").onclick = ouvrirMenuAct;
+$("#menuFermer").onclick = fermerMenuAct;
+$("#menuAct").addEventListener("pointerdown", e => { if (e.target.id === "menuAct") fermerMenuAct(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fermerMenuAct(); });
 $("#choixAct").onchange = e => { stopRun(); selPort = null; chargerActivite(+e.target.value); };
 $("#btnTous").onclick = testerTous;
 $("#btnLancer").onclick = lancer;

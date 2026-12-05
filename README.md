@@ -85,6 +85,7 @@ Dans les corrigés, les conditions qui se ressemblent sont alignées sur une mê
 Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.
 
 ## Comment jouer
+- Le bouton en haut (avec le titre de l'activité) ouvre le menu des activités, rangées par thèmes. L'activité en cours est en blanc, celles où un logigramme a déjà été commencé sont marquées « ✎ commencée ».
 - Glisser un bloc de la palette dans la zone (ou le toucher).
 - Toucher un point jaune ● (sortie d'un bloc, « Oui » / « Non »), puis toucher le bloc d'arrivée pour tracer une flèche.
 - Toucher une flèche pour l'effacer, × pour supprimer un bloc.
