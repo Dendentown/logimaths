@@ -66,7 +66,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Réciproque et contraposée de Pythagore 2
 - Entrée : figure cotée du triangle ABC.
-- Conditions : « AB / AC / BC est le plus grand côté », « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
+- Conditions : « [AB] / [AC] / [BC] est le plus grand côté », « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
 - Actions : « On calcule AB² », « On calcule AC² », « On calcule BC² », « On calcule AB² + AC² », « On calcule AB² + BC² », « On calcule AC² + BC² » — le détail du calcul s'affiche à côté du bloc, ligne par ligne en clignotant.
 - Fin : « ABC est rectangle en A / en B / en C », « ABC n'est pas rectangle », « C'est absurde »
 - Bonne fin mais égalité du plus grand côté non testée, ou calculs non faits avant ce test : la réponse n'est pas fausse, il manque une étape dans le raisonnement (orange).

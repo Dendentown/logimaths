@@ -490,9 +490,9 @@ const ACTIVITES = [
     etatInitial: t => ({ t, calc: [] }),
     suiviTests: true,   // la machine retient quelles conditions ont été testées, et avec quels calculs déjà faits
     conditions: [
-      { key: "gAB", texte: "Est-ce que AB est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AB", cote: "AB" },
-      { key: "gAC", texte: "Est-ce que AC est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AC", cote: "AC" },
-      { key: "gBC", texte: "Est-ce que BC est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "BC", cote: "BC" },
+      { key: "gAB", texte: "Est-ce que [AB] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AB", cote: "AB" },
+      { key: "gAC", texte: "Est-ce que [AC] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AC", cote: "AC" },
+      { key: "gBC", texte: "Est-ce que [BC] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "BC", cote: "BC" },
       // « lie » : blocs de calcul qui clignotent quand on teste cette égalité
       { key: "egalA", texte: "Est-ce que BC² = AB² + AC²\u00a0?", test: e => egalite(e.t[2], e.t[0], e.t[1]), lie: ["cBC", "sABAC"], valeurs: e => egaliteValeurs(e.t[2], e.t[0], e.t[1]) },
       { key: "egalB", texte: "Est-ce que AC² = AB² + BC²\u00a0?", test: e => egalite(e.t[1], e.t[0], e.t[2]), lie: ["cAC", "sABBC"], valeurs: e => egaliteValeurs(e.t[1], e.t[0], e.t[2]) },
