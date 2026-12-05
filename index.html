@@ -90,8 +90,8 @@ svg .angledroit.clignote{animation:clignoteAngle .9s ease-in-out;stroke-width:3.
 #zoom .btn{width:42px;height:42px;font-size:22px;font-weight:700;padding:0;opacity:.9}
 #ws{position:absolute;left:0;top:0;transform-origin:0 0;width:1200px;height:1100px;background-image:radial-gradient(var(--grid) 1.6px,transparent 1.6px);background-size:24px 24px}
 svg#links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
-svg#links path.vis{fill:none;stroke:#6f83bd;stroke-width:3}
-svg#links path.vis.lit{stroke:var(--lit);stroke-width:4;filter:drop-shadow(0 0 6px #fff)}
+svg#links path.vis{fill:none;stroke:#7d92cf;stroke-width:calc(3.5px / var(--E,1))}
+svg#links path.vis.lit{stroke:var(--lit);stroke-width:calc(4px / var(--E,1));filter:drop-shadow(0 0 6px #fff)}
 svg#links path.hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
 svg#links path.hit:hover + path.vis{stroke:var(--ko)}
 .block{position:absolute;z-index:2;touch-action:none;user-select:none;cursor:grab;color:var(--txt);transition:filter .2s}
@@ -277,7 +277,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <div id="wsWrap"><div id="ws">
       <svg id="links" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6f83bd"/></marker>
+          <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7d92cf"/></marker>
           <marker id="flTmp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ffc94d"/></marker>
           <marker id="flLit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker>
         </defs>
@@ -790,16 +790,16 @@ const MODELES = {
 function angle(l){ return `<span class="angle">${l}</span>`; }
 // logigrammes corrigés (bouton « Résolution »)
 const SOLUTIONS = {
-  "multiple10": { blocks: [{id:1,type:"start",x:400,y:30},{id:2,type:"cond",key:"u0",x:400,y:190},{id:3,type:"out",key:"oui",x:250,y:420},{id:4,type:"out",key:"non",x:700,y:420}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:3},{from:2,port:"non",to:4}] },
-  "multiple5": { blocks: [{id:1,type:"start",x:475,y:30},{id:2,type:"cond",key:"u0",x:300,y:190},{id:3,type:"cond",key:"u5",x:740,y:190},{id:4,type:"out",key:"oui",x:300,y:430},{id:5,type:"out",key:"non",x:1180,y:430}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:4},{from:2,port:"non",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
-  "multiple3": { blocks: [{id:1,type:"start",x:270,y:20},{id:2,type:"act",key:"qn",x:305,y:130},{id:3,type:"cond",key:"q10",x:295,y:250},{id:4,type:"act",key:"qsomme",x:40,y:470},{id:5,type:"cond",key:"q3",x:640,y:470},{id:6,type:"cond",key:"q6",x:1080,y:470},{id:7,type:"cond",key:"q9",x:1520,y:470},{id:8,type:"out",key:"oui",x:1080,y:720},{id:9,type:"out",key:"non",x:1960,y:720}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:8},{from:5,port:"non",to:6},{from:6,port:"oui",to:8},{from:6,port:"non",to:7},{from:7,port:"oui",to:8},{from:7,port:"non",to:9}] },
-  "multiple7-i": { blocks: [{id:1,type:"start",x:470,y:20},{id:2,type:"act",key:"in",x:510,y:130}, {id:3,type:"cond",key:"i7",x:480,y:250},{id:4,type:"act",key:"imoins7",x:230,y:470},{id:5,type:"cond",key:"i0",x:780,y:400}, {id:6,type:"out",key:"oui",x:640,y:660},{id:7,type:"out",key:"non",x:1000,y:660}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
-  "pythagore-calculs": { blocks: [{id:1,type:"start",x:530,y:20},{id:10,type:"cond",key:"gBC",x:300,y:190},{id:11,type:"act",key:"cBC",x:310,y:420},{id:12,type:"act",key:"sABAC",x:310,y:530},{id:13,type:"cond",key:"egalA",x:300,y:650},{id:14,type:"out",key:"rectA",x:300,y:880},{id:20,type:"cond",key:"gAC",x:740,y:190},{id:21,type:"act",key:"cAC",x:750,y:420},{id:22,type:"act",key:"sABBC",x:750,y:530},{id:23,type:"cond",key:"egalB",x:740,y:650},{id:24,type:"out",key:"rectB",x:740,y:880},{id:30,type:"cond",key:"gAB",x:1180,y:190},{id:31,type:"act",key:"cAB",x:1190,y:420},{id:32,type:"act",key:"sACBC",x:1190,y:530},{id:33,type:"cond",key:"egalC",x:1180,y:650},{id:34,type:"out",key:"rectC",x:1180,y:880},{id:99,type:"out",key:"nonrect",x:1620,y:880}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
-  "pythagore-rc": { blocks: [{id:1,type:"start",x:830,y:20},{id:2,type:"cond",key:"egalA",x:300,y:200},{id:5,type:"out",key:"rectA",x:300,y:440},{id:3,type:"cond",key:"egalB",x:900,y:200},{id:6,type:"out",key:"rectB",x:900,y:440},{id:4,type:"cond",key:"egalC",x:1500,y:200},{id:7,type:"out",key:"rectC",x:1500,y:440},{id:8,type:"out",key:"nonrect",x:2100,y:440}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
-  "pythagore-longueur": { blocks: [{id:1,type:"start",x:530,y:20},{id:2,type:"cond",key:"rect",x:620,y:200},{id:3,type:"out",key:"nc",x:1100,y:230},{id:10,type:"cond",key:"ahyp",x:300,y:440},{id:11,type:"act",key:"eqA",x:310,y:670},{id:15,type:"out",key:"plus",x:300,y:780},{id:20,type:"cond",key:"chyp",x:740,y:440},{id:21,type:"act",key:"eqC",x:750,y:670},{id:22,type:"act",key:"isole",x:750,y:780},{id:25,type:"out",key:"moins",x:740,y:890},{id:30,type:"cond",key:"bhyp",x:1180,y:440},{id:31,type:"act",key:"eqB",x:1190,y:670},{id:32,type:"act",key:"isoleB",x:1190,y:780},{id:35,type:"out",key:"moinsB",x:1180,y:890},{id:99,type:"out",key:"absurde",x:1620,y:670}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
-  "pythagore-segments": { blocks: [{id:1,type:"start",x:530,y:20},{id:2,type:"cond",key:"rect",x:620,y:200},{id:3,type:"out",key:"nc",x:1100,y:230},{id:10,type:"cond",key:"hAB",x:300,y:440},{id:11,type:"act",key:"eqAB",x:310,y:670},{id:15,type:"out",key:"fAB",x:300,y:780},{id:20,type:"cond",key:"hBC",x:740,y:440},{id:21,type:"act",key:"eqBC",x:750,y:670},{id:22,type:"act",key:"isoBC",x:750,y:780},{id:25,type:"out",key:"fBC",x:740,y:890},{id:30,type:"cond",key:"hAC",x:1180,y:440},{id:31,type:"act",key:"eqAC",x:1190,y:670},{id:32,type:"act",key:"isoAC",x:1190,y:780},{id:35,type:"out",key:"fAC",x:1180,y:890},{id:99,type:"out",key:"absurde",x:1620,y:670}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
-  "pythagore-direct": { blocks: [{id:1,type:"start",x:830,y:20},{id:2,type:"cond",key:"rectA",x:300,y:200},{id:5,type:"out",key:"egal",x:300,y:440},{id:3,type:"cond",key:"rectB",x:900,y:200},{id:6,type:"out",key:"egalB",x:900,y:440},{id:4,type:"cond",key:"rectC",x:1500,y:200},{id:7,type:"out",key:"egalC",x:1500,y:440},{id:8,type:"out",key:"nc",x:2100,y:440}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
-  "solution": { blocks: [{id:1,type:"start",x:420,y:20},{id:2,type:"act",key:"cG",x:420,y:150},{id:3,type:"act",key:"cD",x:420,y:270}, {id:4,type:"cond",key:"egal",x:410,y:390},{id:5,type:"out",key:"oui",x:150,y:620},{id:6,type:"out",key:"non",x:700,y:620}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"next",to:4},{from:4,port:"oui",to:5},{from:4,port:"non",to:6}] }
+  "multiple10": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:400,y:200,key:"u0"},{id:3,type:"out",x:300,y:480,key:"oui"},{id:4,type:"out",x:640,y:480,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:3},{from:2,port:"non",to:4}] },
+  "multiple5": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"u0"},{id:3,type:"cond",x:760,y:200,key:"u5"},{id:4,type:"out",x:530,y:500,key:"oui"},{id:5,type:"out",x:1000,y:500,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:4},{from:2,port:"non",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
+  "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q10"},{id:4,type:"act",x:320,y:640,key:"qsomme"},{id:5,type:"cond",x:640,y:820,key:"q3"},{id:6,type:"cond",x:1020,y:820,key:"q6"},{id:7,type:"cond",x:1400,y:820,key:"q9"},{id:8,type:"out",x:1020,y:1110,key:"oui"},{id:9,type:"out",x:1640,y:1110,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:8},{from:5,port:"non",to:6},{from:6,port:"oui",to:8},{from:6,port:"non",to:7},{from:7,port:"oui",to:8},{from:7,port:"non",to:9}] },
+  "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
+  "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
+  "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
+  "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
+  "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"hAB"},{id:11,type:"act",x:310,y:850,key:"eqAB"},{id:15,type:"out",x:300,y:990,key:"fAB"},{id:20,type:"cond",x:760,y:600,key:"hBC"},{id:21,type:"act",x:770,y:850,key:"eqBC"},{id:22,type:"act",x:770,y:990,key:"isoBC"},{id:25,type:"out",x:760,y:1130,key:"fBC"},{id:30,type:"cond",x:1220,y:600,key:"hAC"},{id:31,type:"act",x:1230,y:850,key:"eqAC"},{id:32,type:"act",x:1230,y:990,key:"isoAC"},{id:35,type:"out",x:1220,y:1130,key:"fAC"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
+  "pythagore-direct": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rectA"},{id:5,type:"out",x:300,y:500,key:"egal"},{id:3,type:"cond",x:760,y:200,key:"rectB"},{id:6,type:"out",x:760,y:500,key:"egalB"},{id:4,type:"cond",x:1220,y:200,key:"rectC"},{id:7,type:"out",x:1220,y:500,key:"egalC"},{id:8,type:"out",x:1420,y:680,key:"nc"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
+  "solution": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:420,y:200,key:"cG"},{id:3,type:"act",x:420,y:340,key:"cD"},{id:4,type:"cond",x:410,y:490,key:"egal"},{id:5,type:"out",x:280,y:770,key:"oui"},{id:6,type:"out",x:660,y:770,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"next",to:4},{from:4,port:"oui",to:5},{from:4,port:"non",to:6}] }
 };
 
 function lireModeles(){ try { return JSON.parse(localStorage.getItem("logimaths-modeles-" + act.id)) || []; } catch(_){ return []; } }
@@ -1037,9 +1037,13 @@ function majModele(){
 // cadre la vue pour voir tout le logigramme (avec de la place à gauche pour les bulles)
 function ajusterVue(){
   if (!blocks.length) return;
-  const x0 = Math.min(...blocks.map(b => b.x)) - 180, y0 = Math.min(...blocks.map(b => b.y)) - 30;
+  appliquerEchelle(); rendu();
+  let bx = Infinity; try { const bb = linksG.getBBox(); if (bb.width) bx = bb.x; } catch(e){}
+  const x0 = Math.min(Math.min(...blocks.map(b => b.x)) - 180, bx - 20), y0 = Math.min(...blocks.map(b => b.y)) - 30;
   const x1 = Math.max(...blocks.map(b => b.x + DIM[b.type].w)) + 60, y1 = Math.max(...blocks.map(b => b.y + DIM[b.type].h)) + 40;
-  E = Math.min(1, (zone.clientWidth - 20) / (x1 - x0), (zone.clientHeight - 20) / (y1 - y0));
+  // on cadre surtout en largeur : on peut défiler de haut en bas, pas de gauche à droite
+  const eL = (zone.clientWidth - 20) / (x1 - x0), eH = (zone.clientHeight - 20) / (y1 - y0);
+  E = Math.min(1, eL, Math.max(eH, 0.6));
   appliquerEchelle(); rendu(); majEtats();
   zone.scrollLeft = Math.max(0, x0 * E - (zone.clientWidth - (x1 - x0) * E) / 2);
   zone.scrollTop = Math.max(0, y0 * E - 10);
@@ -1056,6 +1060,13 @@ function afficherSolution(){
   clearTimeout(solTimer); solTimer = null; bt.innerHTML = '💡<span class="txt"> Résolution</span>'; bt.style.borderColor = "";
   stopRun(); selPort = null; choisirBloc(null);
   blocks = S.blocks.map(b => ({ ...b })); links = S.links.map(l => ({ ...l }));
+  // le Début est centré au-dessus du premier bloc, pour que sa flèche descende bien droit
+  const st = blocks.find(b => b.type === "start"), l0 = links.find(l => l.from === st.id), b0 = l0 && blocks.find(b => b.id === l0.to);
+  if (b0){
+    st.x = b0.x + DIM[b0.type].w / 2 - DIM.start.w / 2; st.y = b0.y - DIM.start.h - 120;
+    const dx = Math.max(0, 20 - Math.min(...blocks.map(b => b.x))), dy = 20 - st.y;
+    blocks.forEach(b => { b.x += dx; b.y += dy; });
+  }
   nextId = Math.max(...blocks.map(b => b.id)) + 1;
   apresModif(); ajusterVue();
   msg("💡 Voici une résolution possible. Glisse une valeur dans la case et lance la vérification pour la voir fonctionner.", "");
@@ -1189,8 +1200,18 @@ function rendu(){
 
 // courbe d'une flèche ; si elle remonte (boucle), elle passe sur le côté
 function cheminFleche(x1, y1, dir, x2, y2, a, t){
+  // sortie « Non » (à droite) : on monte (ou on descend) d'abord, puis on rejoint le bloc par le haut,
+  // avec des angles arrondis, pour que le chemin passe au-dessus des bulles de vérification
+  if (dir[0] === 1 && x2 > x1 + 110){
+    const r = 34, xa = x1 + r, yt = y2 - 45;
+    if (Math.abs(yt - y1) >= 2 * r){
+      const s = yt < y1 ? -1 : 1;
+      return `M${x1} ${y1} Q${xa} ${y1} ${xa} ${y1 + s*r} L${xa} ${yt - s*r} Q${xa} ${yt} ${xa + r} ${yt} L${x2 - r} ${yt} Q${x2} ${yt} ${x2} ${yt + r} L${x2} ${y2}`;
+    }
+  }
   if (y2 < y1 - 20 && dir[1] === 1){
-    const gauche = Math.min(a.x, t.x) - 70;
+    // boucle : on passe à gauche, en laissant la place à la bulle de calcul du bloc
+    const gauche = Math.min(a.x - (a.type === "act" ? 130 : 0), t.x) - 70;
     const xs = gauche > 10 ? gauche : Math.max(a.x + DIM[a.type].w, t.x + DIM[t.type].w) + 70;
     const ym = (y1 + y2) / 2;
     return `M${x1} ${y1} C${x1} ${y1 + 70}, ${xs} ${y1 + 70}, ${xs} ${ym} C${xs} ${y2 - 70}, ${x2} ${y2 - 70}, ${x2} ${y2}`;

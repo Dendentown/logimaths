@@ -75,7 +75,8 @@ Les bulles de calcul des actions sont aussi à gauche du bloc (elles passent à 
 
 ## Résolution
 Le bouton **💡 Résolution** affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
-Dans les corrigés, les conditions qui se ressemblent sont alignées sur une même ligne, dans l'ordre de vérification.
+Dans les corrigés, les conditions qui se ressemblent sont alignées sur une même ligne, dans l'ordre de vérification. Les colonnes sont resserrées et les lignes espacées : le corrigé tient en largeur, on défile seulement de haut en bas. Le Début est placé juste au-dessus du premier bloc.
+Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.
 
 ## Comment jouer
 - Glisser un bloc de la palette dans la zone (ou le toucher).
