@@ -6,6 +6,7 @@
 <title>Logimaths</title>
 <style>
 :root{
+  --or:#ffcf4a; --orH:rgba(255,190,40,.75); --dflash:1.6s;
   --bg:#0e1630; --grid:#1f2d52; --panel:#151f3d; --line:#33467a;
   --block:#22315a; --blockb:#4a5f99; --txt:#e3e9ff; --muted:#8c9cc9;
   --lit:#ffffff; --ok:#2ecc71; --ko:#ff4d4d; --accent:#ffc94d; --warn:#ff9f43;
@@ -57,18 +58,18 @@ main{flex:1;display:flex;min-height:0}
 .pal.cond .face .formule{font-size:11.5px}
 .valcond{font-size:16px;font-weight:800;white-space:nowrap}
 .bulle-cond{padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.var.flash{animation:flashLigne .9s ease-out}
-.unite.clignote{display:inline-block;animation:clignoteAngle .9s ease-in-out;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
-svg .cote.clignote{animation:clignoteAngle .9s ease-in-out;stroke-width:5}
-svg .angledroit.clignote{animation:clignoteAngle .9s ease-in-out;stroke-width:3.5}
-@keyframes clignoteAngle{0%,50%,100%{opacity:1}25%,75%{opacity:.05}}
-.valcond.flash{animation:flashLigne .9s ease-out}
-.calc.flash{animation:flashLigne .9s ease-out}
-/* ce sont les lettres et les symboles qui clignotent en blanc (pas de fond) */
-@keyframes flashLigne{0%{opacity:0;color:#fff;text-shadow:0 0 6px #fff,0 0 12px #fff}20%{opacity:1;color:#fff;text-shadow:0 0 6px #fff,0 0 14px #fff}40%{opacity:.25}60%{opacity:1;color:#fff;text-shadow:0 0 6px #fff,0 0 14px #fff}100%{opacity:1;text-shadow:none}}
+.var.flash{animation:flashLigne var(--dflash) ease-out}
+.unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
+svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:4;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
+@keyframes clignoteAngle{0%,33%,66%,100%{opacity:1}16%,50%,83%{opacity:.1}}
+.valcond.flash{animation:flashLigne var(--dflash) ease-out}
+.calc.flash{animation:flashLigne var(--dflash) ease-out}
+/* ce sont les lettres et les symboles qui clignotent en doré (pas de fond) : trois éclats */
+@keyframes flashLigne{0%{opacity:0;color:var(--or);text-shadow:0 0 8px var(--orH),0 0 16px var(--orH)}12%{opacity:1;color:var(--or);text-shadow:0 0 8px var(--orH),0 0 18px var(--orH)}24%{opacity:.25}38%{opacity:1;color:var(--or);text-shadow:0 0 8px var(--orH),0 0 18px var(--orH)}50%{opacity:.25}64%{opacity:1;color:var(--or);text-shadow:0 0 8px var(--orH),0 0 18px var(--orH)}85%{color:var(--or);text-shadow:0 0 6px var(--orH)}100%{opacity:1;text-shadow:none}}
 .block.abulle{z-index:8}
-.block.act.clignote .face{animation:clignoteBloc 1s ease-in-out}
-@keyframes clignoteBloc{0%,50%,100%{}25%,75%{background:#fff;color:#111;box-shadow:0 0 22px 6px rgba(255,255,255,.6)}}
+.block.act.clignote .face{animation:clignoteBloc var(--dflash) ease-in-out}
+@keyframes clignoteBloc{0%,33%,66%,100%{}16%,50%,83%{background:var(--or);color:#111;border-color:var(--or);box-shadow:0 0 24px 8px var(--orH)}}
 .bulle{position:absolute;right:calc(100% + 16px);top:50%;transform:translateY(-50%);background:#101a36;border:2px solid #3fc1a5;border-radius:10px;padding:6px 12px;white-space:nowrap;z-index:5;font-weight:700;color:var(--txt);pointer-events:none}
 .bulle.adroite{right:auto;left:calc(100% + 16px)}
 .bulle .egal{align-items:center}
@@ -87,6 +88,8 @@ svg .angledroit.clignote{animation:clignoteAngle .9s ease-in-out;stroke-width:3.
 #zone{position:absolute;inset:0;overflow:auto}
 #wsWrap{position:relative}
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
+#btnVitesse{min-width:64px;font-weight:700}
+#btnVitesse.rapide{border-color:var(--or);color:var(--or)}
 #zoom .btn{width:42px;height:42px;font-size:22px;font-weight:700;padding:0;opacity:.9}
 #ws{position:absolute;left:0;top:0;transform-origin:0 0;width:1200px;height:1100px;background-image:radial-gradient(var(--grid) 1.6px,transparent 1.6px);background-size:24px 24px}
 svg#links{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
@@ -334,6 +337,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
   </div>
   <div class="ligne">
     <button class="btn main" id="btnLancer">▶ Lancer la vérification</button>
+    <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
     <button class="btn" id="btnTous">⏩ Tout tester</button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
     <button class="btn" id="btnSolution">💡<span class="txt"> Résolution</span></button>
@@ -952,7 +956,7 @@ const Nom = v => { const t = nom(v); return t.charAt(0).toUpperCase() + t.slice(
 
 /* ===================== Dimensions des blocs ===================== */
 const DIM = { act:{w:220,h:62}, start:{w:190,h:60}, cond:{w:240,h:150}, out:{w:240,h:68} };
-const VITESSE = 550;
+const VITESSE = 800;
 
 /* ===================== État ===================== */
 let dernierBilan = "", nCourant = null, act, blocks, links, nextId, selPort = null, runToken = 0;
@@ -1568,7 +1572,16 @@ function supprimerBloc(id){
 function apresModif(){ sauver(); appliquerEchelle(); rendu(); effacerEtats(); }
 
 /* ===================== Exécution de la machine ===================== */
-const attendre = ms => new Promise(r => setTimeout(r, ms));
+// accélération choisie avec le bouton 🐢 ×1 / 🐇 ×2 / 🚀 ×4 : toutes les attentes et les clignotements sont raccourcis
+let ACC = 1;
+try { ACC = +localStorage.getItem("logimaths-vitesse") || 1; } catch(e){}
+const attendre = ms => new Promise(r => setTimeout(r, ms / ACC));
+function majVitesse(){
+  const bt = $("#btnVitesse"); bt.textContent = { 1: "🐢 ×1", 2: "🐇 ×2", 4: "🚀 ×4" }[ACC];
+  bt.classList.toggle("rapide", ACC > 1);
+  document.documentElement.style.setProperty("--dflash", (1.6 / ACC) + "s");
+  try { localStorage.setItem("logimaths-vitesse", ACC); } catch(e){}
+}
 function stopRun(){ runToken++; }
 // fait clignoter en blanc les blocs Action indiqués (même hors du chemin), sans les laisser allumés
 function clignoterBlocs(keys){
@@ -1576,7 +1589,7 @@ function clignoterBlocs(keys){
     const b = blocks.find(x => x.id == el.dataset.id);
     if (!b || !keys.includes(b.key)) return;
     el.classList.remove("clignote"); void el.offsetWidth; el.classList.add("clignote");
-    setTimeout(() => el.classList.remove("clignote"), 1100);
+    setTimeout(() => el.classList.remove("clignote"), 1700 / ACC);
   });
 }
 function msg(t, cls){ const m = $("#msg"); m.innerHTML = t; m.className = cls || ""; }
@@ -1659,7 +1672,7 @@ async function executer(i, vitesse, token){
           cur.lit = false; cur.revele = true; cur.extra = [];
           for (const l of d){
             cur.extra.push(l); cur.extraNew = cur.extra.length - 1; majEtats();
-            await attendre(Math.max(450, vitesse * 1.3)); if (token !== runToken) return null;
+            await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
           }
           delete cur.extraNew; delete cur.revele;
         }
@@ -1682,7 +1695,7 @@ async function executer(i, vitesse, token){
         cur.bulle = [];
         for (const l of a.detail(n, avant)){
           cur.bulle.push(l); cur.bulleNew = cur.bulle.length - 1; majEtats();
-          await attendre(Math.max(450, vitesse * 1.3)); if (token !== runToken) return null;
+          await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
         }
         delete cur.bulleNew;
       }
@@ -1694,7 +1707,7 @@ async function executer(i, vitesse, token){
       const c = act.conditions.find(c => c.key === cur.key);
       const res = c.test(v);
       if (res == null){ cur.stuck = true; majEtats(); return "sansvaleur"; }
-      if (c.lie){ clignoterBlocs(c.lie); await attendre(Math.max(500, vitesse)); if (token !== runToken) return null; }
+      if (c.lie){ clignoterBlocs(c.lie); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse)); if (token !== runToken) return null; }
       if (act.suiviTests) v = { ...v, tests: [...(v.tests || []), { key: c.key, calc: [...(v.calc || [])] }] };
       port = res ? "oui" : "non";
       cur.portLit = port; majEtats(); await attendre(delai(cur)/2);
@@ -1712,14 +1725,14 @@ async function executer(i, vitesse, token){
       if (c0 && c0.cote){
         // « plus grand côté » / « hypoténuse » : le côté concerné clignote sur la figure du Début
         start.coteFlash = c0.cote; majEtats();
-        await attendre(Math.max(900, vitesse * 1.6)); if (token !== runToken) return null;
+        await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
         delete start.coteFlash; majEtats();
       }
       if (c0 && (c0.figure || c0.unite)){
         // « triangle rectangle » : l'angle droit de la figure du Début clignote (s'il y en a un)
         // « chiffre des unités » : le chiffre des unités du nombre dans le Début clignote
         start[c0.figure ? "figFlash" : "uniteFlash"] = true; majEtats();
-        await attendre(Math.max(900, vitesse * 1.6)); if (token !== runToken) return null;
+        await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
         delete start.figFlash; delete start.uniteFlash; majEtats();
       }
     }
@@ -1739,13 +1752,13 @@ async function executer(i, vitesse, token){
         if (act.variables) start.varFlash = act.variables.filter(x => v && v[x] != null && membres.includes(fr(v[x])));
         cur.valLignes = [ligne];
         majEtats();
-        await attendre(Math.max(700, vitesse * 1.4)); if (token !== runToken) return null;
+        await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
         delete start.varFlash; blocks.forEach(b => delete b.bulleFlash);
         // 2e ligne : la condition écrite avec les lettres et le signe obtenu (ex. « BC² ≠ AB² + AC² »)
         const f = formuleDe(c.texte), signe = (/\s([=≠<>≥≤])\s/.exec(ligne) || [])[1];
         if (f && signe){
           cur.valLignes = [ligne, f.replace(/\s[=≠<>≥≤]\s/, ` ${signe} `)]; majEtats();
-          await attendre(Math.max(700, vitesse * 1.4)); if (token !== runToken) return null;
+          await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
         }
         delete cur.valFlash;
       }
@@ -1880,6 +1893,8 @@ $("#menuAct").addEventListener("pointerdown", e => { if (e.target.id === "menuAc
 document.addEventListener("keydown", e => { if (e.key === "Escape") fermerMenuAct(); });
 $("#choixAct").onchange = e => { stopRun(); selPort = null; chargerActivite(+e.target.value); };
 $("#btnTous").onclick = testerTous;
+$("#btnVitesse").onclick = () => { ACC = ACC === 1 ? 2 : ACC === 2 ? 4 : 1; majVitesse(); };
+majVitesse();
 $("#btnLancer").onclick = lancer;
 let viderTimer = null;
 $("#btnVider").onclick = () => {
