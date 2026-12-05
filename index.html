@@ -1707,7 +1707,7 @@ async function executer(i, vitesse, token){
       const c = act.conditions.find(c => c.key === cur.key);
       const res = c.test(v);
       if (res == null){ cur.stuck = true; majEtats(); return "sansvaleur"; }
-      if (c.lie){ clignoterBlocs(c.lie); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse)); if (token !== runToken) return null; }
+      // les blocs « On calcule » ne changent pas de couleur : le rappel se fait dans leurs bulles (valeurs qui clignotent)
       if (act.suiviTests) v = { ...v, tests: [...(v.tests || []), { key: c.key, calc: [...(v.calc || [])] }] };
       port = res ? "oui" : "non";
       cur.portLit = port; majEtats(); await attendre(delai(cur)/2);
