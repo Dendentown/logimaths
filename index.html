@@ -421,8 +421,41 @@ const ACTIVITES = [
     nombres: [20, 35, 47, 5, 130, 58, 2025, 101]
   },
   {
+    id: "multiple3-v1",
+    theme: "Arithmétique", titre: "Multiple de 3 (version 1)",
+    consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 3, en calculant la somme de ses chiffres.",
+    largeurDepart: 290,
+    // s : la somme des chiffres de n (calculée par le bloc Action)
+    etatInitial: n => ({ n }),
+    sansValeur: "la machine doit d'abord calculer la somme des chiffres de n",
+    conditions: [
+      { key: "s3", texte: "Est-ce que la somme des chiffres de n est un multiple de 3\u00a0?",
+        test: e => e.s == null ? null : e.s % 3 === 0,
+        // 1re ligne : le calcul (ex. « 12 = 3 × 4 »), puis la conclusion ; la somme clignote aussi dans la bulle du calcul
+        valeurs: e => e.s == null ? null : (e.s % 3 === 0 ? [`${e.s} = 3 × ${e.s / 3}`, `${e.s} est un multiple de 3`] : [`${e.s} n'est pas un multiple de 3`]),
+        rappel: e => [String(e.s)] }
+    ],
+    actions: [
+      // la somme se construit chiffre par chiffre : chaque chiffre clignote dans la bulle et dans le Début
+      { key: "somme", texte: "On calcule la somme des chiffres de n",
+        f: e => ({ ...e, s: sommeChiffres(e.n) }),
+        detail: (n, e) => {
+          const ch = String(e.n).split(""), L = [];
+          ch.forEach((c, k) => L.push({ texte: "somme = " + ch.slice(0, k).join(" + ") + (k ? " + " : "") + `<span class="unite clignote">${c}</span>`, chiffre: k }));
+          if (ch.length > 1) L.push("= " + sommeChiffres(e.n));
+          return L;
+        } }
+    ],
+    sorties: [
+      { key: "oui", texte: "n est un multiple de 3" },
+      { key: "non", texte: "n n'est pas un multiple de 3" }
+    ],
+    attendu: n => (n % 3 === 0 ? "oui" : "non"),
+    nombres: [12, 45, 13, 7, 9, 2024, 351, 1000, 4539]
+  },
+  {
     id: "multiple3",
-    theme: "Arithmétique", titre: "Multiple de 3",
+    theme: "Arithmétique", titre: "Multiple de 3 (version 2)",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 3.",
     largeurDepart: 290,
     // n ne change jamais ; k sert au calcul (somme des chiffres)
@@ -769,6 +802,7 @@ const MODELES = {
   "multiple10": MODELE_NOMBRE(100000),
   "multiple5": MODELE_NOMBRE(100000),
   "multiple7-i": MODELE_NOMBRE(300),
+  "multiple3-v1": MODELE_NOMBRE(1000000000),
   "multiple3": MODELE_NOMBRE(1000000000),
   "solution": {
     champs: [{ k: "x", label: "x =", type: "number", step: "any", def: 7 }],
@@ -834,6 +868,7 @@ function angle(l){ return `<span class="angle">${l}</span>`; }
 const SOLUTIONS = {
   "multiple10": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:400,y:200,key:"u0"},{id:3,type:"out",x:300,y:480,key:"oui"},{id:4,type:"out",x:640,y:480,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:3},{from:2,port:"non",to:4}] },
   "multiple5": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"u0"},{id:3,type:"cond",x:760,y:200,key:"u5"},{id:4,type:"out",x:530,y:500,key:"oui"},{id:5,type:"out",x:1000,y:500,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:4},{from:2,port:"non",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
+  "multiple3-v1": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"somme"},{id:3,type:"cond",x:400,y:380,key:"s3"},{id:4,type:"out",x:300,y:680,key:"oui"},{id:5,type:"out",x:640,y:680,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
   "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q10"},{id:4,type:"act",x:320,y:640,key:"qsomme"},{id:5,type:"cond",x:640,y:820,key:"q3"},{id:6,type:"cond",x:1020,y:820,key:"q6"},{id:7,type:"cond",x:1400,y:820,key:"q9"},{id:8,type:"out",x:1020,y:1110,key:"oui"},{id:9,type:"out",x:1640,y:1110,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:8},{from:5,port:"non",to:6},{from:6,port:"oui",to:8},{from:6,port:"non",to:7},{from:7,port:"oui",to:8},{from:7,port:"non",to:9}] },
   "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
@@ -970,7 +1005,7 @@ function etatInitial(){
 }
 function sauver(){
   // on n'enregistre pas les lumières du dernier test
-  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew"];
+  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash"];
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
 }
 function charger(){
@@ -1630,6 +1665,11 @@ function majEtats(){
       const sl = el.querySelector(".slot"), txt = sl ? sl.textContent : "";
       if (txt) sl.innerHTML = txt.slice(0, -1) + `<span class="unite clignote">${txt.slice(-1)}</span>`;
     }
+    if (b.type === "start" && b.chiffreFlash != null){
+      // le k-ième chiffre de n clignote (les espaces des milliers ne comptent pas)
+      const sl = el.querySelector(".slot");
+      if (sl){ let k = -1; sl.innerHTML = [...sl.textContent].map(c => /\d/.test(c) && ++k === b.chiffreFlash ? `<span class="unite clignote">${c}</span>` : c).join(""); }
+    }
     if (b.type === "out") el.classList.toggle("calcul", !!b.extra);
     // un bloc qui affiche ses calculs passe devant tous les autres blocs
     el.classList.toggle("abulle", !!b.bulle);
@@ -1638,7 +1678,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; });
   links.forEach(l => delete l.lit);
 }
 
@@ -1694,10 +1734,21 @@ async function executer(i, vitesse, token){
         // les lignes du calcul apparaissent une par une, en clignotant en blanc
         cur.bulle = [];
         for (const l of a.detail(n, avant)){
+          if (typeof l === "object"){
+            // ligne qui grandit : elle remplace la précédente ; seul le chiffre ajouté clignote, ici et dans le Début
+            if (cur.bulleChiffre) cur.bulle.pop();
+            cur.bulle.push(l.texte); cur.bulleChiffre = true; delete cur.bulleNew; start.chiffreFlash = l.chiffre; majEtats();
+            await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+            continue;
+          }
+          if (cur.bulleChiffre) cur.bulle = cur.bulle.map(x => x.replace(/<span class="unite clignote">(\d)<\/span>/, "$1"));
+          delete cur.bulleChiffre; delete start.chiffreFlash;
           cur.bulle.push(l); cur.bulleNew = cur.bulle.length - 1; majEtats();
           await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
         }
-        delete cur.bulleNew;
+        // à la fin, la ligne n'a plus de chiffre qui clignote
+        if (cur.bulleChiffre) cur.bulle = cur.bulle.map(x => x.replace(/<span class="unite clignote">(\d)<\/span>/, "$1"));
+        delete cur.bulleNew; delete cur.bulleChiffre; delete start.chiffreFlash; majEtats();
       }
       if (!act.etatInitial || act.variables) start.cur = v;
       majEtats(); await attendre(delai(cur)/2);
@@ -1742,24 +1793,30 @@ async function executer(i, vitesse, token){
       const c = act.conditions.find(c => c.key === cur.key), ligne = c && c.valeurs ? c.valeurs(v) : null;
       if (ligne){
         // la ligne avec les valeurs apparaît et clignote (le losange est déjà allumé)
-        cur.valLigne = ligne; cur.valFlash = true;
+        const lignes = Array.isArray(ligne) ? ligne : [ligne];
+        cur.valLigne = lignes[0]; cur.valFlash = true;
         // les valeurs calculées plus tôt sur le chemin (bulles des actions, variables) qui apparaissent
         // dans cette ligne clignotent en même temps
-        const membres = ligne.split(/\s[=≠<>≥≤]\s/).map(x => x.trim());
+        const membres = c.rappel ? c.rappel(v) : lignes[0].split(/\s[=≠<>≥≤]\s/).map(x => x.trim());
         blocks.forEach(b => {
           if (b.type === "act" && b.bulle){
             b.bulleFlash = b.bulle.map((l, k) => { const m = /^(.*?)\s*= (.*)$/.exec(l); return m && membres.includes(m[2].trim()) ? k : -1; }).filter(k => k >= 0);
           }
         });
         if (act.variables) start.varFlash = act.variables.filter(x => v && v[x] != null && membres.includes(fr(v[x])));
-        cur.valLignes = [ligne];
+        cur.valLignes = [lignes[0]];
         majEtats();
         await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
         delete start.varFlash; blocks.forEach(b => delete b.bulleFlash);
+        // lignes suivantes données par la condition (ex. « 12 est un multiple de 3 »)
+        for (let k = 1; k < lignes.length; k++){
+          cur.valLignes = lignes.slice(0, k + 1); majEtats();
+          await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+        }
         // 2e ligne : la condition écrite avec les lettres et le signe obtenu (ex. « BC² ≠ AB² + AC² »)
-        const f = formuleDe(c.texte), signe = (/\s([=≠<>≥≤])\s/.exec(ligne) || [])[1];
+        const f = formuleDe(c.texte), signe = (/\s([=≠<>≥≤])\s/.exec(lignes[0]) || [])[1];
         if (f && signe){
-          cur.valLignes = [ligne, f.replace(/\s[=≠<>≥≤]\s/, ` ${signe} `)]; majEtats();
+          cur.valLignes = [lignes[0], f.replace(/\s[=≠<>≥≤]\s/, ` ${signe} `)]; majEtats();
           await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
         }
         delete cur.valFlash;
@@ -1777,6 +1834,7 @@ function texteResultat(i, r){
   if (r === "ko") return "✘ Réponse fausse";
   if (r === "bloque") return `⚠ Pour ${n}, la machine s'arrête : il manque une flèche (bloc en orange).`;
   if (r === "etape") return "⚠ Réponse juste mais incomplète";
+  if (r === "sansvaleur" && act.sansValeur) return `⚠ Pour ${n}, ${act.sansValeur} (bloc en orange).`;
   if (r === "sansvaleur") return `⚠ Pour ${n}, la machine utilise ${(act.variables || ["une variable"]).join(", ")} alors qu'elle n'a pas encore de valeur (bloc en orange) !`;
   if (r === "nodebut") return "⚠ Ta machine n'a pas de bloc Début : glisse-le depuis le menu.";
   return `⚠ Pour ${n}, la machine tourne en rond : elle repasse au même endroit sans que n change (bloc en orange) !`;
