@@ -350,7 +350,7 @@ function detailSomme(n1, x, n2, y){ return [`${n1}² + ${n2}² = ${fr(x)}² + ${
 const ACTIVITES = [
   {
     id: "multiple10",
-    titre: "Activité 0 — Multiple de 10",
+    theme: "Arithmétique", titre: "Multiple de 10",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 10.",
     conditions: [
       { key: "u0", texte: "Est-ce que le chiffre des unités de n est 0\u00a0?", test: n => n % 10 === 0, unite: true }
@@ -364,7 +364,7 @@ const ACTIVITES = [
   },
   {
     id: "multiple5",
-    titre: "Activité 1 — Multiple de 5",
+    theme: "Arithmétique", titre: "Multiple de 5",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 5.",
     conditions: [
       { key: "u0", texte: "Est-ce que le chiffre des unités de n est 0\u00a0?", test: n => n % 10 === 0, unite: true },
@@ -380,7 +380,7 @@ const ACTIVITES = [
   },
   {
     id: "multiple3",
-    titre: "Activité 3 — Multiple de 3",
+    theme: "Arithmétique", titre: "Multiple de 3",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 3.",
     largeurDepart: 290,
     // n ne change jamais ; k sert au calcul (somme des chiffres)
@@ -411,7 +411,7 @@ const ACTIVITES = [
   },
   {
     id: "multiple7-i",
-    titre: "Activité 4 — Multiple de 7 (division euclidienne)",
+    theme: "Arithmétique", titre: "Multiple de 7",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 7, en faisant la division euclidienne de n par 7.",
     largeurDepart: 290,
     // l'état de la machine : n (ne change jamais), r (variable de calcul, le reste), q (nombre de soustractions)
@@ -438,7 +438,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-calculs",
-    titre: "Activité 5 — Réciproque et contraposée, avec les calculs",
+    theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore 2",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC est rectangle, en calculant les carrés de ses côtés.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -496,7 +496,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-rc",
-    titre: "Activité 6 — Réciproque et contraposée du théorème de Pythagore",
+    theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore 1",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est rectangle.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -519,7 +519,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-longueur",
-    titre: "Activité 7 — Calculer une longueur avec le théorème de Pythagore",
+    theme: "Géométrie", titre: "Théorème de Pythagore 2",
     consigne: "Fais un logigramme qui permet de calculer la longueur du côté <b>a</b> d'un triangle dont on connaît les côtés b et c.",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -584,7 +584,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-segments",
-    titre: "Activité 8 — Calculer la longueur AB avec le théorème de Pythagore",
+    theme: "Géométrie", titre: "Théorème de Pythagore 3",
     consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC.",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -645,7 +645,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-direct",
-    titre: "Activité 9 — Théorème de Pythagore",
+    theme: "Géométrie", titre: "Théorème de Pythagore 1",
     consigne: "Fais un logigramme qui permet de dire ce que le théorème de Pythagore permet de conclure sur un triangle ABC dont on connaît les angles.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -670,7 +670,7 @@ const ACTIVITES = [
   },
   {
     id: "solution",
-    titre: "Activité 10 — Un nombre est-il solution ?",
+    theme: "Algèbre", titre: "Solution d'une équation",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>x</b> est solution de l'équation <b>3x − 5 = 2x + 1</b>.",
     entree: "x =",
     affiche: x => fr(x),
@@ -1797,7 +1797,14 @@ document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("pointerdown", e => { if (blocChoisi != null && !(e.target.closest && e.target.closest(".block.choisi"))) choisirBloc(null); }, true);
 document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("#ws")) e.preventDefault(); });
 document.addEventListener("selectstart", e => { if (e.target.closest && e.target.closest("#palette,#ws,#nombres")) e.preventDefault(); });
-ACTIVITES.forEach((a, i) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; $("#choixAct").appendChild(o); });
+// menu rangé par thèmes ; en géométrie : Théorème de Pythagore 1, 2, 3 puis Réciproque et contraposée 1, 2
+["Arithmétique", "Algèbre", "Géométrie"].forEach(th => {
+  const g = document.createElement("optgroup"); g.label = th;
+  ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th)
+    .sort(([a], [b]) => th === "Arithmétique" ? 0 : (/^Théorème/.test(b.titre) - /^Théorème/.test(a.titre)) || a.titre.localeCompare(b.titre, "fr", { numeric: true }))
+    .forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
+  $("#choixAct").appendChild(g);
+});
 $("#choixAct").onchange = e => { stopRun(); selPort = null; chargerActivite(+e.target.value); };
 $("#btnTous").onclick = testerTous;
 $("#btnLancer").onclick = lancer;
