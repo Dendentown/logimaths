@@ -891,7 +891,7 @@ function figureLongueur(t){
   return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, droit, sansSommets: true, W: 150, H: 112, pad: 28, ecart: 13,
     longueurs: [["B","C", "a=?", "#3d8bff"], ["A","C", "b=" + fr(t.b)], ["A","B", "c=" + fr(t.c)]] });
 }
-// triangle ABC dont on cherche AB (« AB = ? » en bleu) ; AC et BC sont connus
+// triangle ABC dont on cherche AB (« ? » en bleu) ; AC et BC sont connus
 function figureSegments(t){
   const i = act.nombres.indexOf(t);
   const ab = t.hyp === "AB" ? Math.sqrt(t.AC*t.AC + t.BC*t.BC) : t.hyp === "BC" ? Math.sqrt(t.BC*t.BC - t.AC*t.AC)
@@ -900,7 +900,7 @@ function figureSegments(t){
   // l'angle droit est en face de l'hypoténuse
   const droit = ({ AB: "C", BC: "A", AC: "B" })[t.hyp] || null;
   return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, droit, W: 150, H: 112, pad: 28, ecart: 13,
-    longueurs: [["A","B", "AB=?", "#3d8bff"], ["A","C", "AC=" + fr(t.AC)], ["B","C", "BC=" + fr(t.BC)]] });
+    longueurs: [["A","B", "?", "#3d8bff"], ["A","C", fr(t.AC)], ["B","C", fr(t.BC)]] });
 }
 // activité 4 : triangle donné par ses longueurs [AB, AC, BC] → longueurs écrites sur la figure
 function figureCotes(t){

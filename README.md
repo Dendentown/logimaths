@@ -54,7 +54,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - En arrivant sur une Fin de calcul, le bloc affiche l'égalité avec les valeurs, puis le terme sous la racine calculé, puis la valeur de a.
 
 ### Théorème de Pythagore 3
-- Comme Théorème de Pythagore 2, mais avec les segments : on cherche AB (« AB = ? » en bleu), on connaît AC et BC.
+- Comme Théorème de Pythagore 2, mais avec les segments : on cherche AB (« ? » en bleu sur [AB]), on connaît AC et BC (seule la longueur est écrite sur la figure).
 - Conditions : « Le triangle est rectangle », « [AB] est l'hypoténuse », « [BC] est l'hypoténuse », « [AC] est l'hypoténuse »
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
 - Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore », « C'est absurde »
