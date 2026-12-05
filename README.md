@@ -73,10 +73,11 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ## Conditions avec les valeurs
 Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).
+Quand la machine arrive sur une condition : 1) le losange s'allume en blanc ; 2) la vérification se fait (ce qui est vérifié clignote en doré, la bulle apparaît) ; 3) la sortie « Oui » ou « Non » s'allume.
 Pour chaque condition qui est une égalité ou une inégalité, une petite bulle noire apparaît à gauche du losange :
 1. les nombres comparés, avec le bon symbole : « 25 = 25 », « 60,84 ≠ 61 », « 4 < 10 » ;
 2. puis la relation en lettres avec le symbole obtenu : « BC² ≠ AB² + AC² », pour montrer qu'on a vérifié.
-Ensuite le losange s'allume. Les valeurs calculées plus tôt sur le chemin (bulles des blocs « On calcule », variable k ou r) qui apparaissent dans la bulle clignotent en même temps.
+Les valeurs calculées plus tôt sur le chemin (bulles des blocs « On calcule », variable k ou r) qui apparaissent dans la bulle clignotent en même temps.
 Les bulles de calcul des actions sont aussi à gauche du bloc (elles passent à droite s'il n'y a pas la place).
 
 ## Résolution

@@ -1721,6 +1721,8 @@ async function executer(i, vitesse, token){
     if (token !== runToken) return null;
     cur = blocks.find(b => b.id === l.to);
     if (cur.type === "cond"){
+      // 1) la condition s'allume en blanc, 2) on vérifie (clignotements dorés, bulle), 3) Oui ou Non
+      cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       const c0 = act.conditions.find(c => c.key === cur.key);
       if (c0 && c0.cote){
         // « plus grand côté » / « hypoténuse » : le côté concerné clignote sur la figure du Début
@@ -1739,7 +1741,7 @@ async function executer(i, vitesse, token){
     if (cur.type === "cond"){
       const c = act.conditions.find(c => c.key === cur.key), ligne = c && c.valeurs ? c.valeurs(v) : null;
       if (ligne){
-        // la ligne avec les valeurs apparaît et clignote, puis le losange s'allume
+        // la ligne avec les valeurs apparaît et clignote (le losange est déjà allumé)
         cur.valLigne = ligne; cur.valFlash = true;
         // les valeurs calculées plus tôt sur le chemin (bulles des actions, variables) qui apparaissent
         // dans cette ligne clignotent en même temps
@@ -1763,7 +1765,8 @@ async function executer(i, vitesse, token){
         delete cur.valFlash;
       }
     }
-    cur.lit = true; majEtats(); await attendre(delai(cur));
+    if (cur.type === "cond"){ await attendre(delai(cur) / 2); if (token !== runToken) return null; }
+    else { cur.lit = true; majEtats(); await attendre(delai(cur)); }
     if (++pas > 300) return "boucle";
   }
 }
