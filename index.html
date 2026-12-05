@@ -51,7 +51,12 @@ main{flex:1;display:flex;min-height:0}
 .egal .plein{grid-column:1 / 4;text-align:center}
 .block.out.revele .face{border-color:#fff;box-shadow:0 0 22px 6px rgba(255,255,255,.55)}
 .block.cond .face{flex-direction:column}
-.valcond{margin-top:5px;font-size:14px;font-weight:800;white-space:nowrap}
+.formule{white-space:nowrap;display:inline-block;margin-top:2px}
+.block.cond .face .formule{font-size:14.5px}
+.pal.cond .face{flex-direction:column}
+.pal.cond .face .formule{font-size:11.5px}
+.valcond{font-size:16px;font-weight:800;white-space:nowrap}
+.bulle-cond{padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .var.flash{animation:flashLigne .9s ease-out}
 .unite.clignote{display:inline-block;animation:clignoteAngle .9s ease-in-out;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
 svg .cote.clignote{animation:clignoteAngle .9s ease-in-out;stroke-width:5}
@@ -64,7 +69,8 @@ svg .angledroit.clignote{animation:clignoteAngle .9s ease-in-out;stroke-width:3.
 .block.abulle{z-index:8}
 .block.act.clignote .face{animation:clignoteBloc 1s ease-in-out}
 @keyframes clignoteBloc{0%,50%,100%{}25%,75%{background:#fff;color:#111;box-shadow:0 0 22px 6px rgba(255,255,255,.6)}}
-.bulle{position:absolute;left:calc(100% + 16px);top:50%;transform:translateY(-50%);background:#101a36;border:2px solid #3fc1a5;border-radius:10px;padding:6px 12px;white-space:nowrap;z-index:5;font-weight:700;color:var(--txt);pointer-events:none}
+.bulle{position:absolute;right:calc(100% + 16px);top:50%;transform:translateY(-50%);background:#101a36;border:2px solid #3fc1a5;border-radius:10px;padding:6px 12px;white-space:nowrap;z-index:5;font-weight:700;color:var(--txt);pointer-events:none}
+.bulle.adroite{right:auto;left:calc(100% + 16px)}
 .bulle .egal{align-items:center}
 .bulle .calc{font-size:15px}
 .bulle .calc:nth-child(3n+1){text-align:right}
@@ -246,7 +252,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
 #mApercu .grosNombre{font-size:44px;font-weight:800;font-family:ui-monospace,Consolas,monospace}
 #mErreur{min-height:22px;margin:10px 0 4px;color:var(--warn);font-weight:700;font-size:14px}
 #modele .boutons{display:flex;gap:10px;justify-content:flex-end}
-@media (max-width:760px),(max-height:500px){ #btnModele .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
+@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
 .angle{position:relative;display:inline-block;padding-top:.45em;line-height:1}
 .angle::before{content:"";position:absolute;left:2%;right:2%;top:0;height:.42em;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolyline points='2,19 50,3 98,19' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E") center/100% 100% no-repeat;
@@ -292,6 +298,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <button class="btn main" id="btnLancer">▶ Lancer la vérification</button>
     <button class="btn" id="btnTous">⏩ Tout tester</button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
+    <button class="btn" id="btnSolution">💡<span class="txt"> Résolution</span></button>
   </div>
   <div id="msg"></div>
 </footer>
@@ -346,7 +353,7 @@ const ACTIVITES = [
     titre: "Activité 0 — Multiple de 10",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 10.",
     conditions: [
-      { key: "u0", texte: "Le chiffre des unités de n est 0", test: n => n % 10 === 0, unite: true }
+      { key: "u0", texte: "Est-ce que le chiffre des unités de n est 0\u00a0?", test: n => n % 10 === 0, unite: true }
     ],
     sorties: [
       { key: "oui", texte: "n est un multiple de 10" },
@@ -360,8 +367,8 @@ const ACTIVITES = [
     titre: "Activité 1 — Multiple de 5",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>n</b> est un multiple de 5.",
     conditions: [
-      { key: "u0", texte: "Le chiffre des unités de n est 0", test: n => n % 10 === 0, unite: true },
-      { key: "u5", texte: "Le chiffre des unités de n est 5", test: n => n % 10 === 5, unite: true }
+      { key: "u0", texte: "Est-ce que le chiffre des unités de n est 0\u00a0?", test: n => n % 10 === 0, unite: true },
+      { key: "u5", texte: "Est-ce que le chiffre des unités de n est 5\u00a0?", test: n => n % 10 === 5, unite: true }
     ],
     sorties: [
       { key: "oui", texte: "n est un multiple de 5" },
@@ -380,10 +387,10 @@ const ACTIVITES = [
     variables: ["k"],
     etatInitial: n => ({ n }),
     conditions: [
-      { key: "q10", texte: "k ≥ 10", test: e => e.k == null ? null : e.k >= 10, valeurs: e => e.k == null ? null : `${e.k} ${e.k >= 10 ? "≥" : "<"} 10` },
-      { key: "q3", texte: "k = 3", test: e => e.k == null ? null : e.k === 3, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 3 ? "=" : "≠"} 3` },
-      { key: "q6", texte: "k = 6", test: e => e.k == null ? null : e.k === 6, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 6 ? "=" : "≠"} 6` },
-      { key: "q9", texte: "k = 9", test: e => e.k == null ? null : e.k === 9, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 9 ? "=" : "≠"} 9` }
+      { key: "q10", texte: "Est-ce que k ≥ 10\u00a0?", test: e => e.k == null ? null : e.k >= 10, valeurs: e => e.k == null ? null : `${e.k} ${e.k >= 10 ? "≥" : "<"} 10` },
+      { key: "q3", texte: "Est-ce que k = 3\u00a0?", test: e => e.k == null ? null : e.k === 3, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 3 ? "=" : "≠"} 3` },
+      { key: "q6", texte: "Est-ce que k = 6\u00a0?", test: e => e.k == null ? null : e.k === 6, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 6 ? "=" : "≠"} 6` },
+      { key: "q9", texte: "Est-ce que k = 9\u00a0?", test: e => e.k == null ? null : e.k === 9, valeurs: e => e.k == null ? null : `${e.k} ${e.k === 9 ? "=" : "≠"} 9` }
     ],
     actions: [
       { key: "qn", texte: "k prend la valeur n", f: e => ({ ...e, k: e.n }) },
@@ -411,8 +418,8 @@ const ACTIVITES = [
     variables: ["r"],
     etatInitial: n => ({ n }),
     conditions: [
-      { key: "i7", texte: "r ≥ 7", test: e => e.r == null ? null : e.r >= 7, valeurs: e => e.r == null ? null : `${e.r} ${e.r >= 7 ? "≥" : "<"} 7` },
-      { key: "i0", texte: "r = 0", test: e => e.r == null ? null : e.r === 0, valeurs: e => e.r == null ? null : `${e.r} ${e.r === 0 ? "=" : "≠"} 0` }
+      { key: "i7", texte: "Est-ce que r ≥ 7\u00a0?", test: e => e.r == null ? null : e.r >= 7, valeurs: e => e.r == null ? null : `${e.r} ${e.r >= 7 ? "≥" : "<"} 7` },
+      { key: "i0", texte: "Est-ce que r = 0\u00a0?", test: e => e.r == null ? null : e.r === 0, valeurs: e => e.r == null ? null : `${e.r} ${e.r === 0 ? "=" : "≠"} 0` }
     ],
     // blocs Action : ils modifient r, puis la machine continue
     actions: [
@@ -441,13 +448,13 @@ const ACTIVITES = [
     etatInitial: t => ({ t, calc: [] }),
     suiviTests: true,   // la machine retient quelles conditions ont été testées, et avec quels calculs déjà faits
     conditions: [
-      { key: "gAB", texte: "AB est le plus grand côté", test: e => plusGrand(e.t) === "AB", cote: "AB" },
-      { key: "gAC", texte: "AC est le plus grand côté", test: e => plusGrand(e.t) === "AC", cote: "AC" },
-      { key: "gBC", texte: "BC est le plus grand côté", test: e => plusGrand(e.t) === "BC", cote: "BC" },
+      { key: "gAB", texte: "Est-ce que AB est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AB", cote: "AB" },
+      { key: "gAC", texte: "Est-ce que AC est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AC", cote: "AC" },
+      { key: "gBC", texte: "Est-ce que BC est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "BC", cote: "BC" },
       // « lie » : blocs de calcul qui clignotent quand on teste cette égalité
-      { key: "egalA", texte: "BC² = AB² + AC²", test: e => egalite(e.t[2], e.t[0], e.t[1]), lie: ["cBC", "sABAC"], valeurs: e => egaliteValeurs(e.t[2], e.t[0], e.t[1]) },
-      { key: "egalB", texte: "AC² = AB² + BC²", test: e => egalite(e.t[1], e.t[0], e.t[2]), lie: ["cAC", "sABBC"], valeurs: e => egaliteValeurs(e.t[1], e.t[0], e.t[2]) },
-      { key: "egalC", texte: "AB² = AC² + BC²", test: e => egalite(e.t[0], e.t[1], e.t[2]), lie: ["cAB", "sACBC"], valeurs: e => egaliteValeurs(e.t[0], e.t[1], e.t[2]) }
+      { key: "egalA", texte: "Est-ce que BC² = AB² + AC²\u00a0?", test: e => egalite(e.t[2], e.t[0], e.t[1]), lie: ["cBC", "sABAC"], valeurs: e => egaliteValeurs(e.t[2], e.t[0], e.t[1]) },
+      { key: "egalB", texte: "Est-ce que AC² = AB² + BC²\u00a0?", test: e => egalite(e.t[1], e.t[0], e.t[2]), lie: ["cAC", "sABBC"], valeurs: e => egaliteValeurs(e.t[1], e.t[0], e.t[2]) },
+      { key: "egalC", texte: "Est-ce que AB² = AC² + BC²\u00a0?", test: e => egalite(e.t[0], e.t[1], e.t[2]), lie: ["cAB", "sACBC"], valeurs: e => egaliteValeurs(e.t[0], e.t[1], e.t[2]) }
     ],
     // blocs de calcul : le détail s'affiche à côté du bloc, ligne par ligne
     actions: [
@@ -497,9 +504,9 @@ const ACTIVITES = [
     affiche: t => figureCotes(t),
     nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
     conditions: [
-      { key: "egalA", texte: "BC² = AB² + AC²", test: t => egalite(t[2], t[0], t[1]), valeurs: t => egaliteValeurs(t[2], t[0], t[1]) },
-      { key: "egalB", texte: "AC² = AB² + BC²", test: t => egalite(t[1], t[0], t[2]), valeurs: t => egaliteValeurs(t[1], t[0], t[2]) },
-      { key: "egalC", texte: "AB² = AC² + BC²", test: t => egalite(t[0], t[1], t[2]), valeurs: t => egaliteValeurs(t[0], t[1], t[2]) }
+      { key: "egalA", texte: "Est-ce que BC² = AB² + AC²\u00a0?", test: t => egalite(t[2], t[0], t[1]), valeurs: t => egaliteValeurs(t[2], t[0], t[1]) },
+      { key: "egalB", texte: "Est-ce que AC² = AB² + BC²\u00a0?", test: t => egalite(t[1], t[0], t[2]), valeurs: t => egaliteValeurs(t[1], t[0], t[2]) },
+      { key: "egalC", texte: "Est-ce que AB² = AC² + BC²\u00a0?", test: t => egalite(t[0], t[1], t[2]), valeurs: t => egaliteValeurs(t[0], t[1], t[2]) }
     ],
     sorties: [
       { key: "rectA", texte: "ABC est rectangle en A" },
@@ -521,10 +528,10 @@ const ACTIVITES = [
     nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
     etatInitial: t => ({ t }),
     conditions: [
-      { key: "rect", texte: "Le triangle est rectangle", test: e => e.t.hyp != null, figure: true },
-      { key: "ahyp", texte: "a est l'hypoténuse", test: e => e.t.hyp === "a", cote: "BC" },
-      { key: "chyp", texte: "c est l'hypoténuse", test: e => e.t.hyp === "c", cote: "AB" },
-      { key: "bhyp", texte: "b est l'hypoténuse", test: e => e.t.hyp === "b", cote: "AC" }
+      { key: "rect", texte: "Est-ce que le triangle est rectangle\u00a0?", test: e => e.t.hyp != null, figure: true },
+      { key: "ahyp", texte: "Est-ce que le côté a est l'hypoténuse\u00a0?", test: e => e.t.hyp === "a", cote: "BC" },
+      { key: "chyp", texte: "Est-ce que le côté c est l'hypoténuse\u00a0?", test: e => e.t.hyp === "c", cote: "AB" },
+      { key: "bhyp", texte: "Est-ce que le côté b est l'hypoténuse\u00a0?", test: e => e.t.hyp === "b", cote: "AC" }
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
@@ -576,8 +583,69 @@ const ACTIVITES = [
               { b: 15, c: 9, hyp: "b" }, { b: 10, c: 6, hyp: "b" }, { b: 6, c: 8, hyp: "a" }, { b: 5, c: 7, hyp: null, aDessin: 6.2 }]
   },
   {
+    id: "pythagore-segments",
+    titre: "Activité 8 — Calculer la longueur AB avec le théorème de Pythagore",
+    consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC.",
+    entree: "Le triangle :",
+    largeurDepart: 420, hauteurDepart: 146,
+    // chaque valeur : longueurs AC et BC connues, hyp = côté hypoténuse ("AB", "AC", "BC") ou null si le triangle n'est pas rectangle
+    affiche: t => figureSegments(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    conditions: [
+      { key: "rect", texte: "Est-ce que le triangle est rectangle\u00a0?", test: e => e.t.hyp != null, figure: true },
+      { key: "hAB", texte: "Est-ce que [AB] est l'hypoténuse\u00a0?", test: e => e.t.hyp === "AB", cote: "AB" },
+      { key: "hBC", texte: "Est-ce que [BC] est l'hypoténuse\u00a0?", test: e => e.t.hyp === "BC", cote: "BC" },
+      { key: "hAC", texte: "Est-ce que [AC] est l'hypoténuse\u00a0?", test: e => e.t.hyp === "AC", cote: "AC" }
+    ],
+    // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
+    actions: [
+      { key: "eqAB", texte: "AC² + BC² = AB²", f: e => ({ ...e, eq: "AB" }) },
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }) },
+      { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" }) },
+      { key: "eqAC", texte: "AB² + BC² = AC²", f: e => ({ ...e, eq: "AC" }) },
+      { key: "isoAC", texte: "AB² = AC² − BC²", f: e => ({ ...e, isoleAC: e.eq === "AC" }) }
+    ],
+    sorties: [
+      { key: "fBC", texte: "AB = " + rac("BC² − AC²") },
+      { key: "fAC", texte: "AB = " + rac("AC² − BC²") },
+      { key: "fAB", texte: "AB = " + rac("AC² + BC²") },
+      { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" },
+      // pour la branche impossible : rectangle, mais aucun des trois côtés ne serait l'hypoténuse
+      { key: "absurde", texte: "C'est absurde" }
+    ],
+    attendu: t => ({ AB: "fAB", BC: "fBC", AC: "fAC" })[t.hyp] || "nc",
+    // bonne fin : jamais en rouge ; égalité ou soustraction oubliée = étape manquante (orange)
+    valide: (t, e, fin) => {
+      const att = ({ AB: "fAB", BC: "fBC", AC: "fAC" })[t.hyp] || "nc";
+      if (fin !== att) return false;
+      if (fin === "fAB" && e.eq !== "AB") return "etape";
+      if (fin === "fBC" && !(e.eq === "BC" && e.isoleBC)) return "etape";
+      if (fin === "fAC" && !(e.eq === "AC" && e.isoleAC)) return "etape";
+      return true;
+    },
+    // quand la machine arrive sur une Fin de calcul : égalité avec les valeurs, terme sous la racine, puis valeur de AB
+    detailFin: (t, fin) => {
+      if (fin === "nc" || fin === "absurde") return null;
+      const [x, op, y] = fin === "fAB" ? [t.AC, "+", t.BC] : fin === "fBC" ? [t.BC, "−", t.AC] : [t.AC, "−", t.BC];
+      const sq = op === "+" ? x*x + y*y : x*x - y*y;
+      const l1 = "AB = " + rac(`${fr(x)}² ${op} ${fr(y)}²`);
+      if (sq < 0) return [l1, "impossible : " + fr(x) + "² − " + fr(y) + "² < 0"];
+      const ab = Math.sqrt(sq);
+      return [l1, "AB = " + rac(fr(r2(sq))), Number.isInteger(ab) ? `AB = ${ab}` : `AB ≈ ${fr(r2(ab))}`];
+    },
+    bilan: (t, e) => {
+      if (!t.hyp) return "";
+      const [x, op, y] = t.hyp === "AB" ? [t.AC, "+", t.BC] : t.hyp === "BC" ? [t.BC, "−", t.AC] : [t.AC, "−", t.BC];
+      const sq = op === "+" ? x*x + y*y : x*x - y*y;
+      return `AB = ${rac(`${fr(x)}² ${op} ${fr(y)}²`)} = ${rac(fr(r2(sq)))} = ${fr(r2(Math.sqrt(sq)))}.`;
+    },
+    nombres: [{ AC: 3, BC: 4, hyp: "AB" }, { AC: 6, BC: 10, hyp: "BC" }, { AC: 13, BC: 5, hyp: "AC" }, { AC: 4, BC: 6, hyp: null, ABdessin: 5 },
+              { AC: 15, BC: 9, hyp: "AC" }, { AC: 10, BC: 6, hyp: "AC" }, { AC: 6, BC: 8, hyp: "AB" }, { AC: 5, BC: 7, hyp: null, ABdessin: 6.2 }]
+  },
+  {
     id: "pythagore-direct",
-    titre: "Activité 8 — Théorème de Pythagore",
+    titre: "Activité 9 — Théorème de Pythagore",
     consigne: "Fais un logigramme qui permet de dire ce que le théorème de Pythagore permet de conclure sur un triangle ABC dont on connaît les angles.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -585,9 +653,9 @@ const ACTIVITES = [
     affiche: t => figureAngles(t),
     nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
     conditions: [
-      { key: "rectA", texte: "Le triangle ABC est rectangle en A", test: t => t[0] === 90, figure: true },
-      { key: "rectB", texte: "Le triangle ABC est rectangle en B", test: t => t[1] === 90, figure: true },
-      { key: "rectC", texte: "Le triangle ABC est rectangle en C", test: t => t[2] === 90, figure: true }
+      { key: "rectA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: t => t[0] === 90, figure: true },
+      { key: "rectB", texte: "Est-ce que le triangle ABC est rectangle en B\u00a0?", test: t => t[1] === 90, figure: true },
+      { key: "rectC", texte: "Est-ce que le triangle ABC est rectangle en C\u00a0?", test: t => t[2] === 90, figure: true }
     ],
     sorties: [
       { key: "egal", texte: "BC² = AB² + AC²" },
@@ -602,7 +670,7 @@ const ACTIVITES = [
   },
   {
     id: "solution",
-    titre: "Activité 9 — Un nombre est-il solution ?",
+    titre: "Activité 10 — Un nombre est-il solution ?",
     consigne: "Fais un logigramme qui permet de vérifier si un nombre <b>x</b> est solution de l'équation <b>3x − 5 = 2x + 1</b>.",
     entree: "x =",
     affiche: x => fr(x),
@@ -611,7 +679,7 @@ const ACTIVITES = [
     suiviTests: true,
     conditions: [
       // quand on teste l'égalité, les deux blocs de calcul clignotent
-      { key: "egal", texte: "3x − 5 = 2x + 1", test: e => Math.abs(membreG(e.t) - membreD(e.t)) < 1e-9, lie: ["cG", "cD"], valeurs: e => `${fr(r2(membreG(e.t)))} ${Math.abs(membreG(e.t) - membreD(e.t)) < 1e-9 ? "=" : "≠"} ${fr(r2(membreD(e.t)))}` }
+      { key: "egal", texte: "Est-ce que 3x − 5 = 2x + 1\u00a0?", test: e => Math.abs(membreG(e.t) - membreD(e.t)) < 1e-9, lie: ["cG", "cD"], valeurs: e => `${fr(r2(membreG(e.t)))} ${Math.abs(membreG(e.t) - membreD(e.t)) < 1e-9 ? "=" : "≠"} ${fr(r2(membreD(e.t)))}` }
     ],
     actions: [
       { key: "cG", texte: "On calcule 3x − 5", f: e => calcule(e, "cG"),
@@ -683,6 +751,24 @@ const MODELES = {
       return null;
     }
   },
+  "pythagore-segments": {
+    champs: [...COTES(["AC", "BC"], [5, 12]),
+      { k: "rect", label: "Le triangle est rectangle", type: "select", choix: [["oui", "Oui"], ["non", "Non"]], def: "oui" },
+      { k: "hyp", label: "Hypoténuse", type: "select", choix: [["AB", "[AB]"], ["AC", "[AC]"], ["BC", "[BC]"]], def: "AB", si: f => f.rect !== "non" },
+      { k: "ABdessin", label: "AB = (pour dessiner le triangle)", type: "number", min: 0.1, step: 0.1, def: 9, unite: "cm", si: f => f.rect === "non" }],
+    construire: f => ({ AC: nb(f.AC), BC: nb(f.BC), hyp: f.rect === "non" || !f.hyp ? null : f.hyp, ABdessin: nb(f.ABdessin) }),
+    erreur: f => {
+      const ac = nb(f.AC), bc = nb(f.BC), rect = f.rect !== "non" && !!f.hyp;
+      if (!(ac > 0 && bc > 0)) return "Les longueurs AC et BC doivent être positives.";
+      if (rect && f.hyp === "BC" && !(bc > ac)) return "Si [BC] est l'hypoténuse, BC doit être plus grand que AC.";
+      if (rect && f.hyp === "AC" && !(ac > bc)) return "Si [AC] est l'hypoténuse, AC doit être plus grand que BC.";
+      if (!rect){
+        const ab = nb(f.ABdessin), e = erreurTriangle(ab, ac, bc); if (e) return e;
+        if (egalite(ab, ac, bc) || egalite(ac, ab, bc) || egalite(bc, ab, ac)) return "Avec ces longueurs, le triangle est rectangle : choisis « Oui » et son hypoténuse.";
+      }
+      return null;
+    }
+  },
   "pythagore-direct": {
     // angles notés avec trois lettres (BAC, ABC, ACB), le chapeau couvre les trois lettres
     champs: [{ k: "A", label: angle("BAC") + " =", type: "number", min: 1, max: 178, step: 1, def: 90, unite: "°" },
@@ -702,6 +788,20 @@ const MODELES = {
 };
 // angle noté avec un chapeau qui couvre toutes les lettres (ex. ACB)
 function angle(l){ return `<span class="angle">${l}</span>`; }
+// logigrammes corrigés (bouton « Résolution »)
+const SOLUTIONS = {
+  "multiple10": { blocks: [{id:1,type:"start",x:400,y:30},{id:2,type:"cond",key:"u0",x:400,y:190},{id:3,type:"out",key:"oui",x:250,y:420},{id:4,type:"out",key:"non",x:700,y:420}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:3},{from:2,port:"non",to:4}] },
+  "multiple5": { blocks: [{id:1,type:"start",x:475,y:30},{id:2,type:"cond",key:"u0",x:300,y:190},{id:3,type:"cond",key:"u5",x:740,y:190},{id:4,type:"out",key:"oui",x:300,y:430},{id:5,type:"out",key:"non",x:1180,y:430}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:4},{from:2,port:"non",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
+  "multiple3": { blocks: [{id:1,type:"start",x:270,y:20},{id:2,type:"act",key:"qn",x:305,y:130},{id:3,type:"cond",key:"q10",x:295,y:250},{id:4,type:"act",key:"qsomme",x:40,y:470},{id:5,type:"cond",key:"q3",x:640,y:470},{id:6,type:"cond",key:"q6",x:1080,y:470},{id:7,type:"cond",key:"q9",x:1520,y:470},{id:8,type:"out",key:"oui",x:1080,y:720},{id:9,type:"out",key:"non",x:1960,y:720}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:8},{from:5,port:"non",to:6},{from:6,port:"oui",to:8},{from:6,port:"non",to:7},{from:7,port:"oui",to:8},{from:7,port:"non",to:9}] },
+  "multiple7-i": { blocks: [{id:1,type:"start",x:470,y:20},{id:2,type:"act",key:"in",x:510,y:130}, {id:3,type:"cond",key:"i7",x:480,y:250},{id:4,type:"act",key:"imoins7",x:230,y:470},{id:5,type:"cond",key:"i0",x:780,y:400}, {id:6,type:"out",key:"oui",x:640,y:660},{id:7,type:"out",key:"non",x:1000,y:660}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
+  "pythagore-calculs": { blocks: [{id:1,type:"start",x:530,y:20},{id:10,type:"cond",key:"gBC",x:300,y:190},{id:11,type:"act",key:"cBC",x:310,y:420},{id:12,type:"act",key:"sABAC",x:310,y:530},{id:13,type:"cond",key:"egalA",x:300,y:650},{id:14,type:"out",key:"rectA",x:300,y:880},{id:20,type:"cond",key:"gAC",x:740,y:190},{id:21,type:"act",key:"cAC",x:750,y:420},{id:22,type:"act",key:"sABBC",x:750,y:530},{id:23,type:"cond",key:"egalB",x:740,y:650},{id:24,type:"out",key:"rectB",x:740,y:880},{id:30,type:"cond",key:"gAB",x:1180,y:190},{id:31,type:"act",key:"cAB",x:1190,y:420},{id:32,type:"act",key:"sACBC",x:1190,y:530},{id:33,type:"cond",key:"egalC",x:1180,y:650},{id:34,type:"out",key:"rectC",x:1180,y:880},{id:99,type:"out",key:"nonrect",x:1620,y:880}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
+  "pythagore-rc": { blocks: [{id:1,type:"start",x:830,y:20},{id:2,type:"cond",key:"egalA",x:300,y:200},{id:5,type:"out",key:"rectA",x:300,y:440},{id:3,type:"cond",key:"egalB",x:900,y:200},{id:6,type:"out",key:"rectB",x:900,y:440},{id:4,type:"cond",key:"egalC",x:1500,y:200},{id:7,type:"out",key:"rectC",x:1500,y:440},{id:8,type:"out",key:"nonrect",x:2100,y:440}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
+  "pythagore-longueur": { blocks: [{id:1,type:"start",x:530,y:20},{id:2,type:"cond",key:"rect",x:620,y:200},{id:3,type:"out",key:"nc",x:1100,y:230},{id:10,type:"cond",key:"ahyp",x:300,y:440},{id:11,type:"act",key:"eqA",x:310,y:670},{id:15,type:"out",key:"plus",x:300,y:780},{id:20,type:"cond",key:"chyp",x:740,y:440},{id:21,type:"act",key:"eqC",x:750,y:670},{id:22,type:"act",key:"isole",x:750,y:780},{id:25,type:"out",key:"moins",x:740,y:890},{id:30,type:"cond",key:"bhyp",x:1180,y:440},{id:31,type:"act",key:"eqB",x:1190,y:670},{id:32,type:"act",key:"isoleB",x:1190,y:780},{id:35,type:"out",key:"moinsB",x:1180,y:890},{id:99,type:"out",key:"absurde",x:1620,y:670}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
+  "pythagore-segments": { blocks: [{id:1,type:"start",x:530,y:20},{id:2,type:"cond",key:"rect",x:620,y:200},{id:3,type:"out",key:"nc",x:1100,y:230},{id:10,type:"cond",key:"hAB",x:300,y:440},{id:11,type:"act",key:"eqAB",x:310,y:670},{id:15,type:"out",key:"fAB",x:300,y:780},{id:20,type:"cond",key:"hBC",x:740,y:440},{id:21,type:"act",key:"eqBC",x:750,y:670},{id:22,type:"act",key:"isoBC",x:750,y:780},{id:25,type:"out",key:"fBC",x:740,y:890},{id:30,type:"cond",key:"hAC",x:1180,y:440},{id:31,type:"act",key:"eqAC",x:1190,y:670},{id:32,type:"act",key:"isoAC",x:1190,y:780},{id:35,type:"out",key:"fAC",x:1180,y:890},{id:99,type:"out",key:"absurde",x:1620,y:670}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
+  "pythagore-direct": { blocks: [{id:1,type:"start",x:830,y:20},{id:2,type:"cond",key:"rectA",x:300,y:200},{id:5,type:"out",key:"egal",x:300,y:440},{id:3,type:"cond",key:"rectB",x:900,y:200},{id:6,type:"out",key:"egalB",x:900,y:440},{id:4,type:"cond",key:"rectC",x:1500,y:200},{id:7,type:"out",key:"egalC",x:1500,y:440},{id:8,type:"out",key:"nc",x:2100,y:440}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
+  "solution": { blocks: [{id:1,type:"start",x:420,y:20},{id:2,type:"act",key:"cG",x:420,y:150},{id:3,type:"act",key:"cD",x:420,y:270}, {id:4,type:"cond",key:"egal",x:410,y:390},{id:5,type:"out",key:"oui",x:150,y:620},{id:6,type:"out",key:"non",x:700,y:620}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"next",to:4},{from:4,port:"oui",to:5},{from:4,port:"non",to:6}] }
+};
+
 function lireModeles(){ try { return JSON.parse(localStorage.getItem("logimaths-modeles-" + act.id)) || []; } catch(_){ return []; } }
 function ecrireModeles(l){ try { localStorage.setItem("logimaths-modeles-" + act.id, JSON.stringify(l)); } catch(_){} }
 
@@ -791,6 +891,17 @@ function figureLongueur(t){
   return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, droit, sansSommets: true, W: 150, H: 112, pad: 28, ecart: 13,
     longueurs: [["B","C", "a=?", "#3d8bff"], ["A","C", "b=" + fr(t.b)], ["A","B", "c=" + fr(t.c)]] });
 }
+// triangle ABC dont on cherche AB (« AB = ? » en bleu) ; AC et BC sont connus
+function figureSegments(t){
+  const i = act.nombres.indexOf(t);
+  const ab = t.hyp === "AB" ? Math.sqrt(t.AC*t.AC + t.BC*t.BC) : t.hyp === "BC" ? Math.sqrt(t.BC*t.BC - t.AC*t.AC)
+           : t.hyp === "AC" ? Math.sqrt(t.AC*t.AC - t.BC*t.BC) : t.ABdessin;
+  const P = sommets(t.BC, t.AC, ab);
+  // l'angle droit est en face de l'hypoténuse
+  const droit = ({ AB: "C", BC: "A", AC: "B" })[t.hyp] || null;
+  return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, droit, W: 150, H: 112, pad: 28, ecart: 13,
+    longueurs: [["A","B", "AB=?", "#3d8bff"], ["A","C", "AC=" + fr(t.AC)], ["B","C", "BC=" + fr(t.BC)]] });
+}
 // activité 4 : triangle donné par ses longueurs [AB, AC, BC] → longueurs écrites sur la figure
 function figureCotes(t){
   const i = act.nombres.indexOf(t);
@@ -817,7 +928,7 @@ function etatInitial(){
 }
 function sauver(){
   // on n'enregistre pas les lumières du dernier test
-  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew"];
+  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew"];
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
 }
 function charger(){
@@ -856,6 +967,7 @@ function chargerActivite(i){
   if (!act.base) act.base = act.nombres.slice();
   remplirNombres();
   $("#btnModele").style.display = MODELES[act.id] ? "" : "none";
+  $("#btnSolution").style.display = SOLUTIONS[act.id] ? "" : "none";
   DIM.start.w = act.largeurDepart || 190; DIM.start.h = act.hauteurDepart || 60;
   nCourant = null; charger(); rendu(); effacerEtats();
   msg("", "");
@@ -921,6 +1033,33 @@ function majModele(){
   const v = M.construire(f);
   ap.innerHTML = act.affiche ? act.affiche(v) : `<span class="grosNombre">${v}</span>`;
 }
+/* ---- bouton « Résolution » : affiche le logigramme corrigé, en entier à l'écran ---- */
+// cadre la vue pour voir tout le logigramme (avec de la place à gauche pour les bulles)
+function ajusterVue(){
+  if (!blocks.length) return;
+  const x0 = Math.min(...blocks.map(b => b.x)) - 180, y0 = Math.min(...blocks.map(b => b.y)) - 30;
+  const x1 = Math.max(...blocks.map(b => b.x + DIM[b.type].w)) + 60, y1 = Math.max(...blocks.map(b => b.y + DIM[b.type].h)) + 40;
+  E = Math.min(1, (zone.clientWidth - 20) / (x1 - x0), (zone.clientHeight - 20) / (y1 - y0));
+  appliquerEchelle(); rendu(); majEtats();
+  zone.scrollLeft = Math.max(0, x0 * E - (zone.clientWidth - (x1 - x0) * E) / 2);
+  zone.scrollTop = Math.max(0, y0 * E - 10);
+}
+let solTimer = null;
+function afficherSolution(){
+  const S = SOLUTIONS[act.id], bt = $("#btnSolution"); if (!S) return;
+  // si le joueur a déjà commencé, il faut confirmer (son logigramme sera remplacé)
+  if (blocks.length && !solTimer){
+    bt.innerHTML = "⚠ Clique encore : ton logigramme sera remplacé"; bt.style.borderColor = "var(--ko)";
+    solTimer = setTimeout(() => { solTimer = null; bt.innerHTML = '💡<span class="txt"> Résolution</span>'; bt.style.borderColor = ""; }, 3000);
+    return;
+  }
+  clearTimeout(solTimer); solTimer = null; bt.innerHTML = '💡<span class="txt"> Résolution</span>'; bt.style.borderColor = "";
+  stopRun(); selPort = null; choisirBloc(null);
+  blocks = S.blocks.map(b => ({ ...b })); links = S.links.map(l => ({ ...l }));
+  nextId = Math.max(...blocks.map(b => b.id)) + 1;
+  apresModif(); ajusterVue();
+  msg("💡 Voici une résolution possible. Glisse une valeur dans la case et lance la vérification pour la voir fonctionner.", "");
+}
 function fermerModele(){ $("#modele").classList.remove("ouvert"); }
 function ajouterModele(){
   const M = MODELES[act.id], f = lireChamps();
@@ -930,10 +1069,17 @@ function ajouterModele(){
   const z = $("#nombres"); z.scrollLeft = z.scrollWidth;
 }
 
+// « Est-ce que BC² = AB² + AC² ? » → « Est-ce que » puis, à la ligne, la formule entière sans coupure
+const REL = /[=≠<>≥≤]/;
+function formuleDe(texte){ const m = /^Est-ce que (.*?)\u00a0\?$/.exec(texte); return m && REL.test(m[1]) ? m[1] : null; }
+function texteCondition(texte){
+  const f = formuleDe(texte);
+  return f ? `Est-ce que<br><span class="formule">${f}\u00a0?</span>` : texte;
+}
 function itemPalette(type, key, texte){
   const d = document.createElement("div");
   d.className = "pal " + type; d.dataset.key = key;
-  if (type === "cond") d.innerHTML = `<div class="bord"></div><div class="face">${texte}</div>`;
+  if (type === "cond") d.innerHTML = `<div class="bord"></div><div class="face">${texteCondition(texte)}</div>`;
   else d.innerHTML = texte;
   d.addEventListener("pointerdown", e => dragPalette(e, type, key, texte));
   return d;
@@ -954,9 +1100,7 @@ function texteBloc(b){
     return `${act.entree || "n ="} <span class="slot${i != null ? " plein" : ""}${b.cur != null && b.cur !== act.nombres[i] ? " change" : ""}">${contenu}</span>`;
   }
   if (b.type === "cond"){
-    const t = act.conditions.find(c => c.key === b.key)?.texte ?? "?";
-    // sous l'égalité / l'inégalité : la même avec les valeurs (elle clignote en blanc en apparaissant)
-    return b.valLigne ? `<div>${t}</div><div class="valcond${b.valFlash ? " flash" : ""}">${b.valLigne}</div>` : t;
+    return texteCondition(act.conditions.find(c => c.key === b.key)?.texte ?? "?");
   }
   if (b.type === "act"){
     const t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
@@ -1017,8 +1161,8 @@ function rendu(){
       if (p.label){
         const lb = document.createElement("div");
         lb.className = "plabel"; lb.dataset.port = p.name; lb.textContent = p.label;
-        if (p.name === "oui"){ lb.style.left = (p.x + 16 / E) + "px"; lb.style.top = (p.y - 4) + "px"; }
-        else { lb.style.left = (p.x - 6) + "px"; lb.style.top = (p.y - 30 / E) + "px"; }
+        if (p.name === "oui"){ lb.style.left = (p.x + 16 / Ep) + "px"; lb.style.top = (p.y - 4) + "px"; }
+        else { lb.style.left = (p.x - 6) + "px"; lb.style.top = (p.y - 30 / Ep) + "px"; }
         el.appendChild(lb);
       }
     });
@@ -1061,7 +1205,7 @@ function dessinerLiens(){
     if (!a || !t) return;
     const p = ports(a).find(p => p.name === l.port);
     const x1 = a.x + p.x, y1 = a.y + p.y;
-    const x2 = t.x + DIM[t.type].w/2, y2 = t.y - 12 / E - 1;
+    const x2 = t.x + DIM[t.type].w/2, y2 = t.y - 12 / Ep - 1;
     const dpath = cheminFleche(x1, y1, p.dir, x2, y2, a, t);
     const hit = document.createElementNS("http://www.w3.org/2000/svg", "path");
     hit.setAttribute("d", dpath); hit.setAttribute("class", "hit");
@@ -1077,12 +1221,14 @@ function dessinerLiens(){
 function coordWs(e){ const r = ws.getBoundingClientRect(); return { x: (e.clientX - r.left) / E, y: (e.clientY - r.top) / E }; }
 
 /* ---- zoom de la zone de travail (utile sur téléphone) ---- */
-let E = 1;
+let E = 1, Ep = 1;
 try { E = parseFloat(localStorage.getItem("logimaths-zoom")) || 0; } catch(_){}
 if (!E) E = (window.innerWidth < 760 || window.innerHeight < 500) ? 0.7 : 1;
 function appliquerEchelle(){
   E = Math.round(Math.min(1.3, Math.max(0.4, E)) * 100) / 100;
-  document.documentElement.style.setProperty("--E", E);
+  // les points, croix et étiquettes ne grossissent pas au-delà d'un dézoom de 0,75
+  Ep = Math.max(E, 0.75);
+  document.documentElement.style.setProperty("--E", Ep);
   const W = Math.max(1200, Math.ceil(zone.clientWidth / E)), H = Math.max(1100, Math.ceil(zone.clientHeight / E));
   ws.style.width = W + "px"; ws.style.height = H + "px";
   ws.style.transform = `scale(${E})`;
@@ -1255,7 +1401,7 @@ function dessinerTmp(){
   const c = cibleProche(pointeur);
   const k = Math.max(40, Math.min(130, Math.hypot(x2 - x1, y2 - y1) / 2));
   if (c){
-    x2 = c.x + DIM[c.type].w/2; y2 = c.y - 12 / E - 1; c2x = x2; c2y = y2 - k;
+    x2 = c.x + DIM[c.type].w/2; y2 = c.y - 12 / Ep - 1; c2x = x2; c2y = y2 - k;
     ws.querySelector(`.block[data-id="${c.id}"] .port.in`)?.classList.add("vise");
   }
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -1391,6 +1537,17 @@ function majEtats(){
     el.classList.toggle("etape", b.res === "etape");
     el.classList.toggle("stuck", !!b.stuck);
     if (b.type === "start" || b.type === "out" || b.type === "act" || b.type === "cond") el.querySelector(".face").innerHTML = texteBloc(b);
+    if (b.type === "cond"){
+      // bulle à gauche du losange : la comparaison des valeurs (ex. « 60,84 ≠ 61 »)
+      let bu = el.querySelector(":scope > .bulle");
+      if (b.valLigne){
+        if (!bu){ bu = document.createElement("div"); bu.className = "bulle bulle-cond"; el.appendChild(bu); }
+        bu.innerHTML = (b.valLignes || [b.valLigne]).map((l, k, t) => `<div class="valcond${b.valFlash && k === t.length - 1 ? " flash" : ""}">${l}</div>`).join("");
+      } else if (bu) bu.remove();
+      el.classList.toggle("abulle", !!b.valLigne);
+    }
+    // bulle à gauche du bloc ; s'il n'y a pas la place (bloc collé au bord gauche), elle passe à droite
+    el.querySelectorAll(".bulle").forEach(bu => bu.classList.toggle("adroite", b.x < bu.offsetWidth + 24));
     if (b.type === "start" && b.figFlash) el.querySelectorAll(".angledroit").forEach(x => x.classList.add("clignote"));
     if (b.type === "start" && b.coteFlash) el.querySelectorAll(".cote-" + b.coteFlash).forEach(x => x.classList.add("clignote"));
     if (b.type === "start" && b.uniteFlash){
@@ -1405,7 +1562,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; });
   links.forEach(l => delete l.lit);
 }
 
@@ -1517,9 +1674,17 @@ async function executer(i, vitesse, token){
           }
         });
         if (act.variables) start.varFlash = act.variables.filter(x => v && v[x] != null && membres.includes(fr(v[x])));
+        cur.valLignes = [ligne];
         majEtats();
         await attendre(Math.max(700, vitesse * 1.4)); if (token !== runToken) return null;
-        delete cur.valFlash; delete start.varFlash; blocks.forEach(b => delete b.bulleFlash);
+        delete start.varFlash; blocks.forEach(b => delete b.bulleFlash);
+        // 2e ligne : la condition écrite avec les lettres et le signe obtenu (ex. « BC² ≠ AB² + AC² »)
+        const f = formuleDe(c.texte), signe = (/\s([=≠<>≥≤])\s/.exec(ligne) || [])[1];
+        if (f && signe){
+          cur.valLignes = [ligne, f.replace(/\s[=≠<>≥≤]\s/, ` ${signe} `)]; majEtats();
+          await attendre(Math.max(700, vitesse * 1.4)); if (token !== runToken) return null;
+        }
+        delete cur.valFlash;
       }
     }
     cur.lit = true; majEtats(); await attendre(delai(cur));
@@ -1582,6 +1747,7 @@ async function testerTous(){
 /* ===================== Démarrage ===================== */
 $("#zMoins").onclick = () => zoomer(1 / 1.2);
 $("#btnModele").onclick = ouvrirModele;
+$("#btnSolution").onclick = afficherSolution;
 $("#mAnnuler").onclick = fermerModele;
 $("#mAjouter").onclick = ajouterModele;
 $("#modele").addEventListener("pointerdown", e => { if (e.target.id === "modele") fermerModele(); });

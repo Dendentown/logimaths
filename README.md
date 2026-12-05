@@ -47,12 +47,18 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « a = √c² − b² », « a = √b² − c² », « a = √c² + b² » (barre de la racine sur tout le calcul), « On ne peut pas utiliser le théorème de Pythagore », « C'est absurde »
 - En arrivant sur une Fin de calcul, le bloc affiche l'égalité avec les valeurs, puis le terme sous la racine calculé, puis la valeur de a.
 
-## Activité 8 — Théorème de Pythagore
+## Activité 8 — Calculer la longueur AB avec le théorème de Pythagore
+- Comme l'activité 7, mais avec les segments : on cherche AB (« AB = ? » en bleu), on connaît AC et BC.
+- Conditions : « Le triangle est rectangle », « [AB] est l'hypoténuse », « [BC] est l'hypoténuse », « [AC] est l'hypoténuse »
+- Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
+- Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore », « C'est absurde »
+
+## Activité 9 — Théorème de Pythagore
 - On connaît les angles du triangle ABC. Entrée : `Â ; B̂ ; Ĉ = [   ]`
 - Conditions : « Le triangle ABC est rectangle en A », « Le triangle ABC est rectangle en B », « Le triangle ABC est rectangle en C »
 - Fin : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² », « On ne peut pas conclure avec le théorème de Pythagore »
 
-## Activité 9 — Un nombre est-il solution ?
+## Activité 10 — Un nombre est-il solution ?
 - Équation : 3x − 5 = 2x + 1. Entrée : `x = [   ]` (nombres négatifs et décimaux possibles)
 - Actions : « On calcule 3x − 5 », « On calcule 2x + 1 » — le calcul s'affiche à côté du bloc, ligne par ligne
 - Condition : « 3x − 5 = 2x + 1 » (les deux blocs de calcul clignotent quand on la teste)
@@ -60,8 +66,16 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Bonne fin sans avoir calculé les deux membres avant la comparaison : il manque une étape (orange).
 
 ## Conditions avec les valeurs
-Pour chaque condition qui est une égalité ou une inégalité (k ≥ 10, r = 0, BC² = AB² + AC², 3x − 5 = 2x + 1…), la même relation écrite avec les valeurs apparaît sous la condition en clignotant, puis le losange s'allume. Le symbole s'adapte : « 25 = 25 », « 60,84 ≠ 61 », « 4 < 10 ».
-Les valeurs calculées plus tôt sur le chemin (bulles des blocs « On calcule », variable k ou r) qui apparaissent dans cette ligne clignotent en même temps.
+Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).
+Pour chaque condition qui est une égalité ou une inégalité, une petite bulle noire apparaît à gauche du losange :
+1. les nombres comparés, avec le bon symbole : « 25 = 25 », « 60,84 ≠ 61 », « 4 < 10 » ;
+2. puis la relation en lettres avec le symbole obtenu : « BC² ≠ AB² + AC² », pour montrer qu'on a vérifié.
+Ensuite le losange s'allume. Les valeurs calculées plus tôt sur le chemin (bulles des blocs « On calcule », variable k ou r) qui apparaissent dans la bulle clignotent en même temps.
+Les bulles de calcul des actions sont aussi à gauche du bloc (elles passent à droite s'il n'y a pas la place).
+
+## Résolution
+Le bouton **💡 Résolution** affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
+Dans les corrigés, les conditions qui se ressemblent sont alignées sur une même ligne, dans l'ordre de vérification.
 
 ## Comment jouer
 - Glisser un bloc de la palette dans la zone (ou le toucher).
