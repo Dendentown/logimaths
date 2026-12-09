@@ -96,6 +96,7 @@ svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;strok
 #zoneBox{flex:1;position:relative;min-width:0;min-height:0}
 #zone{position:absolute;inset:0;overflow:auto}
 #wsWrap{position:relative}
+#btnSolution{position:absolute;right:12px;top:12px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
 #btnVitesse{min-width:64px;font-weight:700}
 #btnVitesse.rapide{border-color:var(--or);color:var(--or)}
@@ -336,6 +337,8 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
       </svg>
     </div></div>
   </div>
+  <!-- en haut à droite de la zone de dessin : ne bouge pas quand on fait défiler le logigramme -->
+  <button class="btn" id="btnSolution" title="Afficher le logigramme corrigé">💡<span class="txt"> Résolution</span></button>
   <div id="zoom"><button class="btn" id="zMoins" title="Dézoomer">−</button><button class="btn" id="zPlus" title="Zoomer">+</button></div>
   </div>
 </main>
@@ -346,10 +349,9 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
   </div>
   <div class="ligne">
     <button class="btn main" id="btnLancer">▶ Lancer la vérification</button>
-    <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
     <button class="btn" id="btnTous">⏩ Tout tester</button>
+    <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
-    <button class="btn" id="btnSolution">💡<span class="txt"> Résolution</span></button>
   </div>
   <div id="msg"></div>
 </footer>

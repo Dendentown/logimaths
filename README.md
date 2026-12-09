@@ -88,13 +88,13 @@ Les valeurs calculées plus tôt sur le chemin (bulles des blocs « On calcule �
 Les bulles de calcul des actions sont aussi à gauche du bloc (elles passent à droite s'il n'y a pas la place).
 
 ## Résolution
-Le bouton **💡 Résolution** affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
+Le bouton **💡 Résolution** (en haut à droite de la zone de dessin) affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
 Dans les corrigés, les conditions qui se ressemblent sont alignées sur une même ligne, dans l'ordre de vérification. Les colonnes sont resserrées et les lignes espacées : le corrigé tient en largeur, on défile seulement de haut en bas. Le Début est placé juste au-dessus du premier bloc.
 Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.
 
 ## Comment jouer
 - Pendant la vérification, les valeurs comparées, les calculs, l'angle droit, le chiffre des unités et les côtés clignotent en **doré** (trois éclats). Les blocs « On calcule » ne changent pas de couleur pendant la vérification d'une condition : seules les valeurs de leurs bulles clignotent (le rappel).
-- Le bouton **🐢 ×1** à côté de « Lancer la vérification » change la vitesse : 🐢 ×1 (lent), 🐇 ×2, 🚀 ×4. Le choix est gardé dans le navigateur.
+- Le bouton **🐢 ×1** après « Tout tester » change la vitesse : 🐢 ×1 (lent), 🐇 ×2, 🚀 ×4. Le choix est gardé dans le navigateur.
 - Le message en bas dit simplement « ✔ Réponse juste », « ✘ Réponse fausse » ou « ⚠ Réponse juste mais incomplète » (et, avec « Tout tester », pour combien de valeurs).
 - Le bouton en haut (avec le titre de l'activité) ouvre le menu des activités, rangées par thèmes. L'activité en cours est en blanc.
 - Glisser un bloc de la palette dans la zone (ou le toucher).
