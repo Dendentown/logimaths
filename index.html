@@ -68,6 +68,8 @@ main{flex:1;display:flex;min-height:0}
 .var.flash{animation:flashLigne var(--dflash) ease-out}
 .unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
 svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
+svg .arcsommet{visibility:hidden}
+svg .arcsommet.clignote{visibility:visible;fill:var(--or);fill-opacity:.35;stroke-linejoin:round;animation:clignoteAngle var(--dflash) ease-in-out;stroke:var(--or);stroke-width:3;filter:drop-shadow(0 0 4px var(--orH))}
 svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:4;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
 @keyframes clignoteAngle{0%,33%,66%,100%{opacity:1}16%,50%,83%{opacity:.1}}
 .valcond.flash{animation:flashLigne var(--dflash) ease-out}
@@ -682,10 +684,10 @@ const ACTIVITES = [
     etatInitial: t => ({ t }),
     conditions: [
       // rectangle en A : l'hypoténuse est [BC] ; en B : [AC] ; en C : [AB]
-      // pendant la vérification, les deux côtés qui partent du sommet clignotent (et l'angle droit s'il est là)
-      { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => e.t.hyp === "BC", sommet: ["AB", "AC"] },
-      { key: "rB", texte: "Est-ce que le triangle ABC est rectangle en B\u00a0?", test: e => e.t.hyp === "AC", sommet: ["AB", "BC"] },
-      { key: "rC", texte: "Est-ce que le triangle ABC est rectangle en C\u00a0?", test: e => e.t.hyp === "AB", sommet: ["AC", "BC"] }
+      // pendant la vérification, seul l'angle au sommet clignote : l'angle droit s'il est là, sinon un arc dessiné pour l'occasion
+      { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => e.t.hyp === "BC", sommet: "A" },
+      { key: "rB", texte: "Est-ce que le triangle ABC est rectangle en B\u00a0?", test: e => e.t.hyp === "AC", sommet: "B" },
+      { key: "rC", texte: "Est-ce que le triangle ABC est rectangle en C\u00a0?", test: e => e.t.hyp === "AB", sommet: "C" }
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
@@ -921,7 +923,15 @@ function dessinTriangle(P, opts){
   if (opts.droit){
     const V = S[opts.droit], [k1, k2] = "ABC".replace(opts.droit, "").split("");
     const a = u(S[k1], V), b = u(S[k2], V), d = 9;
-    svg += `<polyline points="${f(V[0]+a[0]*d)},${f(V[1]+a[1]*d)} ${f(V[0]+a[0]*d+b[0]*d)},${f(V[1]+a[1]*d+b[1]*d)} ${f(V[0]+b[0]*d)},${f(V[1]+b[1]*d)}" class="angledroit" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    svg += `<polyline points="${f(V[0]+a[0]*d)},${f(V[1]+a[1]*d)} ${f(V[0]+a[0]*d+b[0]*d)},${f(V[1]+a[1]*d+b[1]*d)} ${f(V[0]+b[0]*d)},${f(V[1]+b[1]*d)}" class="angledroit angle-${opts.droit}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  }
+  // arcs cachés aux autres sommets : ils n'apparaissent que pour clignoter (« rectangle en A ? »)
+  for (const k of "ABC"){
+    if (k === opts.droit) continue;
+    const V = S[k], [k1, k2] = "ABC".replace(k, "").split("");
+    const a = u(S[k1], V), b = u(S[k2], V), R = 16, sweep = a[0]*b[1] - a[1]*b[0] > 0 ? 1 : 0;
+    // secteur légèrement coloré + arc, pour que même un angle très fermé se voie
+    svg += `<path class="arcsommet angle-${k}" d="M${f(V[0])} ${f(V[1])} L${f(V[0]+a[0]*R)} ${f(V[1]+a[1]*R)} A${R} ${R} 0 0 ${sweep} ${f(V[0]+b[0]*R)} ${f(V[1]+b[1]*R)} Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>`;
   }
   // mesures d'angles écrites sur la figure (arc + valeur)
   (opts.angles || []).forEach(([k, txt]) => {
@@ -1018,7 +1028,7 @@ function etatInitial(){
 }
 function sauver(){
   // on n'enregistre pas les lumières du dernier test
-  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist"];
+  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash"];
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
 }
 function charger(){
@@ -1682,6 +1692,7 @@ function majEtats(){
     }
     // bulle à gauche du bloc ; s'il n'y a pas la place (bloc collé au bord gauche), elle passe à droite
     el.querySelectorAll(".bulle").forEach(bu => bu.classList.toggle("adroite", b.x < bu.offsetWidth + 24));
+    if (b.type === "start" && b.angleFlash) el.querySelectorAll(".angle-" + b.angleFlash).forEach(x => x.classList.add("clignote"));
     if (b.type === "start" && b.figFlash) el.querySelectorAll(".angledroit").forEach(x => x.classList.add("clignote"));
     if (b.type === "start" && b.coteFlash) [].concat(b.coteFlash).forEach(c => el.querySelectorAll(".cote-" + c).forEach(x => x.classList.add("clignote")));
     if (b.type === "start" && b.uniteFlash){
@@ -1701,7 +1712,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; });
   links.forEach(l => delete l.lit);
 }
 
@@ -1800,10 +1811,10 @@ async function executer(i, vitesse, token){
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       const c0 = act.conditions.find(c => c.key === cur.key);
       if (c0 && c0.sommet){
-        // « rectangle en A » : les deux côtés qui partent de A clignotent, et l'angle droit s'il est en A
-        start.coteFlash = c0.sommet; if (c0.test(v)) start.figFlash = true; majEtats();
+        // « rectangle en A » : l'angle en A clignote (angle droit, ou arc tracé temporairement)
+        start.angleFlash = c0.sommet; majEtats();
         await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
-        delete start.coteFlash; delete start.figFlash; majEtats();
+        delete start.angleFlash; majEtats();
       }
       if (c0 && c0.cote){
         // « plus grand côté » / « hypoténuse » : le côté concerné clignote sur la figure du Début
