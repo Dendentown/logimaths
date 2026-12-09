@@ -62,9 +62,9 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Théorème de Pythagore 3
 - Comme Théorème de Pythagore 2, mais avec les segments : on cherche AB (« ? » en bleu sur [AB]), on connaît AC et BC (seule la longueur est écrite sur la figure).
-- Conditions : « Le triangle est rectangle », « [AB] est l'hypoténuse », « [BC] est l'hypoténuse », « [AC] est l'hypoténuse »
+- Conditions : « Est-ce que le triangle ABC est rectangle en A ? », « … en B ? », « … en C ? » (pendant la vérification, les deux côtés qui partent du sommet clignotent, et l'angle droit s'il y est)
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
-- Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore », « C'est absurde »
+- Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore »
 
 ### Réciproque et contraposée de Pythagore 1
 - On connaît les longueurs des côtés du triangle ABC (figures cotées).

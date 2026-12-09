@@ -676,10 +676,11 @@ const ACTIVITES = [
     nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
     etatInitial: t => ({ t }),
     conditions: [
-      { key: "rect", texte: "Est-ce que le triangle est rectangle\u00a0?", test: e => e.t.hyp != null, figure: true },
-      { key: "hAB", texte: "Est-ce que [AB] est l'hypoténuse\u00a0?", test: e => e.t.hyp === "AB", cote: "AB" },
-      { key: "hBC", texte: "Est-ce que [BC] est l'hypoténuse\u00a0?", test: e => e.t.hyp === "BC", cote: "BC" },
-      { key: "hAC", texte: "Est-ce que [AC] est l'hypoténuse\u00a0?", test: e => e.t.hyp === "AC", cote: "AC" }
+      // rectangle en A : l'hypoténuse est [BC] ; en B : [AC] ; en C : [AB]
+      // pendant la vérification, les deux côtés qui partent du sommet clignotent (et l'angle droit s'il est là)
+      { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => e.t.hyp === "BC", sommet: ["AB", "AC"] },
+      { key: "rB", texte: "Est-ce que le triangle ABC est rectangle en B\u00a0?", test: e => e.t.hyp === "AC", sommet: ["AB", "BC"] },
+      { key: "rC", texte: "Est-ce que le triangle ABC est rectangle en C\u00a0?", test: e => e.t.hyp === "AB", sommet: ["AC", "BC"] }
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
@@ -693,9 +694,7 @@ const ACTIVITES = [
       { key: "fBC", texte: "AB = " + rac("BC² − AC²") },
       { key: "fAC", texte: "AB = " + rac("AC² − BC²") },
       { key: "fAB", texte: "AB = " + rac("AC² + BC²") },
-      { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" },
-      // pour la branche impossible : rectangle, mais aucun des trois côtés ne serait l'hypoténuse
-      { key: "absurde", texte: "C'est absurde" }
+      { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
     ],
     attendu: t => ({ AB: "fAB", BC: "fBC", AC: "fAC" })[t.hyp] || "nc",
     // bonne fin : jamais en rouge ; égalité ou soustraction oubliée = étape manquante (orange)
@@ -837,18 +836,19 @@ const MODELES = {
   },
   "pythagore-segments": {
     champs: [...COTES(["AC", "BC"], [5, 12]),
-      { k: "rect", label: "Le triangle est rectangle", type: "select", choix: [["oui", "Oui"], ["non", "Non"]], def: "oui" },
-      { k: "hyp", label: "Hypoténuse", type: "select", choix: [["AB", "[AB]"], ["AC", "[AC]"], ["BC", "[BC]"]], def: "AB", si: f => f.rect !== "non" },
-      { k: "ABdessin", label: "AB = (pour dessiner le triangle)", type: "number", min: 0.1, step: 0.1, def: 9, unite: "cm", si: f => f.rect === "non" }],
-    construire: f => ({ AC: nb(f.AC), BC: nb(f.BC), hyp: f.rect === "non" || !f.hyp ? null : f.hyp, ABdessin: nb(f.ABdessin) }),
+      { k: "angle", label: "Le triangle ABC est rectangle en", type: "select", choix: [["A", "A"], ["B", "B"], ["C", "C"], ["non", "il n'est pas rectangle"]], def: "C" },
+      { k: "ABdessin", label: "AB = (pour dessiner le triangle)", type: "number", min: 0.1, step: 0.1, def: 9, unite: "cm", si: f => f.angle === "non" }],
+    // rectangle en A : hypoténuse [BC] ; en B : [AC] ; en C : [AB]
+    construire: f => (f = { ...f, rect: f.angle === "non" ? "non" : "oui", hyp: ({ A: "BC", B: "AC", C: "AB" })[f.angle] }, { AC: nb(f.AC), BC: nb(f.BC), hyp: f.rect === "non" || !f.hyp ? null : f.hyp, ABdessin: nb(f.ABdessin) }),
     erreur: f => {
+      f = { ...f, rect: f.angle === "non" ? "non" : "oui", hyp: ({ A: "BC", B: "AC", C: "AB" })[f.angle] };
       const ac = nb(f.AC), bc = nb(f.BC), rect = f.rect !== "non" && !!f.hyp;
       if (!(ac > 0 && bc > 0)) return "Les longueurs AC et BC doivent être positives.";
-      if (rect && f.hyp === "BC" && !(bc > ac)) return "Si [BC] est l'hypoténuse, BC doit être plus grand que AC.";
-      if (rect && f.hyp === "AC" && !(ac > bc)) return "Si [AC] est l'hypoténuse, AC doit être plus grand que BC.";
+      if (rect && f.hyp === "BC" && !(bc > ac)) return "Si le triangle est rectangle en A, BC doit être plus grand que AC.";
+      if (rect && f.hyp === "AC" && !(ac > bc)) return "Si le triangle est rectangle en B, AC doit être plus grand que BC.";
       if (!rect){
         const ab = nb(f.ABdessin), e = erreurTriangle(ab, ac, bc); if (e) return e;
-        if (egalite(ab, ac, bc) || egalite(ac, ab, bc) || egalite(bc, ab, ac)) return "Avec ces longueurs, le triangle est rectangle : choisis « Oui » et son hypoténuse.";
+        if (egalite(ab, ac, bc) || egalite(ac, ab, bc) || egalite(bc, ab, ac)) return "Avec ces longueurs, le triangle est rectangle : choisis le sommet de l'angle droit.";
       }
       return null;
     }
@@ -882,7 +882,7 @@ const SOLUTIONS = {
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
-  "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"hAB"},{id:11,type:"act",x:310,y:850,key:"eqAB"},{id:15,type:"out",x:300,y:990,key:"fAB"},{id:20,type:"cond",x:760,y:600,key:"hBC"},{id:21,type:"act",x:770,y:850,key:"eqBC"},{id:22,type:"act",x:770,y:990,key:"isoBC"},{id:25,type:"out",x:760,y:1130,key:"fBC"},{id:30,type:"cond",x:1220,y:600,key:"hAC"},{id:31,type:"act",x:1230,y:850,key:"eqAC"},{id:32,type:"act",x:1230,y:990,key:"isoAC"},{id:35,type:"out",x:1220,y:1130,key:"fAC"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
+  "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
   "pythagore-direct": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rectA"},{id:5,type:"out",x:300,y:500,key:"egal"},{id:3,type:"cond",x:760,y:200,key:"rectB"},{id:6,type:"out",x:760,y:500,key:"egalB"},{id:4,type:"cond",x:1220,y:200,key:"rectC"},{id:7,type:"out",x:1220,y:500,key:"egalC"},{id:8,type:"out",x:1420,y:680,key:"nc"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "solution": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:420,y:200,key:"cG"},{id:3,type:"act",x:420,y:340,key:"cD"},{id:4,type:"cond",x:410,y:490,key:"egal"},{id:5,type:"out",x:280,y:770,key:"oui"},{id:6,type:"out",x:660,y:770,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"next",to:4},{from:4,port:"oui",to:5},{from:4,port:"non",to:6}] }
 };
@@ -1678,7 +1678,7 @@ function majEtats(){
     // bulle à gauche du bloc ; s'il n'y a pas la place (bloc collé au bord gauche), elle passe à droite
     el.querySelectorAll(".bulle").forEach(bu => bu.classList.toggle("adroite", b.x < bu.offsetWidth + 24));
     if (b.type === "start" && b.figFlash) el.querySelectorAll(".angledroit").forEach(x => x.classList.add("clignote"));
-    if (b.type === "start" && b.coteFlash) el.querySelectorAll(".cote-" + b.coteFlash).forEach(x => x.classList.add("clignote"));
+    if (b.type === "start" && b.coteFlash) [].concat(b.coteFlash).forEach(c => el.querySelectorAll(".cote-" + c).forEach(x => x.classList.add("clignote")));
     if (b.type === "start" && b.uniteFlash){
       const sl = el.querySelector(".slot"), txt = sl ? sl.textContent : "";
       if (txt) sl.innerHTML = txt.slice(0, -1) + `<span class="unite clignote">${txt.slice(-1)}</span>`;
@@ -1794,6 +1794,12 @@ async function executer(i, vitesse, token){
       // 1) la condition s'allume en blanc, 2) on vérifie (clignotements dorés, bulle), 3) Oui ou Non
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       const c0 = act.conditions.find(c => c.key === cur.key);
+      if (c0 && c0.sommet){
+        // « rectangle en A » : les deux côtés qui partent de A clignotent, et l'angle droit s'il est en A
+        start.coteFlash = c0.sommet; if (c0.test(v)) start.figFlash = true; majEtats();
+        await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+        delete start.coteFlash; delete start.figFlash; majEtats();
+      }
       if (c0 && c0.cote){
         // « plus grand côté » / « hypoténuse » : le côté concerné clignote sur la figure du Début
         start.coteFlash = c0.cote; majEtats();
