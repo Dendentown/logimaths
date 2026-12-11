@@ -410,8 +410,8 @@ const INEGALITES = {
   BC: { test: "iBC", calc: "sABAC", ok: t => inegalite(t[0], t[1], t[2]) }
 };
 function calcule(e, k){ return { ...e, calc: e.calc.includes(k) ? e.calc : [...e.calc, k] }; }
-function detailCarre(nom, x){ return [`${nom}² = ${fr(x)}²`, `= ${fr(r2(x * x))}`]; }
-function detailSomme(n1, x, n2, y){ return [`${n1}² + ${n2}² = ${fr(x)}² + ${fr(y)}²`, `= ${fr(r2(x * x))} + ${fr(r2(y * y))}`, `= ${fr(r2(x * x + y * y))}`]; }
+function detailCarre(nom, x){ return [{ texte: `${nom}² = ${fr(x)}²`, paires: [nom] }, `= ${fr(r2(x * x))}`]; }
+function detailSomme(n1, x, n2, y){ return [{ texte: `${n1}² + ${n2}² = ${fr(x)}² + ${fr(y)}²`, paires: [n1, n2] }, `= ${fr(r2(x * x))} + ${fr(r2(y * y))}`, `= ${fr(r2(x * x + y * y))}`]; }
 
 const ACTIVITES = [
   {
@@ -620,9 +620,9 @@ const ACTIVITES = [
       { key: "iBC", texte: "Est-ce que AB + AC ≥ BC\u00a0?", test: e => inegalite(e.t[0], e.t[1], e.t[2]), etapes: [{ calc: true }, { cote: "BC" }], valeurs: e => inegaliteValeurs(e.t[0], e.t[1], e.t[2]) }
     ],
     actions: [
-      { key: "sACBC", texte: "On calcule AC + BC", f: e => calcule(e, "sACBC"), detail: t => [`AC + BC = ${fr(t[1])} + ${fr(t[2])}`, `= ${fr(r2(t[1] + t[2]))}`] },
-      { key: "sABBC", texte: "On calcule AB + BC", f: e => calcule(e, "sABBC"), detail: t => [`AB + BC = ${fr(t[0])} + ${fr(t[2])}`, `= ${fr(r2(t[0] + t[2]))}`] },
-      { key: "sABAC", texte: "On calcule AB + AC", f: e => calcule(e, "sABAC"), detail: t => [`AB + AC = ${fr(t[0])} + ${fr(t[1])}`, `= ${fr(r2(t[0] + t[1]))}`] }
+      { key: "sACBC", texte: "On calcule AC + BC", f: e => calcule(e, "sACBC"), detail: t => [{ texte: `AC + BC = ${fr(t[1])} + ${fr(t[2])}`, paires: ["AC", "BC"] }, `= ${fr(r2(t[1] + t[2]))}`] },
+      { key: "sABBC", texte: "On calcule AB + BC", f: e => calcule(e, "sABBC"), detail: t => [{ texte: `AB + BC = ${fr(t[0])} + ${fr(t[2])}`, paires: ["AB", "BC"] }, `= ${fr(r2(t[0] + t[2]))}`] },
+      { key: "sABAC", texte: "On calcule AB + AC", f: e => calcule(e, "sABAC"), detail: t => [{ texte: `AB + AC = ${fr(t[0])} + ${fr(t[1])}`, paires: ["AB", "AC"] }, `= ${fr(r2(t[0] + t[1]))}`] }
     ],
     sorties: [
       { key: "oui", texte: "Le triangle ABC est constructible" },
@@ -1840,6 +1840,23 @@ async function executer(i, vitesse, token){
         // les lignes du calcul apparaissent une par une, en clignotant en blanc
         cur.bulle = [];
         for (const l of a.detail(n, avant)){
+          if (typeof l === "object" && l.paires){
+            // ligne avec des longueurs : elle apparaît, puis chaque côté clignote avec son nombre,
+            // ici et sur la figure du Début (AB avec 5 et le segment [AB], puis AC avec 6…)
+            cur.bulle.push(l.texte); cur.bulleNew = cur.bulle.length - 1; majEtats();
+            await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
+            delete cur.bulleNew;
+            const [g, d] = l.texte.split(" = "), termes = d.split(" + "), sp = x => `<span class="unite clignote">${x}</span>`;
+            for (let k = 0; k < l.paires.length; k++){
+              const nomC = l.paires[k];
+              cur.bulle[cur.bulle.length - 1] = g.replace(nomC, sp(nomC)) + " = " + termes.map((x, j) => j === k ? sp(x) : x).join(" + ");
+              start.coteFlash = nomC; majEtats();
+              await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+              delete start.coteFlash;
+            }
+            cur.bulle[cur.bulle.length - 1] = l.texte; majEtats();
+            continue;
+          }
           if (typeof l === "object"){
             // ligne qui grandit : elle remplace la précédente ; seul le chiffre ajouté clignote, ici et dans le Début
             if (cur.bulleChiffre) cur.bulle.pop();
