@@ -2358,15 +2358,12 @@ const Classe = (() => {
       <div class="pTete"><div><div class="lib">Code de la séance</div><div class="code">${code}</div></div>
         <button class="btn mini" id="pQr" title="Afficher le QR code en grand">▦ QR code</button></div>
       <div class="qr${qrGrand ? " grand" : ""}">${qr}</div>
-      <div class="lib">Élèves : « 👥 Classe » → « Je suis élève » → ce code.</div>
-      <div class="legende"><span class="btn bascule on">vert</span> = les élèves l'ont · <span class="btn bascule">gris</span> = fermé</div>
       <div class="rangee">
         <button class="btn mini" id="tabTousVis" title="Montrer tous les cas aux élèves">👁 Tous les cas</button>
         <button class="btn mini" id="tabToutesVer" title="Autoriser la vérification de tous les cas">▶ Toutes les vérifs</button>
         <button class="btn mini" id="tabFermer" title="Tout cacher et tout refermer">🔒 Tout refermer</button>
       </div>
       <h3>Élèves (${(k => k + (k > 1 ? " connectés" : " connecté"))(liste.filter(([, e]) => e.enLigne).length)})</h3>
-      <div class="lib">Pour un élève seulement : ▶ toutes les vérifications · ⏩ Tout tester · 💡 bouton Résolution · 📺 lui montrer la résolution. Les pastilles 1, 2, 3… sont ses cas testés (vert juste, orange incomplet, rouge faux).</div>
       <div class="eleves">${lignes}</div>
       <div class="rangee fin"><button class="btn mini" id="tabTerminer">Terminer la séance</button></div>`;
     P.querySelectorAll("[data-p]").forEach(bt => bt.onclick = () => ref.child(`perso/${bt.dataset.id}/${bt.dataset.p}`).set(bt.classList.contains("on") ? null : true));
