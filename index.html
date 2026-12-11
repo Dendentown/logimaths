@@ -104,8 +104,12 @@ svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;strok
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
 #btnVitesse{min-width:64px;font-weight:700}
 #btnPas.actif{border-color:var(--or);color:var(--or);background:rgba(255,207,74,.12)}
-#btnSuivant{display:none}
-body.pasapas.attente #btnSuivant{display:inline-flex;animation:pulseSuivant 1.2s ease-in-out infinite}
+.pasfleche{position:absolute;bottom:68px;z-index:6;width:58px;height:58px;border-radius:50%;font-size:22px;display:none;align-items:center;justify-content:center;
+  opacity:.45;background:rgba(21,31,61,.6);backdrop-filter:blur(2px)}
+#btnRecul{left:12px} #btnAvance{right:12px}
+body.pasapas .pasfleche{display:flex}
+.pasfleche:hover,.pasfleche:active{opacity:.95}
+body.pasapas.attente #btnAvance{opacity:.8;border-color:var(--accent);animation:pulseSuivant 1.2s ease-in-out infinite}
 @keyframes pulseSuivant{50%{box-shadow:0 0 14px 3px rgba(255,201,77,.6)}}
 /* en pas à pas, les clignotements continuent tant qu'on n'est pas passé à l'étape suivante */
 body.pasapas .clignote,body.pasapas .clignote .face,body.pasapas .flash,body.pasapas .segflash,body.pasapas .valcond.flash{animation-iteration-count:infinite !important}
@@ -305,7 +309,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
 #mApercu .grosNombre{font-size:44px;font-weight:800;font-family:ui-monospace,Consolas,monospace}
 #mErreur{min-height:22px;margin:10px 0 4px;color:var(--warn);font-weight:700;font-size:14px}
 #modele .boutons{display:flex;gap:10px;justify-content:flex-end}
-@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt,#btnPas .txt,#btnSuivant .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
+@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt,#btnPas .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
 .angle{position:relative;display:inline-block;padding-top:.45em;line-height:1}
 .angle::before{content:"";position:absolute;left:2%;right:2%;top:0;height:.42em;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolyline points='2,19 50,3 98,19' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E") center/100% 100% no-repeat;
@@ -349,6 +353,9 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
   </div>
   <!-- en haut à droite de la zone de dessin : ne bouge pas quand on fait défiler le logigramme -->
   <button class="btn" id="btnSolution" title="Afficher le logigramme corrigé">💡<span class="txt"> Résolution</span></button>
+  <!-- mode pas à pas : reculer / avancer, en bas à gauche et à droite de la zone de dessin -->
+  <button class="btn pasfleche" id="btnRecul" title="Étape précédente (flèche ←)">◀</button>
+  <button class="btn pasfleche" id="btnAvance" title="Étape suivante (Espace ou flèche →)">▶</button>
   <div id="zoom"><button class="btn" id="zMoins" title="Dézoomer">−</button><button class="btn" id="zPlus" title="Zoomer">+</button></div>
   </div>
 </main>
@@ -362,7 +369,6 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <button class="btn" id="btnTous">⏩ Tout tester</button>
     <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
     <button class="btn" id="btnPas" title="Mode pas à pas : chaque étape de la vérification se lance avec la barre Espace">👣<span class="txt"> Pas à pas</span></button>
-    <button class="btn main" id="btnSuivant" title="Étape suivante (barre Espace)">⏭<span class="txt"> Étape suivante</span></button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
   </div>
   <div id="msg"></div>
@@ -1102,9 +1108,11 @@ function etatInitial(){
   // le joueur pose lui-même le bloc « Début »
   blocks = []; links = []; nextId = 1;
 }
+// états de la vérification en cours (lumières, bulles, clignotements) : jamais enregistrés
+const TRANSITOIRES = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
 function sauver(){
   // on n'enregistre pas les lumières du dernier test
-  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
+  const tmp = TRANSITOIRES;
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
 }
 function charger(){
@@ -1727,14 +1735,32 @@ try { ACC = +localStorage.getItem("logimaths-vitesse") || 1; } catch(e){}
 // sur la barre Espace (ou sur le bouton ⏭) ; les clignotements continuent tant qu'on n'a pas appuyé
 let PAS = false, unSeul = false, suivant = null;
 try { PAS = localStorage.getItem("logimaths-pas") === "1"; } catch(e){}
+// pour reculer : à chaque étape, on photographie l'état de l'écran (lumières, bulles, clignotements)
+let photos = [], iPhoto = -1;
+function photographier(){
+  photos.push({ blocks: blocks.map(b => JSON.parse(JSON.stringify(Object.fromEntries(TRANSITOIRES.filter(k => k in b).map(k => [k, b[k]]))))), links: links.map(l => !!l.lit) });
+  iPhoto = photos.length - 1;
+}
+function montrerPhoto(i){
+  const p = photos[i]; if (!p) return;
+  blocks.forEach((b, j) => { TRANSITOIRES.forEach(k => delete b[k]); Object.assign(b, JSON.parse(JSON.stringify(p.blocks[j] || {}))); });
+  links.forEach((l, j) => { if (p.links[j]) l.lit = true; else delete l.lit; });
+  majEtats(); dessinerLiens();
+}
 const attendre = ms => (PAS && unSeul)
-  ? new Promise(r => { suivant = r; document.body.classList.add("attente"); })
+  ? new Promise(r => { suivant = r; photographier(); document.body.classList.add("attente"); })
   : new Promise(r => setTimeout(r, ms / ACC));
 // simple pause de rythme (rien de nouveau à l'écran) : sautée en pas à pas
 const pause = ms => (PAS && unSeul) ? Promise.resolve() : attendre(ms);
 function etapeSuivante(){
+  // après être revenu en arrière, on réavance d'abord dans les étapes déjà vues
+  if (iPhoto < photos.length - 1){ montrerPhoto(++iPhoto); return; }
   if (!suivant) return;
   const f = suivant; suivant = null; document.body.classList.remove("attente"); f();
+}
+function etapePrecedente(){
+  if (!suivant || iPhoto <= 0) return;
+  montrerPhoto(--iPhoto);
 }
 function majPas(){
   $("#btnPas").classList.toggle("actif", PAS);
@@ -2022,8 +2048,8 @@ function texteResultat(i, r){
 async function testerUn(n){
   stopRun(); const token = runToken;
   document.querySelectorAll(".num").forEach(b => b.classList.toggle("cur", b.dataset.n == n));
-  msg(PAS ? `La machine teste ${nom(act.nombres[n])} pas à pas : appuie sur Espace (ou ⏭) pour chaque étape.` : `La machine teste ${nom(act.nombres[n])}…`, "");
-  unSeul = true;
+  msg(PAS ? `La machine teste ${nom(act.nombres[n])} pas à pas : appuie sur Espace ou ▶ pour avancer, ◀ pour reculer.` : `La machine teste ${nom(act.nombres[n])}…`, "");
+  unSeul = true; photos = []; iPhoto = -1;
   const r = await executer(n, VITESSE, token);
   unSeul = false; suivant = null; document.body.classList.remove("attente");
   if (r === null) return;
@@ -2138,11 +2164,12 @@ $("#choixAct").onchange = e => { stopRun(); selPort = null; chargerActivite(+e.t
 $("#btnTous").onclick = testerTous;
 $("#btnVitesse").onclick = () => { ACC = ACC === 1 ? 2 : ACC === 2 ? 4 : 1; majVitesse(); };
 $("#btnPas").onclick = () => { PAS = !PAS; majPas(); if (!PAS) etapeSuivante(); };
-$("#btnSuivant").onclick = etapeSuivante;
+$("#btnAvance").onclick = etapeSuivante;
+$("#btnRecul").onclick = etapePrecedente;
 // barre Espace : étape suivante (sans « recliquer » le bouton qui a le focus)
 document.addEventListener("keydown", e => {
-  if (e.code !== "Space" || !PAS || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-  if (suivant || unSeul){ e.preventDefault(); etapeSuivante(); }
+  if (!["Space", "ArrowRight", "ArrowLeft"].includes(e.code) || !PAS || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (suivant || unSeul){ e.preventDefault(); e.code === "ArrowLeft" ? etapePrecedente() : etapeSuivante(); }
 }, true);
 majPas();
 majVitesse();
