@@ -212,21 +212,34 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
 #fenClasse .choix .bloc{border:2px solid var(--line);border-radius:14px;padding:4px 16px 16px}
 .erreur{color:var(--warn);min-height:1.2em}
 .btn.mini{padding:5px 10px;font-size:13px}
-.bascule{opacity:.75} .bascule.on{opacity:1;border-color:var(--ok);background:rgba(46,204,113,.18);color:#bff5d4}
-#tableau .seance{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}
-#tableau .seance .qr{width:130px;background:#fff;border-radius:10px;padding:4px} #tableau .seance .qr svg{width:100%;height:auto;display:block}
-#tableau .seance .code{font-size:40px;font-weight:800;letter-spacing:6px;color:var(--accent)} #tableau .seance .lib{color:var(--muted);font-size:13px;max-width:460px}
-#tableau .casGrille{display:flex;flex-wrap:wrap;gap:8px} #tableau .cas{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px 6px}
+#fenClasse .rangee{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .casn{font-weight:700;font-size:13px;min-width:30px}
-#tableau .rangee, #fenClasse .rangee{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .rangee.fin{justify-content:flex-end;margin-top:18px}
-#tableau .eleves{display:flex;flex-direction:column;gap:6px}
-.ligneEl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--block)}
-#tableau .ligneEl .enl{width:10px;height:10px;border-radius:50%;background:var(--ok)} .ligneEl.horsligne{opacity:.55} .ligneEl.horsligne .enl{background:#777}
-#tableau .ligneEl b{min-width:90px} #tableau .ligneEl .prog{color:var(--muted);font-size:13px;flex:1;min-width:150px}
 .pts{display:flex;gap:3px} .pt{width:20px;height:20px;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center;background:#3a466e;color:#cfd8f5}
 .pt.ok{background:var(--ok);color:#06240f} .pt.ko{background:var(--ko);color:#fff} .pt.etape{background:var(--warn);color:#2b1600}
-#tableau .droitsEl{display:flex;gap:3px}
 .vide{color:var(--muted)}
+#panneau{display:none;width:310px;flex:0 0 310px;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:10px 12px;box-sizing:border-box}
+body.prof #panneau{display:block} body.prof.panneauFerme #panneau{display:none}
+#panneau .pTete{display:flex;justify-content:space-between;align-items:center}
+#panneau .code{font-size:30px;font-weight:800;letter-spacing:5px;color:var(--accent)}
+#panneau .lib{color:var(--muted);font-size:12px}
+#panneau .qr{display:none;background:#fff;border-radius:10px;padding:4px;margin:6px 0} #panneau .qr.grand{display:block} #panneau .qr svg{width:100%;height:auto;display:block}
+#panneau h3{margin:14px 0 6px;font-size:14px}
+#panneau .rangee{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} #panneau .rangee.fin{justify-content:flex-end;margin-top:14px}
+#panneau .legende{font-size:12px;color:var(--muted);margin-top:8px} #panneau .legende .btn{padding:1px 6px;font-size:11px;cursor:default}
+#panneau .eleves{display:flex;flex-direction:column;gap:6px}
+#panneau .ligneEl{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:6px 8px;background:var(--block)}
+#panneau .ligneEl.vu{border-color:var(--accent)}
+#panneau .l1{display:flex;align-items:center;gap:8px} #panneau .l1 b{flex:1}
+#panneau .enl{width:10px;height:10px;border-radius:50%;background:var(--ok)} #panneau .horsligne{opacity:.55} #panneau .horsligne .enl{background:#777}
+#panneau .prog{color:var(--muted);font-size:12px}
+#panneau .droitsEl{display:flex;gap:4px} #panneau .droitsEl .btn{padding:3px 7px;font-size:13px}
+.bascule{opacity:.8} .bascule.on{opacity:1;border-color:var(--ok);background:rgba(46,204,113,.2);color:#bff5d4}
+.casProf{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.casProf .ctrl{display:flex;gap:3px} .casProf .ctrl .btn{padding:1px 6px;font-size:12px;border-radius:7px}
+#legCas{display:none;font-size:11.5px;color:var(--muted);line-height:1.35;margin-right:6px;white-space:nowrap} body.prof #legCas{display:block}
+#ctrlTous{display:inline-flex;margin-left:-4px} #ctrlTous .btn{padding:4px 8px;font-size:12.5px}
+#ctrlSol{position:absolute;right:12px;top:58px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#ctrlSol .btn{padding:4px 9px;font-size:12.5px}
 #bandeau{position:absolute;left:12px;top:12px;z-index:6;display:none;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:12px;background:rgba(255,201,77,.15);border:2px solid var(--accent);font-size:14px}
 body.lecture #ws{pointer-events:none}
 body.lecture #palette{opacity:.4;pointer-events:none}
@@ -372,13 +385,6 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <div id="fenCorps"></div>
   </div>
 </div>
-<div id="tableau" class="fenetre">
-  <div class="carte">
-    <div class="tete"><h2>Tableau de bord du professeur</h2><button class="btn" id="tabFermerX" title="Fermer">✕</button></div>
-    <div id="tabCorps"></div>
-  </div>
-</div>
-
 <div id="menuAct">
   <div class="carte">
     <div class="tete"><h2>Choisis une activité</h2><button class="btn" id="menuFermer" title="Fermer">✕</button></div>
@@ -409,17 +415,20 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
   <!-- mode pas à pas : reculer / avancer, en bas à gauche et à droite de la zone de dessin -->
   <button class="btn pasfleche" id="btnRecul" title="Étape précédente (flèche ←)">◀</button>
   <button class="btn pasfleche" id="btnAvance" title="Étape suivante (Espace ou flèche →)">▶</button>
+  <div id="ctrlSol"></div>
   <div id="zoom"><button class="btn" id="zMoins" title="Dézoomer">−</button><button class="btn" id="zPlus" title="Zoomer">+</button></div>
   </div>
+  <aside id="panneau"></aside>
 </main>
 
 <footer>
   <div class="ligne">
+    <span id="legCas">Pour les élèves :<br>👁 voir le cas<br>▶ le vérifier</span>
     <span id="nombres" class="ligne"></span>
   </div>
   <div class="ligne">
     <button class="btn main" id="btnLancer">▶ Lancer la vérification</button>
-    <button class="btn" id="btnTous">⏩ Tout tester</button>
+    <button class="btn" id="btnTous">⏩ Tout tester</button><span id="ctrlTous"></span>
     <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
     <button class="btn" id="btnPas" title="Mode pas à pas : chaque étape de la vérification se lance avec la barre Espace">👣<span class="txt"> Pas à pas</span></button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
@@ -1232,6 +1241,7 @@ function remplirNombres(){
     }
     zoneN.appendChild(b);
   });
+  if (typeof Classe !== "undefined" && Classe.prof) Classe.rafraichir();
 }
 function supprimerModele(k){
   const l = lireModeles(); l.splice(k, 1); ecrireModeles(l);
@@ -2283,81 +2293,93 @@ const Classe = (() => {
     let d = null; try { d = JSON.parse(((e.logi || {})[act.id]) || "null"); } catch(err){}
     if (!d || !d.blocks || !d.blocks.length){ if (!maj){ msg(`${echapper(e.nom)} n'a encore rien construit pour cette activité.`, "warn"); } return; }
     if (maj && unSeul) return;            // on ne remplace pas pendant une vérification
-    vue = id; fermerTableau();
+    vue = id; panneau();
     montrerLogigramme(d, `👁 Logigramme de <b>${echapper(e.nom)}</b>`);
   }
-  function quitterVue(){ vue = null; reprendre(); }
+  function quitterVue(){ vue = null; reprendre(); panneau(); }
 
+  /* ---- écran du professeur : la présentation habituelle, avec à côté de chaque élément le bouton
+     qui le montre ou l'autorise aux élèves (vert = les élèves l'ont), et à droite la liste des élèves ---- */
+  const bascule = (on, attrs, ic, txt, titre) => `<button class="btn bascule${on ? " on" : ""}" ${attrs} title="${titre}">${ic}${txt ? `<span class="t"> ${txt}</span>` : ""}</button>`;
   function tableau(){
     if (role !== "prof") return;
-    const T = $("#tabCorps"); if (!T || !$("#tableau").classList.contains("ouvert")) return;
-    const n = act.base ? act.base.length : act.nombres.length;
+    decorerCas(); decorerBoutons(); panneau();
+  }
+  // sous chaque cas : 👁 « les élèves le voient » et ▶ « les élèves peuvent le vérifier »
+  function decorerCas(){
     const vis = droits.visibles || {}, ver = droits.verifs || {};
-    const lien = location.origin + location.pathname + "?classe=" + code;
-    const qr = window.qrcode ? (() => { try { const q = qrcode(0, "M"); q.addData(lien); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch(e){ return ""; } })() : "";
-    const cas = Array.from({ length: n }, (_, i) => `
-      <div class="cas">
-        <span class="casn">n°${i + 1}</span>
-        <button class="btn bascule${vis[i] ? " on" : ""}" data-d="visibles" data-n="${i}" title="Afficher ce cas aux élèves">👁</button>
-        <button class="btn bascule${ver[i] ? " on" : ""}" data-d="verifs" data-n="${i}" title="Autoriser la vérification de ce cas">▶</button>
-      </div>`).join("");
-    const liste = Object.entries(eleves).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr"));
-    const lignes = liste.map(([id, e]) => {
-      let d = null; try { d = JSON.parse(((e.logi || {})[act.id]) || "null"); } catch(err){}
-      const nb = d && d.blocks ? d.blocks.length : 0, nl = d && d.links ? d.links.length : 0;
-      const res = ((e.res || {})[act.id]) || {};
-      const pts = Array.from({ length: n }, (_, i) => `<span class="pt ${res[i] || ""}" title="cas n°${i + 1}">${i + 1}</span>`).join("");
-      const reussis = Object.values(res).filter(r => r === "ok").length;
-      const p = perso[id] || {};
-      const b = (k, t, ic) => `<button class="btn bascule mini${p[k] ? " on" : ""}" data-p="${k}" data-id="${id}" title="${t}">${ic}</button>`;
-      return `<div class="ligneEl${e.enLigne ? "" : " horsligne"}">
-        <span class="enl"></span><b>${echapper(e.nom)}</b>
-        <span class="prog">${e.act !== act.id ? "autre activité" : nb ? `${nb} blocs, ${nl} flèches · ${reussis}/${n} cas réussis` : "pas commencé"}</span>
-        <span class="pts">${pts}</span>
-        <span class="droitsEl">${b("verifs", "Toutes les vérifications pour cet élève", "▶")}${b("tous", "Tout tester pour cet élève", "⏩")}${b("bouton", "Bouton Résolution pour cet élève", "💡")}${b("montrer", "Montrer la résolution à cet élève", "📺")}</span>
-        <button class="btn mini" data-voir="${id}" title="Voir son logigramme">👁 Voir</button>
-      </div>`;
-    }).join("") || `<p class="vide">Aucun élève connecté pour l'instant.</p>`;
-    T.innerHTML = `
-      <div class="seance">
-        <div class="qr">${qr}</div>
-        <div><div class="lib">Code de la séance</div><div class="code">${code}</div>
-          <div class="lib">Les élèves ouvrent Logimaths, touchent « 👥 Classe » puis « Je suis élève », et tapent ce code (ou scannent le QR code).</div></div>
-      </div>
-      <h3>Activité : ${echapper(act.titre)} <button class="btn mini" id="tabChanger">Changer d'activité</button></h3>
-      <h3>Pour toute la classe</h3>
-      <div class="casGrille">${cas}</div>
-      <div class="rangee">
-        <button class="btn mini" id="tabTousVis">👁 Afficher tous les cas</button>
-        <button class="btn mini" id="tabToutesVer">▶ Autoriser toutes les vérifications</button>
-        <button class="btn mini" id="tabFermer">🔒 Tout refermer</button>
-      </div>
-      <div class="rangee">
-        <button class="btn bascule${droits.tous ? " on" : ""}" data-g="tous">⏩ Tout tester</button>
-        <button class="btn bascule${droits.bouton ? " on" : ""}" data-g="bouton">💡 Bouton Résolution</button>
-        <button class="btn bascule${droits.montrer ? " on" : ""}" data-g="montrer">📺 Montrer la résolution à tous</button>
-      </div>
-      <h3>Élèves (${liste.filter(([, e]) => e.enLigne).length} connectés)</h3>
-      <div class="eleves">${lignes}</div>
-      <div class="rangee fin"><button class="btn mini" id="tabTerminer">Terminer la séance</button></div>`;
-    T.querySelectorAll("[data-d]").forEach(bt => bt.onclick = () => {
+    document.querySelectorAll("#nombres .num").forEach(b => {
+      if (b.parentElement.classList.contains("casProf")) b.parentElement.querySelector(".ctrl")?.remove();
+      else { const w = document.createElement("span"); w.className = "casProf"; b.before(w); w.appendChild(b); }
+      const n = +b.dataset.n; if (n >= (act.base || act.nombres).length) return;
+      const c = document.createElement("span"); c.className = "ctrl";
+      c.innerHTML = bascule(vis[n], `data-d="visibles" data-n="${n}"`, "👁", "", `Cas n°${n + 1} : ${vis[n] ? "visible par les élèves (cliquer pour le cacher)" : "caché aux élèves (cliquer pour le leur montrer)"}`)
+                  + bascule(ver[n], `data-d="verifs" data-n="${n}"`, "▶", "", `Cas n°${n + 1} : ${ver[n] ? "les élèves peuvent le vérifier" : "vérification fermée aux élèves (cliquer pour l'ouvrir)"}`);
+      b.parentElement.appendChild(c);
+    });
+    document.querySelectorAll("#nombres [data-d]").forEach(bt => bt.onclick = e => {
+      e.stopPropagation();
       const k = bt.dataset.d, i = bt.dataset.n, on = !bt.classList.contains("on");
       const m = { [`${k}/${i}`]: on || null };
       if (k === "verifs" && on) m[`visibles/${i}`] = true;      // vérifier un cas suppose de le voir
       if (k === "visibles" && !on) m[`verifs/${i}`] = null;
       ecrireDroits(m);
     });
-    T.querySelectorAll("[data-g]").forEach(bt => bt.onclick = () => ecrireDroits({ [bt.dataset.g]: !bt.classList.contains("on") }));
-    T.querySelectorAll("[data-p]").forEach(bt => bt.onclick = () => ref.child(`perso/${bt.dataset.id}/${bt.dataset.p}`).set(bt.classList.contains("on") ? null : true));
-    T.querySelectorAll("[data-voir]").forEach(bt => bt.onclick = () => voirEleve(bt.dataset.voir));
+  }
+  // à côté de « Tout tester » et sous « Résolution »
+  function decorerBoutons(){
+    $("#ctrlTous").innerHTML = bascule(droits.tous, `data-g="tous"`, "👥", droits.tous ? "Élèves : oui" : "Élèves : non", "Autoriser « Tout tester » aux élèves");
+    $("#ctrlSol").innerHTML = bascule(droits.bouton, `data-g="bouton"`, "💡", droits.bouton ? "Bouton donné aux élèves" : "Donner le bouton aux élèves", "Les élèves ont le bouton Résolution et l'ouvrent quand ils veulent")
+      + bascule(droits.montrer, `data-g="montrer"`, "📺", droits.montrer ? "Résolution montrée à tous" : "Montrer la résolution à tous", "Le corrigé s'affiche sur l'écran de tous les élèves (leur travail est gardé)");
+    document.querySelectorAll("#ctrlTous [data-g], #ctrlSol [data-g]").forEach(bt => bt.onclick = () => ecrireDroits({ [bt.dataset.g]: !bt.classList.contains("on") }));
+  }
+  // panneau de droite : la séance et les élèves
+  function panneau(){
+    const P = $("#panneau"); if (!P) return;
+    const n = (act.base || act.nombres).length;
+    const lien = location.origin + location.pathname + "?classe=" + code;
+    const qr = window.qrcode ? (() => { try { const q = qrcode(0, "M"); q.addData(lien); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch(e){ return ""; } })() : "";
+    const liste = Object.entries(eleves).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr"));
+    const lignes = liste.map(([id, e]) => {
+      let d = null; try { d = JSON.parse(((e.logi || {})[act.id]) || "null"); } catch(err){}
+      const nb = d && d.blocks ? d.blocks.length : 0, nl = d && d.links ? d.links.length : 0;
+      const res = ((e.res || {})[act.id]) || {};
+      const pts = Array.from({ length: n }, (_, i) => `<span class="pt ${res[i] || ""}" title="cas n°${i + 1}">${i + 1}</span>`).join("");
+      const p = perso[id] || {};
+      const b = (k, ic, t) => bascule(p[k], `data-p="${k}" data-id="${id}"`, ic, "", t + " (pour cet élève seulement)");
+      return `<div class="ligneEl${e.enLigne ? "" : " horsligne"}${vue === id ? " vu" : ""}">
+        <div class="l1"><span class="enl"></span><b>${echapper(e.nom)}</b><button class="btn mini" data-voir="${id}" title="Afficher son logigramme sur mon écran">👁 Voir</button></div>
+        <div class="prog">${e.act !== act.id ? "sur une autre activité" : nb ? `${nb} blocs, ${nl} flèches` : "pas encore commencé"}</div>
+        <div class="pts">${pts}</div>
+        <div class="droitsEl">${b("verifs", "▶", "Toutes les vérifications")}${b("tous", "⏩", "Tout tester")}${b("bouton", "💡", "Bouton Résolution")}${b("montrer", "📺", "Montrer la résolution")}</div>
+      </div>`;
+    }).join("") || `<p class="vide">Aucun élève connecté pour l'instant.</p>`;
+    P.innerHTML = `
+      <div class="pTete"><div><div class="lib">Code de la séance</div><div class="code">${code}</div></div>
+        <button class="btn mini" id="pQr" title="Afficher le QR code en grand">▦ QR code</button></div>
+      <div class="qr${qrGrand ? " grand" : ""}">${qr}</div>
+      <div class="lib">Élèves : « 👥 Classe » → « Je suis élève » → ce code.</div>
+      <div class="legende"><span class="btn bascule on">vert</span> = les élèves l'ont · <span class="btn bascule">gris</span> = fermé</div>
+      <div class="rangee">
+        <button class="btn mini" id="tabTousVis" title="Montrer tous les cas aux élèves">👁 Tous les cas</button>
+        <button class="btn mini" id="tabToutesVer" title="Autoriser la vérification de tous les cas">▶ Toutes les vérifs</button>
+        <button class="btn mini" id="tabFermer" title="Tout cacher et tout refermer">🔒 Tout refermer</button>
+      </div>
+      <h3>Élèves (${(k => k + (k > 1 ? " connectés" : " connecté"))(liste.filter(([, e]) => e.enLigne).length)})</h3>
+      <div class="lib">Pour un élève seulement : ▶ toutes les vérifications · ⏩ Tout tester · 💡 bouton Résolution · 📺 lui montrer la résolution. Les pastilles 1, 2, 3… sont ses cas testés (vert juste, orange incomplet, rouge faux).</div>
+      <div class="eleves">${lignes}</div>
+      <div class="rangee fin"><button class="btn mini" id="tabTerminer">Terminer la séance</button></div>`;
+    P.querySelectorAll("[data-p]").forEach(bt => bt.onclick = () => ref.child(`perso/${bt.dataset.id}/${bt.dataset.p}`).set(bt.classList.contains("on") ? null : true));
+    P.querySelectorAll("[data-voir]").forEach(bt => bt.onclick = () => voirEleve(bt.dataset.voir));
+    $("#pQr").onclick = () => { qrGrand = !qrGrand; panneau(); };
     $("#tabTousVis").onclick = () => { const m = {}; for (let i = 0; i < n; i++) m[`visibles/${i}`] = true; ecrireDroits(m); };
     $("#tabToutesVer").onclick = () => { const m = {}; for (let i = 0; i < n; i++){ m[`visibles/${i}`] = true; m[`verifs/${i}`] = true; } ecrireDroits(m); };
     $("#tabFermer").onclick = () => { ref.child("droits").set({ ...RIEN, act: act.id }); ref.child("perso").remove(); };
-    $("#tabChanger").onclick = () => { fermerTableau(); ouvrirMenuAct(); };
     $("#tabTerminer").onclick = terminer;
   }
-  function ouvrirTableau(){ $("#tableau").classList.add("ouvert"); tableau(); }
-  function fermerTableau(){ $("#tableau").classList.remove("ouvert"); }
+  let qrGrand = false;
+  function ouvrirTableau(){ document.body.classList.remove("panneauFerme"); tableau(); }
+  function fermerTableau(){}
   async function terminer(){
     if (!confirmer("Terminer la séance ? Les élèves seront déconnectés.")) return;
     try { await ref.remove(); } catch(e){}
@@ -2426,9 +2448,10 @@ const Classe = (() => {
     if (role === "eleve" && ref && monId) ref.child(`eleves/${monId}/enLigne`).set(false);
     if (reserve) reprendre();
     role = null; code = null; ref = null; vue = null; session.effacer();
-    document.body.classList.remove("prof", "eleve", "sansTous", "sansSolution");
+    document.body.classList.remove("prof", "eleve", "sansTous", "sansSolution", "panneauFerme");
     document.querySelectorAll(".num").forEach(b => b.classList.remove("cache", "verrou"));
-    fermerTableau(); majChip(); remplirNombres(); effacerEtats();
+    $("#ctrlTous").innerHTML = ""; $("#ctrlSol").innerHTML = ""; $("#panneau").innerHTML = "";
+    majChip(); remplirNombres(); effacerEtats();
   }
   function majChip(){
     const c = $("#btnClasse");
@@ -2439,7 +2462,7 @@ const Classe = (() => {
 
   /* ---------- fenêtre « Classe » ---------- */
   function ouvrirFenetre(){
-    if (role === "prof"){ ouvrirTableau(); return; }
+    if (role === "prof"){ document.body.classList.toggle("panneauFerme"); return; }
     const F = $("#fenClasse"), C = $("#fenCorps"); F.classList.add("ouvert");
     if (role === "eleve"){
       C.innerHTML = `<p>Tu es connecté(e) à la séance <b>${code}</b> sous le prénom <b>${echapper(monNom)}</b>.</p>
@@ -2479,7 +2502,6 @@ const Classe = (() => {
   async function demarrer(){
     $("#btnClasse").onclick = ouvrirFenetre;
     $("#fenFermer").onclick = () => $("#fenClasse").classList.remove("ouvert");
-    $("#tabFermerX").onclick = fermerTableau;
     $("#bandeauRetour").onclick = () => { if (role === "prof" && vue) quitterVue(); else if (role !== "eleve") reprendre(); };
     const s = session.lire();
     try {
@@ -2490,7 +2512,7 @@ const Classe = (() => {
   }
 
   return {
-    demarrer, envoyerLogi, envoyerResultat, activiteChangee, appliquerEleve,
+    demarrer, rafraichir: () => tableau(), envoyerLogi, envoyerResultat, activiteChangee, appliquerEleve,
     get eleve(){ return role === "eleve"; }, get prof(){ return role === "prof"; },
     get lecture(){ return !!reserve; },
     peutVerifier: n => role !== "eleve" || droitsDe(monId).verif(n),

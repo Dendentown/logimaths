@@ -101,11 +101,14 @@ Dans les corrigés, les conditions qui se ressemblent sont alignées sur une mê
 Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.
 
 ## Séance en classe (professeur / élèves)
-- Bouton **👥 Classe** en haut. **Professeur** : mot de passe, puis « Lancer une séance » → un code (et un QR code) s'affiche dans le **tableau de bord**. **Élèves** : « Je suis élève », le code et leur prénom (ou scanner le QR code, qui ouvre la page avec le code déjà rempli).
-- Les élèves n'ont accès qu'à l'activité choisie par le professeur (pas de menu, pas de « Créer un modèle ») ; quand le professeur change d'activité, tout le monde suit, et tous les droits sont refermés.
-- Droits pour toute la classe, dans le tableau de bord : pour chaque cas **👁 afficher** et **▶ autoriser la vérification** (un cas affiché mais pas encore vérifiable porte un 🔒), **⏩ Tout tester** (sur les cas affichés), **💡 Bouton Résolution**, **📺 Montrer la résolution à tous** (le corrigé s'affiche sur leur écran sans effacer leur travail ; il disparaît quand on l'enlève).
-- Pour chaque élève : les mêmes droits en plus (toutes les vérifications, Tout tester, bouton Résolution, montrer la résolution), son avancement (blocs, flèches, cas réussis en vert / orange / rouge) et **👁 Voir** son logigramme sur l'écran du professeur (pour le projeter ou le tester), puis « ↩ Revenir ».
-- Relais : Firebase (même base que Rob et La Ruée vers l'Or), dans `games/<CODE>` ; une séance est effacée au bout de 24 h. Bibliothèques dans `lib/`. Mot de passe du professeur : empreinte `EMPREINTE` dans le module `Classe` (pour le changer, demander à Claude).
+- Bouton **👥 Classe** en haut. **Professeur** : mot de passe, puis « Lancer une séance ». **Élèves** : « Je suis élève », le code et leur prénom (ou scanner le QR code).
+- **Écran du professeur** : la présentation habituelle du jeu, avec à côté de chaque élément le bouton qui le montre ou l'autorise aux élèves (**vert** = les élèves l'ont, **gris** = fermé) :
+  - sous chaque cas : **👁** (les élèves voient le cas) et **▶** (ils peuvent le vérifier) ; un cas visible mais pas encore vérifiable porte un 🔒 chez l'élève ;
+  - à côté de « Tout tester » : **👥 Élèves : oui / non** ;
+  - sous « Résolution » : **💡 Donner le bouton aux élèves** et **📺 Montrer la résolution à tous** (le corrigé s'affiche chez eux sans effacer leur travail).
+- **Panneau de droite** : code de la séance (et QR code), raccourcis « Tous les cas », « Toutes les vérifs », « Tout refermer », puis la **liste des élèves** : connecté ou non, avancement (blocs, flèches, cas testés en vert / orange / rouge), droits pour cet élève seulement (▶ ⏩ 💡 📺) et **👁 Voir** son logigramme sur l'écran du professeur (« ↩ Revenir » pour retrouver le sien). Le bouton « 👥 Séance … » du haut affiche ou cache ce panneau.
+- Les élèves n'ont que l'activité choisie par le professeur ; quand il change d'activité, tout le monde suit et tous les droits sont refermés.
+- Relais : Firebase (même base que Rob et La Ruée vers l'Or), dans `games/<CODE>` ; une séance est effacée au bout de 24 h. Bibliothèques dans `lib/`. Mot de passe du professeur : empreinte `EMPREINTE` dans le module `Classe`.
 
 ## Comment jouer
 - Bouton **👣 Pas à pas** (pour le professeur) : pendant une vérification, chaque étape (bloc qui s'allume, ligne de calcul, clignotement, bulle, Oui/Non) attend un appui pour avancer : **barre Espace**, **flèche →** ou le bouton **▶** ; on peut **reculer** d'une étape avec la **flèche ←** ou le bouton **◀**. Les deux boutons ronds, semi-transparents, sont en bas à gauche et à droite de la zone de dessin (faciles à toucher avec les doigts sur téléphone) et n'apparaissent qu'en mode pas à pas. Les clignotements continuent tant qu'on n'a pas avancé. « Tout tester » n'est jamais pas à pas.
