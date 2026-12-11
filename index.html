@@ -396,6 +396,15 @@ function plusGrand(t){ const m = Math.max(...t); return t[2] === m ? "BC" : t[1]
 function attenduCotes(t){ return egalite(t[2], t[0], t[1]) ? "rectA" : egalite(t[1], t[0], t[2]) ? "rectB" : egalite(t[0], t[1], t[2]) ? "rectC" : "nonrect"; }
 // pour chaque plus grand côté : l'égalité à tester et les deux calculs à faire avant
 const CALCULS_UTILES = { BC: { egal: "egalA", calc: ["cBC", "sABAC"] }, AC: { egal: "egalB", calc: ["cAC", "sABBC"] }, AB: { egal: "egalC", calc: ["cAB", "sACBC"] } };
+// inégalité triangulaire (large) : x + y ≥ g, au centième près
+function inegalite(x, y, g){ return Math.round((x + y) * 100) >= Math.round(g * 100); }
+function inegaliteValeurs(x, y, g){ const a = Math.round((x + y) * 100), b = Math.round(g * 100); return `${fr(r2(x + y))} ${a > b ? ">" : a === b ? "=" : "<"} ${fr(g)}`; }
+function attenduConstructible(t){ const g = plusGrand(t); return INEGALITES[g].ok(t) ? "oui" : "non"; }
+const INEGALITES = {
+  AB: { test: "iAB", calc: "sACBC", ok: t => inegalite(t[1], t[2], t[0]) },
+  AC: { test: "iAC", calc: "sABBC", ok: t => inegalite(t[0], t[2], t[1]) },
+  BC: { test: "iBC", calc: "sABAC", ok: t => inegalite(t[0], t[1], t[2]) }
+};
 function calcule(e, k){ return { ...e, calc: e.calc.includes(k) ? e.calc : [...e.calc, k] }; }
 function detailCarre(nom, x){ return [`${nom}² = ${fr(x)}²`, `= ${fr(r2(x * x))}`]; }
 function detailSomme(n1, x, n2, y){ return [`${n1}² + ${n2}² = ${fr(x)}² + ${fr(y)}²`, `= ${fr(r2(x * x))} + ${fr(r2(y * y))}`, `= ${fr(r2(x * x + y * y))}`]; }
@@ -585,6 +594,46 @@ const ACTIVITES = [
     },
     // + chemin qui manquait : AC plus grand côté, pas rectangle (5 ; 8 ; 6)
     nombres: [[3, 4, 5], [6, 10, 8], [4, 5, 6], [5, 3, 4], [5, 6, 7.8], [5, 13, 12], [8.5, 4, 7.5], [9, 6, 7], [5, 8, 6]]
+  },
+  {
+    id: "triangle-constructible",
+    theme: "Géométrie", titre: "Triangle constructible",
+    consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est constructible. (Les figures sont à main levée.)",
+    entree: "Triangle ABC :",
+    largeurDepart: 420, hauteurDepart: 132,
+    // chaque valeur est un triangle [AB, AC, BC] ; la figure est à main levée (sinon elle donnerait la réponse)
+    affiche: t => figureMainLevee(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t, calc: [] }),
+    suiviTests: true,
+    conditions: [
+      { key: "gAB", texte: "Est-ce que [AB] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AB", cote: "AB" },
+      { key: "gAC", texte: "Est-ce que [AC] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AC", cote: "AC" },
+      { key: "gBC", texte: "Est-ce que [BC] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "BC", cote: "BC" },
+      // inégalité triangulaire (large) : la somme des deux autres côtés est-elle supérieure ou égale au plus grand ?
+      { key: "iAB", texte: "Est-ce que AC + BC ≥ AB\u00a0?", test: e => inegalite(e.t[1], e.t[2], e.t[0]), cote: "AB", valeurs: e => inegaliteValeurs(e.t[1], e.t[2], e.t[0]) },
+      { key: "iAC", texte: "Est-ce que AB + BC ≥ AC\u00a0?", test: e => inegalite(e.t[0], e.t[2], e.t[1]), cote: "AC", valeurs: e => inegaliteValeurs(e.t[0], e.t[2], e.t[1]) },
+      { key: "iBC", texte: "Est-ce que AB + AC ≥ BC\u00a0?", test: e => inegalite(e.t[0], e.t[1], e.t[2]), cote: "BC", valeurs: e => inegaliteValeurs(e.t[0], e.t[1], e.t[2]) }
+    ],
+    actions: [
+      { key: "sACBC", texte: "On calcule AC + BC", f: e => calcule(e, "sACBC"), detail: t => [`AC + BC = ${fr(t[1])} + ${fr(t[2])}`, `= ${fr(r2(t[1] + t[2]))}`] },
+      { key: "sABBC", texte: "On calcule AB + BC", f: e => calcule(e, "sABBC"), detail: t => [`AB + BC = ${fr(t[0])} + ${fr(t[2])}`, `= ${fr(r2(t[0] + t[2]))}`] },
+      { key: "sABAC", texte: "On calcule AB + AC", f: e => calcule(e, "sABAC"), detail: t => [`AB + AC = ${fr(t[0])} + ${fr(t[1])}`, `= ${fr(r2(t[0] + t[1]))}`] }
+    ],
+    sorties: [
+      { key: "oui", texte: "Le triangle ABC est constructible" },
+      { key: "non", texte: "Le triangle ABC n'est pas constructible" }
+    ],
+    attendu: t => attenduConstructible(t),
+    // bonne fin : jamais en rouge ; il manque une étape (orange) si l'inégalité du plus grand côté
+    // n'a pas été testée, ou si la somme n'a pas été calculée avant
+    valide: (t, e, fin) => {
+      if (fin !== attenduConstructible(t)) return false;
+      const b = INEGALITES[plusGrand(t)], test = (e.tests || []).find(x => x.key === b.test);
+      return test && test.calc.includes(b.calc) ? true : "etape";
+    },
+    // tous les chemins : AB, AC ou BC plus grand côté ; constructible, égalité (aplati, mais constructible), pas constructible
+    nombres: [[3, 4, 5], [4, 9, 4], [6, 2, 4], [7, 5, 4], [10, 4, 5], [4.5, 6, 3.5], [3, 7, 4], [5, 5, 10], [2.5, 3, 6]]
   },
   {
     id: "pythagore-rc",
@@ -876,6 +925,8 @@ const MODELES = {
       return null;
     }
   },
+  "triangle-constructible": { champs: COTES(["AB", "AC", "BC"], [4, 5, 6]), construire: f => [nb(f.AB), nb(f.AC), nb(f.BC)],
+    erreur: f => (nb(f.AB) > 0 && nb(f.AC) > 0 && nb(f.BC) > 0) ? null : "Les trois longueurs doivent être positives." },
   "pythagore-calculs": { champs: COTES(["AB", "AC", "BC"], [6, 8, 10]), construire: f => [nb(f.AB), nb(f.AC), nb(f.BC)], erreur: f => erreurTriangle(nb(f.AB), nb(f.AC), nb(f.BC)) },
   "pythagore-rc": { champs: COTES(["AB", "AC", "BC"], [6, 8, 10]), construire: f => [nb(f.AB), nb(f.AC), nb(f.BC)], erreur: f => erreurTriangle(nb(f.AB), nb(f.AC), nb(f.BC)) }
 };
@@ -888,6 +939,7 @@ const SOLUTIONS = {
   "multiple3-v1": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"somme"},{id:3,type:"cond",x:400,y:380,key:"s3"},{id:4,type:"out",x:300,y:680,key:"oui"},{id:5,type:"out",x:640,y:680,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
   "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q369"},{id:4,type:"out",x:400,y:680,key:"oui"},{id:5,type:"cond",x:860,y:640,key:"q10"},{id:6,type:"out",x:860,y:940,key:"non"},{id:7,type:"act",x:1320,y:900,key:"qsomme"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7},{from:7,port:"next",to:3}] },
   "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
+  "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1420,y:1080,key:"non"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
@@ -1005,6 +1057,14 @@ function figureSegments(t){
     longueurs: [["A","B", "?", "#3d8bff"], ["A","C", fr(t.AC)], ["B","C", fr(t.BC)]] });
 }
 // activité 4 : triangle donné par ses longueurs [AB, AC, BC] → longueurs écrites sur la figure
+// figure à main levée : toujours la même allure de triangle (pas à l'échelle), avec les longueurs écrites
+const FORMES = [[5, 4.2, 3.6], [4.6, 5, 3.4], [5, 3.6, 4.4]];
+function figureMainLevee(t){
+  const i = act.nombres.indexOf(t), j = Math.max(0, i), [a, b, c] = FORMES[j % 3];
+  const P = sommets(a, b, c);
+  return dessinTriangle(P, { rot: ROTATIONS[j % 8], numero: i >= 0 ? i + 1 : null,
+    longueurs: [["A","B", fr(t[0])], ["A","C", fr(t[1])], ["B","C", fr(t[2])]] });
+}
 function figureCotes(t){
   const i = act.nombres.indexOf(t);
   const P = sommets(t[2], t[1], t[0]);

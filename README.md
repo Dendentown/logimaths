@@ -66,6 +66,13 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
 - Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore »
 
+### Triangle constructible
+- Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
+- Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : « 9 < 10 » puis « AC + BC < AB » ; la somme clignote dans la bulle du calcul)
+- Actions : « On calcule AC + BC », « On calcule AB + BC », « On calcule AB + AC »
+- Fin : « Le triangle ABC est constructible », « Le triangle ABC n'est pas constructible » (deux Fins seulement : un triangle aplati, avec l'égalité, est constructible)
+- Orange si la bonne Fin est atteinte sans avoir testé l'inégalité du plus grand côté, ou sans avoir calculé la somme avant
+
 ### Réciproque et contraposée de Pythagore 1
 - On connaît les longueurs des côtés du triangle ABC (figures cotées).
 - Conditions : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
