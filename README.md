@@ -101,6 +101,8 @@ Dans les corrigés, les conditions qui se ressemblent sont alignées sur une mê
 Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.
 
 ## Comment jouer
+- Bouton **👣 Pas à pas** (pour le professeur) : pendant une vérification, chaque étape (bloc qui s'allume, ligne de calcul, clignotement, bulle, Oui/Non) attend un appui sur la **barre Espace** ou sur le bouton **⏭ Étape suivante** ; les clignotements continuent tant qu'on n'a pas appuyé. « Tout tester » n'est jamais pas à pas.
+- Dans les calculs avec des longueurs (« AC + BC = 4 + 5 », « AB² = 5² »), chaque côté clignote avec son nombre et le segment sur la figure, l'un après l'autre.
 - Pendant la vérification, les valeurs comparées, les calculs, l'angle droit, le chiffre des unités et les côtés clignotent en **doré** (trois éclats). Les blocs « On calcule » ne changent pas de couleur pendant la vérification d'une condition : seules les valeurs de leurs bulles clignotent (le rappel).
 - Le bouton **🐢 ×1** après « Tout tester » change la vitesse : 🐢 ×1 (lent), 🐇 ×2, 🚀 ×4. Le choix est gardé dans le navigateur.
 - Le message en bas dit simplement « ✔ Réponse juste », « ✘ Réponse fausse » ou « ⚠ Réponse juste mais incomplète » (et, avec « Tout tester », pour combien de valeurs).
