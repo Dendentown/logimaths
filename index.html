@@ -199,6 +199,43 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
 #bravo{position:fixed;inset:0;background:rgba(5,10,25,.75);display:none;align-items:center;justify-content:center;z-index:100}
 #bravo .carte{background:var(--panel);border:3px solid var(--ok);border-radius:16px;padding:28px 34px;text-align:center;max-width:420px}
 #bravo h2{margin:0 0 8px;color:var(--ok);font-size:28px}
+/* ---------- mode classe ---------- */
+#btnClasse.actif{border-color:var(--accent);color:var(--accent)}
+.fenetre{position:fixed;inset:0;background:rgba(5,10,25,.8);display:none;align-items:flex-start;justify-content:center;z-index:115;padding:16px;overflow:auto}
+.fenetre.ouvert{display:flex}
+.fenetre .carte{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 20px 20px;max-width:980px;width:100%;margin:auto 0}
+.fenetre .tete{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fenetre h2{margin:0;font-size:21px} .fenetre h3{margin:16px 0 8px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fenetre input{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--txt);width:100%;box-sizing:border-box;margin-top:4px}
+.fenetre label{display:block;margin:10px 0;font-size:14px;color:var(--muted)}
+#fenClasse .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+#fenClasse .choix .bloc{border:2px solid var(--line);border-radius:14px;padding:4px 16px 16px}
+.erreur{color:var(--warn);min-height:1.2em}
+.btn.mini{padding:5px 10px;font-size:13px}
+.bascule{opacity:.75} .bascule.on{opacity:1;border-color:var(--ok);background:rgba(46,204,113,.18);color:#bff5d4}
+#tableau .seance{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#tableau .seance .qr{width:130px;background:#fff;border-radius:10px;padding:4px} #tableau .seance .qr svg{width:100%;height:auto;display:block}
+#tableau .seance .code{font-size:40px;font-weight:800;letter-spacing:6px;color:var(--accent)} #tableau .seance .lib{color:var(--muted);font-size:13px;max-width:460px}
+#tableau .casGrille{display:flex;flex-wrap:wrap;gap:8px} #tableau .cas{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px 6px}
+.casn{font-weight:700;font-size:13px;min-width:30px}
+#tableau .rangee, #fenClasse .rangee{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .rangee.fin{justify-content:flex-end;margin-top:18px}
+#tableau .eleves{display:flex;flex-direction:column;gap:6px}
+.ligneEl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--block)}
+#tableau .ligneEl .enl{width:10px;height:10px;border-radius:50%;background:var(--ok)} .ligneEl.horsligne{opacity:.55} .ligneEl.horsligne .enl{background:#777}
+#tableau .ligneEl b{min-width:90px} #tableau .ligneEl .prog{color:var(--muted);font-size:13px;flex:1;min-width:150px}
+.pts{display:flex;gap:3px} .pt{width:20px;height:20px;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center;background:#3a466e;color:#cfd8f5}
+.pt.ok{background:var(--ok);color:#06240f} .pt.ko{background:var(--ko);color:#fff} .pt.etape{background:var(--warn);color:#2b1600}
+#tableau .droitsEl{display:flex;gap:3px}
+.vide{color:var(--muted)}
+#bandeau{position:absolute;left:12px;top:12px;z-index:6;display:none;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:12px;background:rgba(255,201,77,.15);border:2px solid var(--accent);font-size:14px}
+body.lecture #ws{pointer-events:none}
+body.lecture #palette{opacity:.4;pointer-events:none}
+body.lecture #btnVider,body.eleve #bandeauRetour{display:none}
+body.eleve #btnModele,body.eleve.sansSolution #btnSolution,body.eleve.sansTous #btnTous{display:none !important}
+body.eleve #btnAct{cursor:default} body.eleve #btnAct .chev{display:none}
+body.eleve .num.cache{display:none}
+body.eleve .num.verrou{opacity:.75} body.eleve .num.verrou::before{content:"🔒";position:absolute;top:2px;left:4px;font-size:12px}
+
 /* ---------- menu des activités ---------- */
 #btnAct{display:flex;align-items:center;gap:9px;max-width:420px;padding:6px 12px 6px 6px;border-radius:999px;border-width:2px;font-weight:700}
 #btnAct:hover{border-color:var(--accent);box-shadow:0 0 12px rgba(255,201,77,.25)}
@@ -235,7 +272,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
   .tag{width:24px;height:24px;font-size:13px}
   .tuiles{grid-template-columns:1fr 1fr}
   #btnVider,#btnPlein{padding:5px 9px}
-  #btnVider .txt,#btnPlein .txt{display:none}
+  #btnVider .txt,#btnPlein .txt,#btnClasse .txt{display:none}
   #consigne{order:5;flex-basis:100%;min-width:0;font-size:12.5px;line-height:1.3;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
   #consigne.ouvert{-webkit-line-clamp:unset;display:block}
@@ -268,7 +305,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:10px 16p
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #consigne.ouvert{-webkit-line-clamp:unset;display:block}
   #btnVider,#btnPlein{padding:4px 9px}
-  #btnVider .txt,#btnPlein .txt{display:none}
+  #btnVider .txt,#btnPlein .txt,#btnClasse .txt{display:none}
   #palette{width:168px;padding:4px 8px}
   #palette h3{font-size:10px;margin:6px 0 4px}
   .pal{font-size:11.5px;padding:6px 8px;margin-bottom:6px}
@@ -324,9 +361,23 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <select id="choixAct" hidden></select>
   </div>
   <div id="consigne"></div>
+  <button class="btn" id="btnClasse" title="Séance en classe : professeur ou élève">👥<span class="txt"> Classe</span></button>
   <button class="btn" id="btnPlein" title="Plein écran">⛶<span class="txt"> Plein écran</span></button>
   <button class="btn" id="btnVider" title="Effacer le logigramme">🗑<span class="txt"> Tout effacer</span></button>
 </header>
+
+<div id="fenClasse" class="fenetre">
+  <div class="carte">
+    <div class="tete"><h2>Séance en classe</h2><button class="btn" id="fenFermer" title="Fermer">✕</button></div>
+    <div id="fenCorps"></div>
+  </div>
+</div>
+<div id="tableau" class="fenetre">
+  <div class="carte">
+    <div class="tete"><h2>Tableau de bord du professeur</h2><button class="btn" id="tabFermerX" title="Fermer">✕</button></div>
+    <div id="tabCorps"></div>
+  </div>
+</div>
 
 <div id="menuAct">
   <div class="carte">
@@ -351,6 +402,8 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
       </svg>
     </div></div>
   </div>
+  <!-- en haut à gauche : quand on montre un autre logigramme (corrigé du professeur, logigramme d'un élève) -->
+  <div id="bandeau"><span id="bandeauTxt"></span><button class="btn mini" id="bandeauRetour">↩ Revenir</button></div>
   <!-- en haut à droite de la zone de dessin : ne bouge pas quand on fait défiler le logigramme -->
   <button class="btn" id="btnSolution" title="Afficher le logigramme corrigé">💡<span class="txt"> Résolution</span></button>
   <!-- mode pas à pas : reculer / avancer, en bas à gauche et à droite de la zone de dessin -->
@@ -1111,6 +1164,8 @@ function etatInitial(){
 // états de la vérification en cours (lumières, bulles, clignotements) : jamais enregistrés
 const TRANSITOIRES = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
 function sauver(){
+  if (typeof Classe !== "undefined" && Classe.lecture) return;   // on regarde un autre logigramme : rien à enregistrer
+  if (typeof Classe !== "undefined") Classe.envoyerLogi();
   // on n'enregistre pas les lumières du dernier test
   const tmp = TRANSITOIRES;
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
@@ -1156,11 +1211,12 @@ function chargerActivite(i){
   DIM.start.w = act.largeurDepart || 190; DIM.start.h = act.hauteurDepart || 60;
   nCourant = null; charger(); rendu(); effacerEtats();
   msg("", "");
+  if (typeof Classe !== "undefined"){ if (Classe.prof) Classe.activiteChangee(); if (Classe.eleve) Classe.appliquerEleve(); }
 }
 
 // valeurs de test : celles de l'activité, puis les modèles créés par le joueur (bordure pointillée, croix pour supprimer)
 function remplirNombres(){
-  const persos = MODELES[act.id] ? lireModeles().map(f => MODELES[act.id].construire(f)) : [];
+  const persos = MODELES[act.id] && !(typeof Classe !== "undefined" && Classe.eleve) ? lireModeles().map(f => MODELES[act.id].construire(f)) : [];
   act.nombres = act.base.concat(persos);
   const zoneN = $("#nombres"); zoneN.innerHTML = "";
   act.nombres.forEach((v, i) => {
@@ -1234,6 +1290,18 @@ function ajusterVue(){
   zone.scrollTop = Math.max(0, y0 * E - 10);
 }
 let solTimer = null;
+// le corrigé de l'activité, avec le Début centré au-dessus du premier bloc (pour que sa flèche descende bien droit)
+function solutionPlacee(){
+  const S = SOLUTIONS[act.id];
+  const bl = S.blocks.map(b => ({ ...b })), li = S.links.map(l => ({ ...l }));
+  const st = bl.find(b => b.type === "start"), l0 = li.find(l => l.from === st.id), b0 = l0 && bl.find(b => b.id === l0.to);
+  if (b0){
+    st.x = b0.x + DIM[b0.type].w / 2 - DIM.start.w / 2; st.y = b0.y - DIM.start.h - 120;
+    const dx = Math.max(0, 20 - Math.min(...bl.map(b => b.x))), dy = 20 - st.y;
+    bl.forEach(b => { b.x += dx; b.y += dy; });
+  }
+  return { blocks: bl, links: li };
+}
 function afficherSolution(){
   const S = SOLUTIONS[act.id], bt = $("#btnSolution"); if (!S) return;
   // si le joueur a déjà commencé, il faut confirmer (son logigramme sera remplacé)
@@ -1244,14 +1312,7 @@ function afficherSolution(){
   }
   clearTimeout(solTimer); solTimer = null; bt.innerHTML = '💡<span class="txt"> Résolution</span>'; bt.style.borderColor = "";
   stopRun(); selPort = null; choisirBloc(null);
-  blocks = S.blocks.map(b => ({ ...b })); links = S.links.map(l => ({ ...l }));
-  // le Début est centré au-dessus du premier bloc, pour que sa flèche descende bien droit
-  const st = blocks.find(b => b.type === "start"), l0 = links.find(l => l.from === st.id), b0 = l0 && blocks.find(b => b.id === l0.to);
-  if (b0){
-    st.x = b0.x + DIM[b0.type].w / 2 - DIM.start.w / 2; st.y = b0.y - DIM.start.h - 120;
-    const dx = Math.max(0, 20 - Math.min(...blocks.map(b => b.x))), dy = 20 - st.y;
-    blocks.forEach(b => { b.x += dx; b.y += dy; });
-  }
+  ({ blocks, links } = solutionPlacee());
   nextId = Math.max(...blocks.map(b => b.id)) + 1;
   apresModif(); ajusterVue();
   msg("💡 Voici une résolution possible. Glisse une valeur dans la case et lance la vérification pour la voir fonctionner.", "");
@@ -1697,6 +1758,7 @@ function placerNombre(n){
 }
 function lancer(){
   if (nCourant == null){ msg("⚠ Glisse d'abord une valeur dans la case jaune.", "warn"); return; }
+  if (!Classe.peutVerifier(nCourant)){ msg("🔒 Ton professeur n'a pas encore ouvert la vérification de ce cas. Vérifie-le d'abord dans ta tête !", "warn"); return; }
   testerUn(nCourant);
 }
 
@@ -2053,6 +2115,7 @@ async function testerUn(n){
   const r = await executer(n, VITESSE, token);
   unSeul = false; suivant = null; document.body.classList.remove("attente");
   if (r === null) return;
+  Classe.envoyerResultat(n, r);
   if (r === "nodebut"){ msg(texteResultat(n, r), "warn"); return; }
   const btn = document.querySelector(`.num[data-n="${n}"]`);
   btn.classList.remove("ok","ko","etape"); btn.classList.add(r === "ok" ? "ok" : r === "etape" ? "etape" : "ko");
@@ -2063,14 +2126,17 @@ async function testerTous(){
   stopRun(); const token = runToken;
   unSeul = false; suivant = null; document.body.classList.remove("attente");   // « Tout tester » n'est jamais pas à pas
   if (!blocks.some(b => b.type === "start")){ msg(texteResultat(0, "nodebut"), "warn"); return; }
+  if (!Classe.peutTout()) return;
   document.querySelectorAll(".num").forEach(b => b.classList.remove("ok","ko","etape","cur"));
   let erreurs = 0, etapes = 0;
   for (let n = 0; n < act.nombres.length; n++){
+    if (!Classe.visible(n)) continue;          // élève : seulement les cas que le professeur a affichés
     const btn = document.querySelector(`.num[data-n="${n}"]`);
     document.querySelectorAll(".num").forEach(b => b.classList.remove("cur")); btn.classList.add("cur");
     msg(`La machine teste ${nom(act.nombres[n])}…`, "");
     const r = await executer(n, 280, token);
     if (r === null) return;
+    Classe.envoyerResultat(n, r);
     btn.classList.add(r === "ok" ? "ok" : r === "etape" ? "etape" : "ko");
     if (r === "etape") etapes++;
     else if (r !== "ok") erreurs++;
@@ -2088,6 +2154,351 @@ async function testerTous(){
     msg(`✘ Réponse fausse pour ${erreurs} valeur${erreurs > 1 ? "s" : ""} (en rouge)`, "ko");
   }
 }
+
+/* ===================== Mode classe : professeur / élèves ===================== */
+/* Le professeur lance une séance (code à 5 caractères) ; les élèves la rejoignent avec ce code et leur prénom.
+   Firebase (Realtime Database, même base que Rob et La Ruée vers l'Or) sert seulement de relais.
+   games/<CODE>/
+     type "logimaths", createdAt
+     droits   { act, visibles:{n:true}, verifs:{n:true}, tous, bouton, montrer }   pour toute la classe
+     perso/<id> { bouton, montrer, verifs, tous }                                    droits d'un élève (remplacent ceux de la classe)
+     eleves/<id> { nom, enLigne, act, logi:{<act>: texte JSON}, res:{<act>:{n:"ok"|"ko"|"etape"}} }
+   Les droits repartent à zéro (tout fermé) à chaque changement d'activité. */
+const Classe = (() => {
+  const FB_CONFIG = {
+    apiKey: "AIzaSyDS1suX6wywyxf80TGWU3BsP6Cid3hS2Y4",
+    authDomain: "ruee-vers-l-or.firebaseapp.com",
+    databaseURL: "https://ruee-vers-l-or-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "ruee-vers-l-or",
+    storageBucket: "ruee-vers-l-or.firebasestorage.app",
+    messagingSenderId: "528254486654",
+    appId: "1:528254486654:web:04b72ce470f67d9313b02f",
+  };
+  // mot de passe du professeur (empreinte seulement ; pour le changer, remplacer EMPREINTE par empreinte("nouveau"))
+  const empreinte = t => { let h = 5381; for (const c of String(t).trim().toLowerCase()) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+  const EMPREINTE = "ule9jk";
+  const LETTRES = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const nouveauCode = () => Array.from({ length: 5 }, () => LETTRES[Math.floor(Math.random() * LETTRES.length)]).join("");
+  const nettoyerCode = c => String(c || "").toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 8);
+  const RIEN = { act: null, visibles: {}, verifs: {}, tous: false, bouton: false, montrer: false };
+
+  let db = null, ref = null, role = null, code = null, monId = null, monNom = "";
+  let droits = { ...RIEN }, perso = {}, eleves = {};
+  let reserve = null;          // le logigramme mis de côté pendant qu'on montre autre chose
+  let vue = null;              // professeur : id de l'élève dont on regarde le logigramme
+  let envoiTimer = null;
+
+  /* ---------- chargement de Firebase (seulement quand on utilise le mode classe) ---------- */
+  function script(src){ return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+  async function base(){
+    if (db) return db;
+    if (!window.firebase) { await script("lib/firebase-app-compat.js"); await script("lib/firebase-database-compat.js"); }
+    if (!window.qrcode) { try { await script("lib/qrcode.js"); } catch(e){} }
+    if (!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+    db = firebase.database(); return db;
+  }
+  const TS = () => firebase.database.ServerValue.TIMESTAMP;
+  const session = {
+    lire(){ try { return JSON.parse(sessionStorage.getItem("logimaths-classe")); } catch(e){ return null; } },
+    ecrire(s){ try { sessionStorage.setItem("logimaths-classe", JSON.stringify(s)); } catch(e){} },
+    effacer(){ try { sessionStorage.removeItem("logimaths-classe"); } catch(e){} }
+  };
+  const indexAct = id => ACTIVITES.findIndex(a => a.id === id);
+  const echapper = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /* ---------- droits effectifs d'un élève ---------- */
+  function droitsDe(id){
+    const p = (id && perso[id]) || {};
+    return {
+      visible: n => !!(droits.visibles || {})[n],
+      verif: n => !!(droits.visibles || {})[n] && (!!p.verifs || !!(droits.verifs || {})[n]),
+      tous: p.tous ?? droits.tous,
+      bouton: p.bouton ?? droits.bouton,
+      montrer: p.montrer ?? droits.montrer
+    };
+  }
+
+  /* ---------- montrer un autre logigramme (corrigé, ou celui d'un élève) sans toucher au sien ---------- */
+  function mettreDeCote(){
+    if (!reserve) reserve = { act: act.id, blocks, links, nextId };
+    document.body.classList.add("lecture");
+  }
+  function reprendre(){
+    if (!reserve) return;
+    stopRun();
+    if (reserve.act === act.id){ blocks = reserve.blocks; links = reserve.links; nextId = reserve.nextId; }
+    else charger();
+    reserve = null; document.body.classList.remove("lecture"); $("#bandeau").style.display = "none";
+    rendu(); effacerEtats(); ajusterVue();
+  }
+  function montrerLogigramme(d, titre){
+    mettreDeCote(); stopRun();
+    blocks = d.blocks.map(b => ({ ...b })); links = d.links.map(l => ({ ...l }));
+    nextId = Math.max(0, ...blocks.map(b => b.id)) + 1;
+    rendu(); effacerEtats(); ajusterVue();
+    const ban = $("#bandeau"); ban.style.display = "flex"; $("#bandeauTxt").innerHTML = titre;
+  }
+
+  /* ================= PROFESSEUR ================= */
+  async function lancerSeance(){
+    await base();
+    code = nouveauCode(); role = "prof";
+    ref = db.ref("games/" + code);
+    droits = { ...RIEN, act: act.id };
+    await ref.set({ type: "logimaths", createdAt: TS(), droits });
+    session.ecrire({ role, code });
+    ecouterProf();
+  }
+  async function reprendreProf(c){
+    await base(); code = c; role = "prof"; ref = db.ref("games/" + code);
+    const s = await ref.once("value");
+    if (!s.exists()) { session.effacer(); role = null; return false; }
+    // on revient sur l'activité de la séance (sans refermer les droits)
+    droits = { ...RIEN, ...((s.val() || {}).droits || {}) };
+    const i = indexAct(droits.act);
+    if (i >= 0 && ACTIVITES[i] !== act){ $("#choixAct").value = i; chargerActivite(i); }
+    ecouterProf(); return true;
+  }
+  function ecouterProf(){
+    document.body.classList.add("prof");
+    ref.child("droits").on("value", s => { droits = { ...RIEN, ...(s.val() || {}) }; tableau(); });
+    ref.child("perso").on("value", s => { perso = s.val() || {}; tableau(); });
+    ref.child("eleves").on("value", s => {
+      eleves = s.val() || {}; tableau();
+      if (vue && eleves[vue]) voirEleve(vue, true);
+    });
+    majChip(); tableau();
+  }
+  function ecrireDroits(m){ return ref.child("droits").update(m); }
+  // quand le professeur change d'activité, tous les élèves suivent ; tout est refermé
+  function activiteChangee(){
+    if (role !== "prof") return;
+    if (vue) quitterVue();
+    if (droits.act === act.id) return;
+    ref.child("droits").set({ ...RIEN, act: act.id });
+    ref.child("perso").remove();
+  }
+  function voirEleve(id, maj){
+    const e = eleves[id]; if (!e) return;
+    let d = null; try { d = JSON.parse(((e.logi || {})[act.id]) || "null"); } catch(err){}
+    if (!d || !d.blocks || !d.blocks.length){ if (!maj){ msg(`${echapper(e.nom)} n'a encore rien construit pour cette activité.`, "warn"); } return; }
+    if (maj && unSeul) return;            // on ne remplace pas pendant une vérification
+    vue = id; fermerTableau();
+    montrerLogigramme(d, `👁 Logigramme de <b>${echapper(e.nom)}</b>`);
+  }
+  function quitterVue(){ vue = null; reprendre(); }
+
+  function tableau(){
+    if (role !== "prof") return;
+    const T = $("#tabCorps"); if (!T || !$("#tableau").classList.contains("ouvert")) return;
+    const n = act.base ? act.base.length : act.nombres.length;
+    const vis = droits.visibles || {}, ver = droits.verifs || {};
+    const lien = location.origin + location.pathname + "?classe=" + code;
+    const qr = window.qrcode ? (() => { try { const q = qrcode(0, "M"); q.addData(lien); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch(e){ return ""; } })() : "";
+    const cas = Array.from({ length: n }, (_, i) => `
+      <div class="cas">
+        <span class="casn">n°${i + 1}</span>
+        <button class="btn bascule${vis[i] ? " on" : ""}" data-d="visibles" data-n="${i}" title="Afficher ce cas aux élèves">👁</button>
+        <button class="btn bascule${ver[i] ? " on" : ""}" data-d="verifs" data-n="${i}" title="Autoriser la vérification de ce cas">▶</button>
+      </div>`).join("");
+    const liste = Object.entries(eleves).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr"));
+    const lignes = liste.map(([id, e]) => {
+      let d = null; try { d = JSON.parse(((e.logi || {})[act.id]) || "null"); } catch(err){}
+      const nb = d && d.blocks ? d.blocks.length : 0, nl = d && d.links ? d.links.length : 0;
+      const res = ((e.res || {})[act.id]) || {};
+      const pts = Array.from({ length: n }, (_, i) => `<span class="pt ${res[i] || ""}" title="cas n°${i + 1}">${i + 1}</span>`).join("");
+      const reussis = Object.values(res).filter(r => r === "ok").length;
+      const p = perso[id] || {};
+      const b = (k, t, ic) => `<button class="btn bascule mini${p[k] ? " on" : ""}" data-p="${k}" data-id="${id}" title="${t}">${ic}</button>`;
+      return `<div class="ligneEl${e.enLigne ? "" : " horsligne"}">
+        <span class="enl"></span><b>${echapper(e.nom)}</b>
+        <span class="prog">${e.act !== act.id ? "autre activité" : nb ? `${nb} blocs, ${nl} flèches · ${reussis}/${n} cas réussis` : "pas commencé"}</span>
+        <span class="pts">${pts}</span>
+        <span class="droitsEl">${b("verifs", "Toutes les vérifications pour cet élève", "▶")}${b("tous", "Tout tester pour cet élève", "⏩")}${b("bouton", "Bouton Résolution pour cet élève", "💡")}${b("montrer", "Montrer la résolution à cet élève", "📺")}</span>
+        <button class="btn mini" data-voir="${id}" title="Voir son logigramme">👁 Voir</button>
+      </div>`;
+    }).join("") || `<p class="vide">Aucun élève connecté pour l'instant.</p>`;
+    T.innerHTML = `
+      <div class="seance">
+        <div class="qr">${qr}</div>
+        <div><div class="lib">Code de la séance</div><div class="code">${code}</div>
+          <div class="lib">Les élèves ouvrent Logimaths, touchent « 👥 Classe » puis « Je suis élève », et tapent ce code (ou scannent le QR code).</div></div>
+      </div>
+      <h3>Activité : ${echapper(act.titre)} <button class="btn mini" id="tabChanger">Changer d'activité</button></h3>
+      <h3>Pour toute la classe</h3>
+      <div class="casGrille">${cas}</div>
+      <div class="rangee">
+        <button class="btn mini" id="tabTousVis">👁 Afficher tous les cas</button>
+        <button class="btn mini" id="tabToutesVer">▶ Autoriser toutes les vérifications</button>
+        <button class="btn mini" id="tabFermer">🔒 Tout refermer</button>
+      </div>
+      <div class="rangee">
+        <button class="btn bascule${droits.tous ? " on" : ""}" data-g="tous">⏩ Tout tester</button>
+        <button class="btn bascule${droits.bouton ? " on" : ""}" data-g="bouton">💡 Bouton Résolution</button>
+        <button class="btn bascule${droits.montrer ? " on" : ""}" data-g="montrer">📺 Montrer la résolution à tous</button>
+      </div>
+      <h3>Élèves (${liste.filter(([, e]) => e.enLigne).length} connectés)</h3>
+      <div class="eleves">${lignes}</div>
+      <div class="rangee fin"><button class="btn mini" id="tabTerminer">Terminer la séance</button></div>`;
+    T.querySelectorAll("[data-d]").forEach(bt => bt.onclick = () => {
+      const k = bt.dataset.d, i = bt.dataset.n, on = !bt.classList.contains("on");
+      const m = { [`${k}/${i}`]: on || null };
+      if (k === "verifs" && on) m[`visibles/${i}`] = true;      // vérifier un cas suppose de le voir
+      if (k === "visibles" && !on) m[`verifs/${i}`] = null;
+      ecrireDroits(m);
+    });
+    T.querySelectorAll("[data-g]").forEach(bt => bt.onclick = () => ecrireDroits({ [bt.dataset.g]: !bt.classList.contains("on") }));
+    T.querySelectorAll("[data-p]").forEach(bt => bt.onclick = () => ref.child(`perso/${bt.dataset.id}/${bt.dataset.p}`).set(bt.classList.contains("on") ? null : true));
+    T.querySelectorAll("[data-voir]").forEach(bt => bt.onclick = () => voirEleve(bt.dataset.voir));
+    $("#tabTousVis").onclick = () => { const m = {}; for (let i = 0; i < n; i++) m[`visibles/${i}`] = true; ecrireDroits(m); };
+    $("#tabToutesVer").onclick = () => { const m = {}; for (let i = 0; i < n; i++){ m[`visibles/${i}`] = true; m[`verifs/${i}`] = true; } ecrireDroits(m); };
+    $("#tabFermer").onclick = () => { ref.child("droits").set({ ...RIEN, act: act.id }); ref.child("perso").remove(); };
+    $("#tabChanger").onclick = () => { fermerTableau(); ouvrirMenuAct(); };
+    $("#tabTerminer").onclick = terminer;
+  }
+  function ouvrirTableau(){ $("#tableau").classList.add("ouvert"); tableau(); }
+  function fermerTableau(){ $("#tableau").classList.remove("ouvert"); }
+  async function terminer(){
+    if (!confirmer("Terminer la séance ? Les élèves seront déconnectés.")) return;
+    try { await ref.remove(); } catch(e){}
+    quitter();
+  }
+
+  /* ================= ÉLÈVE ================= */
+  async function rejoindre(c, nom, id){
+    await base();
+    c = nettoyerCode(c);
+    const s = await db.ref("games/" + c).once("value");
+    if (!s.exists() || (s.val() || {}).type !== "logimaths") throw new Error("Aucune séance avec ce code.");
+    code = c; role = "eleve"; monNom = String(nom || "").trim().slice(0, 20) || "Élève";
+    monId = id || "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    ref = db.ref("games/" + code);
+    session.ecrire({ role, code, id: monId, nom: monNom });
+    const moi = ref.child("eleves/" + monId);
+    await moi.update({ nom: monNom, enLigne: true });
+    moi.child("enLigne").onDisconnect().set(false);
+    document.body.classList.add("eleve");
+    ref.child("droits").on("value", d => { droits = { ...RIEN, ...(d.val() || {}) }; appliquerEleve(); });
+    ref.child("perso/" + monId).on("value", d => { perso = { [monId]: d.val() || {} }; appliquerEleve(); });
+    ref.child("type").on("value", d => { if (!d.exists() && role === "eleve") { quitter(); msg("La séance est terminée.", "warn"); } });
+    majChip();
+  }
+  function appliquerEleve(){
+    if (role !== "eleve") return;
+    // l'activité choisie par le professeur
+    if (droits.act && droits.act !== act.id){
+      const i = indexAct(droits.act);
+      if (i >= 0){ if (reserve) reprendre(); stopRun(); $("#choixAct").value = i; chargerActivite(i); }
+    }
+    ref.child("eleves/" + monId + "/act").set(act.id);
+    const D = droitsDe(monId);
+    document.querySelectorAll(".num").forEach(b => {
+      const n = +b.dataset.n;
+      b.classList.toggle("cache", !D.visible(n));
+      b.classList.toggle("verrou", D.visible(n) && !D.verif(n));
+    });
+    if (nCourant != null && !D.visible(nCourant)){ nCourant = null; effacerEtats(); }
+    document.body.classList.toggle("sansTous", !D.tous);
+    document.body.classList.toggle("sansSolution", !D.bouton);
+    // le professeur montre la résolution
+    const S = SOLUTIONS[act.id];
+    if (D.montrer && S && !reserve){ montrerLogigramme(solutionPlacee(), "📺 Résolution montrée par ton professeur"); }
+    if (!D.montrer && reserve) reprendre();
+    const nVis = Object.keys(droits.visibles || {}).length;
+    if (!unSeul && !document.body.classList.contains("lecture"))
+      msg(nVis ? "" : "Construis ton logigramme. Ton professeur affichera bientôt les cas à vérifier.", "");
+  }
+  // envoie le logigramme de l'élève (au plus une fois par seconde)
+  function envoyerLogi(){
+    if (role !== "eleve" || reserve) return;
+    clearTimeout(envoiTimer);
+    const id = act.id, data = JSON.stringify({ blocks, links }, (k, v) => TRANSITOIRES.includes(k) ? undefined : v);
+    envoiTimer = setTimeout(() => ref && ref.child(`eleves/${monId}/logi/${id}`).set(data), 1000);
+  }
+  function envoyerResultat(n, r){
+    if (role !== "eleve" || reserve) return;
+    ref.child(`eleves/${monId}/res/${act.id}/${n}`).set(r === "ok" ? "ok" : r === "etape" ? "etape" : "ko");
+  }
+
+  /* ================= commun ================= */
+  function quitter(){
+    try { if (ref){ ["droits", "perso", "eleves", "type"].forEach(k => ref.child(k).off()); if (monId) ref.child("perso/" + monId).off(); } } catch(e){}
+    if (role === "eleve" && ref && monId) ref.child(`eleves/${monId}/enLigne`).set(false);
+    if (reserve) reprendre();
+    role = null; code = null; ref = null; vue = null; session.effacer();
+    document.body.classList.remove("prof", "eleve", "sansTous", "sansSolution");
+    document.querySelectorAll(".num").forEach(b => b.classList.remove("cache", "verrou"));
+    fermerTableau(); majChip(); remplirNombres(); effacerEtats();
+  }
+  function majChip(){
+    const c = $("#btnClasse");
+    c.innerHTML = role === "prof" ? `👥<span class="txt"> Séance ${code}</span>` : role === "eleve" ? `👤<span class="txt"> ${echapper(monNom)} · ${code}</span>` : `👥<span class="txt"> Classe</span>`;
+    c.classList.toggle("actif", !!role);
+  }
+  function confirmer(t){ return window.confirm(t); }
+
+  /* ---------- fenêtre « Classe » ---------- */
+  function ouvrirFenetre(){
+    if (role === "prof"){ ouvrirTableau(); return; }
+    const F = $("#fenClasse"), C = $("#fenCorps"); F.classList.add("ouvert");
+    if (role === "eleve"){
+      C.innerHTML = `<p>Tu es connecté(e) à la séance <b>${code}</b> sous le prénom <b>${echapper(monNom)}</b>.</p>
+        <div class="rangee"><button class="btn" id="fQuitter">Quitter la séance</button></div>`;
+      $("#fQuitter").onclick = () => { quitter(); F.classList.remove("ouvert"); };
+      return;
+    }
+    const codeUrl = nettoyerCode(new URLSearchParams(location.search).get("classe"));
+    C.innerHTML = `
+      <div class="choix">
+        <div class="bloc"><h3>👤 Je suis élève</h3>
+          <label>Code de la séance <input id="fCode" maxlength="8" autocomplete="off" value="${codeUrl}" placeholder="ex. KM4QZ"></label>
+          <label>Ton prénom <input id="fNom" maxlength="20" autocomplete="given-name"></label>
+          <button class="btn main" id="fRejoindre">Rejoindre</button></div>
+        <div class="bloc"><h3>🎓 Je suis professeur</h3>
+          <label>Mot de passe <input id="fMdp" type="password" autocomplete="current-password"></label>
+          <button class="btn" id="fLancer">Lancer une séance</button></div>
+      </div>
+      <p id="fErreur" class="erreur"></p>`;
+    const err = t => $("#fErreur").textContent = t;
+    $("#fRejoindre").onclick = async () => {
+      if (!$("#fCode").value.trim() || !$("#fNom").value.trim()) return err("Tape le code de la séance et ton prénom.");
+      $("#fRejoindre").disabled = true; err("Connexion…");
+      try { await rejoindre($("#fCode").value, $("#fNom").value); F.classList.remove("ouvert"); }
+      catch(e){ err(e.message.startsWith("Aucune") ? e.message : "Connexion impossible. Vérifie le code et Internet."); $("#fRejoindre").disabled = false; }
+    };
+    $("#fLancer").onclick = async () => {
+      if (empreinte($("#fMdp").value) !== EMPREINTE) return err("Mot de passe incorrect.");
+      $("#fLancer").disabled = true; err("Connexion…");
+      try { await lancerSeance(); F.classList.remove("ouvert"); ouvrirTableau(); }
+      catch(e){ err("Connexion impossible. Vérifie Internet."); $("#fLancer").disabled = false; }
+    };
+    (codeUrl ? $("#fNom") : $("#fCode")).focus();
+  }
+
+  // au chargement : on reprend la séance en cours (après un rechargement de la page), ou on ouvre la fenêtre si le lien contient ?classe=
+  async function demarrer(){
+    $("#btnClasse").onclick = ouvrirFenetre;
+    $("#fenFermer").onclick = () => $("#fenClasse").classList.remove("ouvert");
+    $("#tabFermerX").onclick = fermerTableau;
+    $("#bandeauRetour").onclick = () => { if (role === "prof" && vue) quitterVue(); else if (role !== "eleve") reprendre(); };
+    const s = session.lire();
+    try {
+      if (s && s.role === "prof") await reprendreProf(s.code);
+      else if (s && s.role === "eleve") await rejoindre(s.code, s.nom, s.id);
+      else if (new URLSearchParams(location.search).get("classe")) ouvrirFenetre();
+    } catch(e){ session.effacer(); }
+  }
+
+  return {
+    demarrer, envoyerLogi, envoyerResultat, activiteChangee, appliquerEleve,
+    get eleve(){ return role === "eleve"; }, get prof(){ return role === "prof"; },
+    get lecture(){ return !!reserve; },
+    peutVerifier: n => role !== "eleve" || droitsDe(monId).verif(n),
+    visible: n => role !== "eleve" || droitsDe(monId).visible(n),
+    peutTout: () => role !== "eleve" || droitsDe(monId).tous,
+    empreinte
+  };
+})();
 
 /* ===================== Démarrage ===================== */
 $("#zMoins").onclick = () => zoomer(1 / 1.2);
@@ -2139,6 +2550,7 @@ function majBoutonAct(){
   $("#actTitre").textContent = act.titre;
 }
 function ouvrirMenuAct(){
+  if (Classe.eleve) return;     // en séance, c'est le professeur qui choisit l'activité
   const L = $("#menuListe"); L.innerHTML = "";
   THEMES.forEach(th => {
     if (!th.activites.length) return;
@@ -2188,6 +2600,7 @@ $("#btnVider").onclick = () => {
 $("#btnFermer").onclick = () => { $("#bravo").style.display = "none"; };
 appliquerEchelle();
 chargerActivite(0);
+Classe.demarrer();
 </script>
 </body>
 </html>
