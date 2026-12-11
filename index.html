@@ -1900,7 +1900,7 @@ async function executer(i, vitesse, token){
             const [g, d] = l.texte.split(" = "), termes = d.split(" + "), sp = x => `<span class="unite clignote">${x}</span>`;
             for (let k = 0; k < l.paires.length; k++){
               const nomC = l.paires[k];
-              cur.bulle[cur.bulle.length - 1] = g.replace(nomC, sp(nomC)) + " = " + termes.map((x, j) => j === k ? sp(x) : x).join(" + ");
+              cur.bulle[cur.bulle.length - 1] = g.replace(nomC, sp(nomC)) + " = " + termes.map((x, j) => j === k ? x.replace(/^(.*?)(²?)$/, (_, nb, car) => sp(nb) + car) : x).join(" + ");   // seule la longueur clignote, pas le carré
               start.coteFlash = nomC; majEtats();
               await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
               delete start.coteFlash;
