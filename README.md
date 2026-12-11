@@ -68,7 +68,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
-- Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : « 9 < 10 » puis « AC + BC < AB » ; la somme clignote dans la bulle du calcul)
+- Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : d'abord « 9 < 10 » — « ≥ » si c'est vrai, « < » sinon —, puis le 9 clignote avec le résultat du calcul, puis le 10 clignote avec la longueur sur la figure, puis la conclusion « AC + BC < AB »)
 - Actions : « On calcule AC + BC », « On calcule AB + BC », « On calcule AB + AC »
 - Fin : « Le triangle ABC est constructible », « Le triangle ABC n'est pas constructible » (un triangle aplati, avec l'égalité, est constructible), et « C'est absurde » pour la branche où aucun côté ne serait le plus grand
 - Orange si la bonne Fin est atteinte sans avoir testé l'inégalité du plus grand côté, ou sans avoir calculé la somme avant
@@ -95,6 +95,7 @@ Les valeurs calculées plus tôt sur le chemin (bulles des blocs « On calcule �
 Les bulles de calcul des actions sont aussi à gauche du bloc (elles passent à droite s'il n'y a pas la place).
 
 ## Résolution
+Quand une condition parle d'un segment ou d'un côté (« [AB] est le plus grand côté », « le côté a est l'hypoténuse »), ce segment clignote en même temps dans la question et sur la figure.
 Le bouton **💡 Résolution** (en haut à droite de la zone de dessin) affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
 Dans les corrigés, les conditions qui se ressemblent sont alignées sur une même ligne, dans l'ordre de vérification. Les colonnes sont resserrées et les lignes espacées : le corrigé tient en largeur, on défile seulement de haut en bas. Le Début est placé juste au-dessus du premier bloc.
 Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.

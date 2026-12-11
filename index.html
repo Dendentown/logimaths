@@ -68,6 +68,8 @@ main{flex:1;display:flex;min-height:0}
 .var.flash{animation:flashLigne var(--dflash) ease-out}
 .unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
 svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
+.block.cond.lit .face .unite.clignote{color:#b8860b;text-shadow:none}
+svg text.mesure.clignote{fill:var(--or);font-weight:800;animation:clignoteAngle var(--dflash) ease-in-out;filter:drop-shadow(0 0 3px var(--orH))}
 svg .arcsommet{visibility:hidden}
 svg .arcsommet.clignote{visibility:visible;fill:var(--or);fill-opacity:.35;stroke-linejoin:round;animation:clignoteAngle var(--dflash) ease-in-out;stroke:var(--or);stroke-width:3;filter:drop-shadow(0 0 4px var(--orH))}
 svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:4;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
@@ -396,9 +398,9 @@ function plusGrand(t){ const m = Math.max(...t); return t[2] === m ? "BC" : t[1]
 function attenduCotes(t){ return egalite(t[2], t[0], t[1]) ? "rectA" : egalite(t[1], t[0], t[2]) ? "rectB" : egalite(t[0], t[1], t[2]) ? "rectC" : "nonrect"; }
 // pour chaque plus grand côté : l'égalité à tester et les deux calculs à faire avant
 const CALCULS_UTILES = { BC: { egal: "egalA", calc: ["cBC", "sABAC"] }, AC: { egal: "egalB", calc: ["cAC", "sABBC"] }, AB: { egal: "egalC", calc: ["cAB", "sACBC"] } };
-// inégalité triangulaire (large) : x + y ≥ g, au centième près
+// inégalité triangulaire (large) : x + y ≥ g, au centième près ; la bulle écrit « ≥ » (comme la question) si c'est vrai, « < » sinon
 function inegalite(x, y, g){ return Math.round((x + y) * 100) >= Math.round(g * 100); }
-function inegaliteValeurs(x, y, g){ const a = Math.round((x + y) * 100), b = Math.round(g * 100); return `${fr(r2(x + y))} ${a > b ? ">" : a === b ? "=" : "<"} ${fr(g)}`; }
+function inegaliteValeurs(x, y, g){ const a = Math.round((x + y) * 100), b = Math.round(g * 100); return `${fr(r2(x + y))} ${a >= b ? "≥" : "<"} ${fr(g)}`; }
 function attenduConstructible(t){ const g = plusGrand(t); return INEGALITES[g].ok(t) ? "oui" : "non"; }
 const INEGALITES = {
   AB: { test: "iAB", calc: "sACBC", ok: t => inegalite(t[1], t[2], t[0]) },
@@ -611,9 +613,9 @@ const ACTIVITES = [
       { key: "gAC", texte: "Est-ce que [AC] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AC", cote: "AC" },
       { key: "gBC", texte: "Est-ce que [BC] est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "BC", cote: "BC" },
       // inégalité triangulaire (large) : la somme des deux autres côtés est-elle supérieure ou égale au plus grand ?
-      { key: "iAB", texte: "Est-ce que AC + BC ≥ AB\u00a0?", test: e => inegalite(e.t[1], e.t[2], e.t[0]), cote: "AB", valeurs: e => inegaliteValeurs(e.t[1], e.t[2], e.t[0]) },
-      { key: "iAC", texte: "Est-ce que AB + BC ≥ AC\u00a0?", test: e => inegalite(e.t[0], e.t[2], e.t[1]), cote: "AC", valeurs: e => inegaliteValeurs(e.t[0], e.t[2], e.t[1]) },
-      { key: "iBC", texte: "Est-ce que AB + AC ≥ BC\u00a0?", test: e => inegalite(e.t[0], e.t[1], e.t[2]), cote: "BC", valeurs: e => inegaliteValeurs(e.t[0], e.t[1], e.t[2]) }
+      { key: "iAB", texte: "Est-ce que AC + BC ≥ AB\u00a0?", test: e => inegalite(e.t[1], e.t[2], e.t[0]), etapes: [{ calc: true }, { cote: "AB" }], valeurs: e => inegaliteValeurs(e.t[1], e.t[2], e.t[0]) },
+      { key: "iAC", texte: "Est-ce que AB + BC ≥ AC\u00a0?", test: e => inegalite(e.t[0], e.t[2], e.t[1]), etapes: [{ calc: true }, { cote: "AC" }], valeurs: e => inegaliteValeurs(e.t[0], e.t[2], e.t[1]) },
+      { key: "iBC", texte: "Est-ce que AB + AC ≥ BC\u00a0?", test: e => inegalite(e.t[0], e.t[1], e.t[2]), etapes: [{ calc: true }, { cote: "BC" }], valeurs: e => inegaliteValeurs(e.t[0], e.t[1], e.t[2]) }
     ],
     actions: [
       { key: "sACBC", texte: "On calcule AC + BC", f: e => calcule(e, "sACBC"), detail: t => [`AC + BC = ${fr(t[1])} + ${fr(t[2])}`, `= ${fr(r2(t[1] + t[2]))}`] },
@@ -672,9 +674,9 @@ const ACTIVITES = [
     etatInitial: t => ({ t }),
     conditions: [
       { key: "rect", texte: "Est-ce que le triangle est rectangle\u00a0?", test: e => e.t.hyp != null, figure: true },
-      { key: "ahyp", texte: "Est-ce que le côté a est l'hypoténuse\u00a0?", test: e => e.t.hyp === "a", cote: "BC" },
-      { key: "chyp", texte: "Est-ce que le côté c est l'hypoténuse\u00a0?", test: e => e.t.hyp === "c", cote: "AB" },
-      { key: "bhyp", texte: "Est-ce que le côté b est l'hypoténuse\u00a0?", test: e => e.t.hyp === "b", cote: "AC" }
+      { key: "ahyp", texte: "Est-ce que le côté a est l'hypoténuse\u00a0?", test: e => e.t.hyp === "a", mot: "côté a", cote: "BC" },
+      { key: "chyp", texte: "Est-ce que le côté c est l'hypoténuse\u00a0?", test: e => e.t.hyp === "c", mot: "côté c", cote: "AB" },
+      { key: "bhyp", texte: "Est-ce que le côté b est l'hypoténuse\u00a0?", test: e => e.t.hyp === "b", mot: "côté b", cote: "AC" }
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
@@ -941,7 +943,7 @@ const SOLUTIONS = {
   "multiple3-v1": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"somme"},{id:3,type:"cond",x:400,y:380,key:"s3"},{id:4,type:"out",x:300,y:680,key:"oui"},{id:5,type:"out",x:640,y:680,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
   "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q369"},{id:4,type:"out",x:400,y:680,key:"oui"},{id:5,type:"cond",x:860,y:640,key:"q10"},{id:6,type:"out",x:860,y:940,key:"non"},{id:7,type:"act",x:1320,y:900,key:"qsomme"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7},{from:7,port:"next",to:3}] },
   "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
-  "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1420,y:1080,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
+  "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
@@ -1008,7 +1010,7 @@ function dessinTriangle(P, opts){
   // longueurs écrites sur les côtés
   (opts.longueurs || []).forEach(([k1, k2, txt, couleur]) => {
     const M = [(S[k1][0] + S[k2][0]) / 2, (S[k1][1] + S[k2][1]) / 2], o = u(M, G);
-    svg += `<text x="${f(M[0]+o[0]*(opts.ecart || 11))}" y="${f(M[1]+o[1]*(opts.ecart || 11))}" font-size="${couleur ? 12 : 10.5}" font-weight="${couleur ? 800 : 600}" fill="${couleur || "currentColor"}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+    svg += `<text class="mesure cote-${k1}${k2}" x="${f(M[0]+o[0]*(opts.ecart || 11))}" y="${f(M[1]+o[1]*(opts.ecart || 11))}" font-size="${couleur ? 12 : 10.5}" font-weight="${couleur ? 800 : 600}" fill="${couleur || "currentColor"}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
   });
   // noms des sommets
   if (!opts.sansSommets) for (const k of "ABC"){
@@ -1092,7 +1094,7 @@ function etatInitial(){
 }
 function sauver(){
   // on n'enregistre pas les lumières du dernier test
-  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash"];
+  const tmp = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
   try { localStorage.setItem("logimaths-" + act.id, JSON.stringify({ blocks, links, nextId }, (k, v) => tmp.includes(k) ? undefined : v)); } catch(e){}
 }
 function charger(){
@@ -1281,7 +1283,9 @@ function texteBloc(b){
     return `${act.entree || "n ="} <span class="slot${i != null ? " plein" : ""}${b.cur != null && b.cur !== act.nombres[i] ? " change" : ""}">${contenu}</span>`;
   }
   if (b.type === "cond"){
-    return texteCondition(act.conditions.find(c => c.key === b.key)?.texte ?? "?");
+    const t = texteCondition(act.conditions.find(c => c.key === b.key)?.texte ?? "?");
+    // le segment (ou le côté) de la question clignote en même temps que sur la figure
+    return b.motFlash ? t.replace(b.motFlash, `<span class="unite clignote">${b.motFlash}</span>`) : t;
   }
   if (b.type === "act"){
     const t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
@@ -1373,8 +1377,9 @@ function cheminFleche(x1, y1, dir, x2, y2, a, t){
   // sortie « Non » (à droite) : on monte (ou on descend) d'abord, puis on rejoint le bloc par le haut,
   // avec des angles arrondis, pour que le chemin passe au-dessus des bulles de vérification
   if (dir[0] === 1 && x2 > x1 + 110){
-    const r = 34, xa = x1 + r, yt = y2 - 45;
-    if (Math.abs(yt - y1) >= 2 * r){
+    // rayon des angles réduit si la cible est presque à la hauteur du port (chemin qui passe derrière les losanges)
+    const yt = y2 - 45, r = Math.min(34, Math.abs(yt - y1) / 2), xa = x1 + r;
+    if (r >= 10){
       const s = yt < y1 ? -1 : 1;
       return `M${x1} ${y1} Q${xa} ${y1} ${xa} ${y1 + s*r} L${xa} ${yt - s*r} Q${xa} ${yt} ${xa + r} ${yt} L${x2 - r} ${yt} Q${x2} ${yt} ${x2} ${yt + r} L${x2} ${y2}`;
     }
@@ -1776,7 +1781,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; delete b.motFlash; });
   links.forEach(l => delete l.lit);
 }
 
@@ -1882,9 +1887,9 @@ async function executer(i, vitesse, token){
       }
       if (c0 && c0.cote){
         // « plus grand côté » / « hypoténuse » : le côté concerné clignote sur la figure du Début
-        start.coteFlash = c0.cote; majEtats();
+        start.coteFlash = c0.cote; cur.motFlash = c0.mot || `[${c0.cote}]`; majEtats();
         await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
-        delete start.coteFlash; majEtats();
+        delete start.coteFlash; delete cur.motFlash; majEtats();
       }
       if (c0 && (c0.figure || c0.unite)){
         // « triangle rectangle » : l'angle droit de la figure du Début clignote (s'il y en a un)
@@ -1899,6 +1904,29 @@ async function executer(i, vitesse, token){
       if (ligne){
         // la ligne avec les valeurs apparaît et clignote (le losange est déjà allumé)
         const lignes = Array.isArray(ligne) ? ligne : [ligne];
+        if (c.etapes){
+          // vérification pas à pas : d'abord l'inégalité avec les nombres, puis chaque nombre clignote
+          // tour à tour avec ce dont il vient (la bulle du calcul, ou le côté sur la figure)
+          const morceaux = lignes[0].split(/(\s[=≠<>≥≤]\s)/);
+          cur.valLigne = lignes[0]; cur.valLignes = [lignes[0]]; majEtats();
+          await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+          for (let k = 0; k < c.etapes.length; k++){
+            const et = c.etapes[k], m = morceaux[2 * k].trim();
+            cur.valLignes = [morceaux.map((x, j) => j === 2 * k ? `<span class="unite clignote">${x}</span>` : x).join("")];
+            if (et.calc) blocks.forEach(b => { if (b.type === "act" && b.bulle) b.bulleFlash = b.bulle.map((l, i) => { const r = /^(.*?)\s*= (.*)$/.exec(l); return r && r[2].trim() === m ? i : -1; }).filter(i => i >= 0); });
+            if (et.cote) start.coteFlash = et.cote;
+            majEtats();
+            await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+            blocks.forEach(b => delete b.bulleFlash); delete start.coteFlash;
+          }
+          cur.valLignes = [lignes[0]]; majEtats();
+          // puis la petite conclusion en lettres
+          const f = formuleDe(c.texte), signe = (/\s([=≠<>≥≤])\s/.exec(lignes[0]) || [])[1];
+          if (f && signe){
+            cur.valLignes = [lignes[0], f.replace(/\s[=≠<>≥≤]\s/, ` ${signe} `)]; majEtats();
+            await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+          }
+        } else {
         cur.valLigne = lignes[0]; cur.valFlash = true;
         // les valeurs calculées plus tôt sur le chemin (bulles des actions, variables) qui apparaissent
         // dans cette ligne clignotent en même temps
@@ -1925,6 +1953,7 @@ async function executer(i, vitesse, token){
           await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
         }
         delete cur.valFlash;
+        }
       }
     }
     if (cur.type === "cond"){ await attendre(delai(cur) / 2); if (token !== runToken) return null; }
