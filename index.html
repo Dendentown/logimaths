@@ -66,9 +66,11 @@ main{flex:1;display:flex;min-height:0}
 .var{white-space:nowrap}
 .var .hist{opacity:.6;font-weight:400}
 .var.flash{animation:flashLigne var(--dflash) ease-out}
-.unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or)}
 svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
-.block.cond.lit .face .unite.clignote{color:#b8860b;text-shadow:none}
+/* segment de la question qui clignote : il reste à sa place dans la phrase, sans soulignement */
+.segflash{animation:segBlink var(--dflash) ease-in-out}
+@keyframes segBlink{0%,33%,66%,100%{color:#b8860b}16%,50%,83%{color:inherit}}
 svg text.mesure.clignote{fill:var(--or);font-weight:800;animation:clignoteAngle var(--dflash) ease-in-out;filter:drop-shadow(0 0 3px var(--orH))}
 svg .arcsommet{visibility:hidden}
 svg .arcsommet.clignote{visibility:visible;fill:var(--or);fill-opacity:.35;stroke-linejoin:round;animation:clignoteAngle var(--dflash) ease-in-out;stroke:var(--or);stroke-width:3;filter:drop-shadow(0 0 4px var(--orH))}
@@ -1285,7 +1287,8 @@ function texteBloc(b){
   if (b.type === "cond"){
     const t = texteCondition(act.conditions.find(c => c.key === b.key)?.texte ?? "?");
     // le segment (ou le côté) de la question clignote en même temps que sur la figure
-    return b.motFlash ? t.replace(b.motFlash, `<span class="unite clignote">${b.motFlash}</span>`) : t;
+    // (le tout dans un seul span : la face est en colonne, sinon le segment partirait sur sa propre ligne)
+    return b.motFlash ? `<span>${t.replace(b.motFlash, `<span class="segflash">${b.motFlash}</span>`)}</span>` : t;
   }
   if (b.type === "act"){
     const t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
