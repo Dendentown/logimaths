@@ -1276,6 +1276,9 @@ const MODELES = {
 };
 // angle noté avec un chapeau qui couvre toutes les lettres (ex. ACB)
 function angle(l){ return `<span class="angle">${l}</span>`; }
+// ordre des activités de géométrie dans le menu
+const ORDRE_GEO = ["angles-supplementaires", "angles-complementaires", "angles-paralleles", "triangle-constructible", "pythagore-segments", "pythagore-calculs"];
+const rangGeo = a => { const r = ORDRE_GEO.indexOf(a.id); return r < 0 ? 99 : r; };
 // logigrammes corrigés (bouton « Résolution »)
 const SOLUTIONS = {
   "multiple10": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:400,y:200,key:"u0"},{id:3,type:"out",x:300,y:480,key:"oui"},{id:4,type:"out",x:640,y:480,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:3},{from:2,port:"non",to:4}] },
@@ -3014,7 +3017,7 @@ const themeDe = a => THEMES.find(t => t.nom === a.theme) || THEMES[0];
 THEMES.forEach(th => {
   const g = document.createElement("optgroup"); g.label = th.nom;
   th.activites = ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th.nom && !a.cachee)   // « cachee » : gardée dans le fichier, mais plus proposée
-    .sort(([a], [b]) => th.nom === "Arithmétique" ? 0 : (/^Théorème/.test(b.titre) - /^Théorème/.test(a.titre)) || a.titre.localeCompare(b.titre, "fr", { numeric: true }));
+    .sort(([a], [b]) => th.nom === "Arithmétique" ? 0 : th.nom === "Géométrie" ? rangGeo(a) - rangGeo(b) : a.titre.localeCompare(b.titre, "fr", { numeric: true }));
   th.activites.forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
   $("#choixAct").appendChild(g);
 });
