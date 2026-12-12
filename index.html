@@ -871,9 +871,9 @@ const ACTIVITES = [
     conditions: [
       // pendant la vérification, les deux droites clignotent (avec leur codage), puis les angles x et y
       { key: "par", texte: "Est-ce que les droites (AB) et (CD) sont parallèles\u00a0?", test: e => !!e.t.par, cote: ["droites"], mot: "(AB) et (CD)" },
-      { key: "corr", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")} sont correspondants\u00a0?`, test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` },
-      { key: "ai", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")} sont alternes-internes\u00a0?`, test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` },
-      { key: "ae", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")} sont alternes-externes\u00a0?`, test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` }
+      { key: "corr", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")}\u00a0sont\u00a0correspondants\u00a0?`, test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` },
+      { key: "ai", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")}\u00a0sont\u00a0alternes‑internes\u00a0?`, test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` },
+      { key: "ae", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")}\u00a0sont\u00a0alternes‑externes\u00a0?`, test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` }
     ],
     actions: [],
     sorties: [
@@ -907,9 +907,9 @@ const ACTIVITES = [
     conditions: [
       // pendant la vérification, les deux droites clignotent (avec leur codage), puis les angles x et y
       { key: "par", texte: "Est-ce que les droites (d) et (d') sont parallèles\u00a0?", test: e => !!e.t.par, cote: ["d", "dp"], mot: "(d) et (d')" },
-      { key: "corr", texte: "Est-ce que x et y sont correspondants\u00a0?", test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: "x et y" },
-      { key: "ai", texte: "Est-ce que x et y sont alternes-internes\u00a0?", test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: "x et y" },
-      { key: "ae", texte: "Est-ce que x et y sont alternes-externes\u00a0?", test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: "x et y" }
+      { key: "corr", texte: "Est-ce que x et y\u00a0sont\u00a0correspondants\u00a0?", test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: "x et y" },
+      { key: "ai", texte: "Est-ce que x et y\u00a0sont\u00a0alternes‑internes\u00a0?", test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: "x et y" },
+      { key: "ae", texte: "Est-ce que x et y\u00a0sont\u00a0alternes‑externes\u00a0?", test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: "x et y" }
     ],
     actions: [],
     sorties: [
