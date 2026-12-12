@@ -75,6 +75,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Même principe : A, O et C alignés → supplémentaires.
 - Condition : « Est-ce que AOB et BOC sont supplémentaires ? »
 - Fin : « BOC = 180° − AOB », « On ne peut pas calculer BOC »
+- ⭐ Version simplifiée (pour les deux activités) : les anciennes figures avec les angles nommés x et y (« y = 35° » écrit, x en bleu) ; « Est-ce que x et y sont complémentaires / supplémentaires ? », « x = 90° − y » / « x = 180° − y », « On ne peut pas calculer x ».
 
 ### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
@@ -83,6 +84,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Conditions : « Est-ce que les droites (AB) et (CD) sont parallèles ? » (les droites clignotent), « Est-ce que EGB et FHD sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les deux arcs clignotent)
 - Fin : « FHD = EGB » (puis « FHD = 65° »), « On ne peut pas calculer FHD »
 - Orange si on conclut sans avoir vérifié que les droites sont parallèles
+- ⭐ Version simplifiée : l'ancienne figure avec les droites (d) et (d') et les angles x et y ; « Est-ce que les droites (d) et (d') sont parallèles ? », « Est-ce que x et y sont correspondants ? »…, Fin « x = y », « On ne peut pas calculer x ».
 
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
