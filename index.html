@@ -623,7 +623,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-calculs",
-    theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore 2",
+    theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC est rectangle, en calculant les carrés de ses côtés.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -796,7 +796,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-rc",
-    theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore 1",
+    theme: "Géométrie", cachee: true, titre: "Réciproque et contraposée de Pythagore 1",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est rectangle.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -819,7 +819,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-longueur",
-    theme: "Géométrie", titre: "Théorème de Pythagore 2",
+    theme: "Géométrie", cachee: true, titre: "Théorème de Pythagore 2",
     consigne: "Fais un logigramme qui permet de calculer la longueur du côté <b>a</b> d'un triangle dont on connaît les côtés b et c.",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -884,7 +884,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-segments",
-    theme: "Géométrie", titre: "Théorème de Pythagore 3",
+    theme: "Géométrie", titre: "Théorème de Pythagore",
     consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC.",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -944,7 +944,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-direct",
-    theme: "Géométrie", titre: "Théorème de Pythagore 1",
+    theme: "Géométrie", cachee: true, titre: "Théorème de Pythagore 1",
     consigne: "Fais un logigramme qui permet de dire ce que le théorème de Pythagore permet de conclure sur un triangle ABC dont on connaît les angles.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -2706,7 +2706,7 @@ document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("pointerdown", e => { if (blocChoisi != null && !(e.target.closest && e.target.closest(".block.choisi"))) choisirBloc(null); }, true);
 document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("#ws")) e.preventDefault(); });
 document.addEventListener("selectstart", e => { if (e.target.closest && e.target.closest("#palette,#ws,#nombres")) e.preventDefault(); });
-// menu rangé par thèmes ; en géométrie : Théorème de Pythagore 1, 2, 3 puis Réciproque et contraposée 1, 2
+// menu rangé par thèmes ; en géométrie : Théorème de Pythagore d'abord, puis les autres par ordre alphabétique
 const THEMES = [
   // icônes dessinées en SVG (trait sombre sur la pastille de couleur du thème)
   { nom: "Arithmétique", c: "#ffc94d", icone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="2.1" class="p"/><path d="M4.5 12h15"/><circle cx="12" cy="18.4" r="2.1" class="p"/></svg>' },
@@ -2716,7 +2716,7 @@ const THEMES = [
 const themeDe = a => THEMES.find(t => t.nom === a.theme) || THEMES[0];
 THEMES.forEach(th => {
   const g = document.createElement("optgroup"); g.label = th.nom;
-  th.activites = ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th.nom)
+  th.activites = ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th.nom && !a.cachee)   // « cachee » : gardée dans le fichier, mais plus proposée
     .sort(([a], [b]) => th.nom === "Arithmétique" ? 0 : (/^Théorème/.test(b.titre) - /^Théorème/.test(a.titre)) || a.titre.localeCompare(b.titre, "fr", { numeric: true }));
   th.activites.forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
   $("#choixAct").appendChild(g);

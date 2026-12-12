@@ -47,12 +47,12 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ## Géométrie
 
-### Théorème de Pythagore 1
+### Théorème de Pythagore 1 (cachée : plus proposée dans le menu)
 - On connaît les angles du triangle ABC. Entrée : `Â ; B̂ ; Ĉ = [   ]`
 - Conditions : « Le triangle ABC est rectangle en A », « Le triangle ABC est rectangle en B », « Le triangle ABC est rectangle en C »
 - Fin : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² », « On ne peut pas conclure avec le théorème de Pythagore »
 
-### Théorème de Pythagore 2
+### Théorème de Pythagore 2 (cachée : plus proposée dans le menu)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`
 - Conditions : « Le triangle est rectangle », « a est l'hypoténuse », « c est l'hypoténuse », « b est l'hypoténuse »
 - Si une égalité est oubliée (Pythagore ou a² = …), la réponse n'est pas fausse : il manque une étape dans le raisonnement, la figure et la Fin passent en orange.
@@ -60,7 +60,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « a = √c² − b² », « a = √b² − c² », « a = √c² + b² » (barre de la racine sur tout le calcul), « On ne peut pas utiliser le théorème de Pythagore », « C'est absurde »
 - En arrivant sur une Fin de calcul, le bloc affiche l'égalité avec les valeurs, puis le terme sous la racine calculé, puis la valeur de a.
 
-### Théorème de Pythagore 3
+### Théorème de Pythagore
 - Comme Théorème de Pythagore 2, mais avec les segments : on cherche AB (« ? » en bleu sur [AB]), on connaît AC et BC (seule la longueur est écrite sur la figure).
 - Conditions : « Est-ce que le triangle ABC est rectangle en A ? », « … en B ? », « … en C ? » (pendant la vérification, seul l'angle au sommet clignote : l'angle droit s'il y est, sinon un arc de cercle tracé le temps du clignotement)
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
@@ -86,12 +86,12 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « Le triangle ABC est constructible », « Le triangle ABC n'est pas constructible » (un triangle aplati, avec l'égalité, est constructible), et « C'est absurde » pour la branche où aucun côté ne serait le plus grand
 - Orange si la bonne Fin est atteinte sans avoir testé l'inégalité du plus grand côté, ou sans avoir calculé la somme avant
 
-### Réciproque et contraposée de Pythagore 1
+### Réciproque et contraposée de Pythagore 1 (cachée : plus proposée dans le menu)
 - On connaît les longueurs des côtés du triangle ABC (figures cotées).
 - Conditions : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
 - Fin : « ABC est rectangle en A / en B / en C », « ABC n'est pas rectangle »
 
-### Réciproque et contraposée de Pythagore 2
+### Réciproque et contraposée de Pythagore
 - Entrée : figure cotée du triangle ABC.
 - Conditions : « [AB] / [AC] / [BC] est le plus grand côté », « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
 - Actions : « On calcule AB² », « On calcule AC² », « On calcule BC² », « On calcule AB² + AC² », « On calcule AB² + BC² », « On calcule AC² + BC² » — le détail du calcul s'affiche à côté du bloc, ligne par ligne en clignotant.
