@@ -80,10 +80,10 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 ### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
 ### Angles et droites parallèles
-- Entrée : deux droites (AB) et (CD) coupées par la sécante (EF). 6 points seulement : B et D sont les sommets des angles (aux intersections), A, C, E et F sont ailleurs sur les droites. On connaît toujours l'angle ABE (arc blanc avec sa mesure) et on cherche toujours l'angle CDF (arc bleu) ; les points sont placés pour que ces noms correspondent à la figure.
-- Droites parallèles : « (AB) // (CD) » est écrit sur la figure ; sinon rien n'est écrit (certaines figures ont des droites qui paraissent parallèles sans que ce soit dit : on ne peut pas calculer).
-- Conditions : « Est-ce que les droites (AB) et (CD) sont parallèles ? » (les droites et « (AB) // (CD) » clignotent), « Est-ce que ABE et CDF sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les deux arcs clignotent)
-- Fin : « CDF = ABE » (puis « CDF = 65° »), « On ne peut pas calculer CDF »
+- Entrée : deux droites (AB) et (CD) coupées par la sécante (EF) en X et Y (les intersections, sommets des angles). A, B, C, D, E et F ne sont jamais sur les intersections. On connaît toujours l'angle BXE (arc blanc avec sa mesure) et on cherche toujours l'angle DYF (arc bleu) ; les points sont placés pour que ces noms correspondent à la figure.
+- Droites parallèles : « (AB) // (CD) » est écrit en bas à droite de la figure ; sinon rien n'est écrit (certaines figures ont des droites qui paraissent parallèles sans que ce soit dit : on ne peut pas calculer).
+- Conditions : « Est-ce que les droites (AB) et (CD) sont parallèles ? » (les droites et « (AB) // (CD) » clignotent), « Est-ce que BXE et DYF sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les deux arcs clignotent)
+- Fin : « DYF = BXE » (puis « DYF = 65° »), « On ne peut pas calculer DYF »
 - Orange si on conclut sans avoir vérifié que les droites sont parallèles
 - ⭐ Version simplifiée : l'ancienne figure avec les droites (d) et (d') et les angles x et y (« (d) // (d') » écrit si elles sont parallèles, rien sinon) ; « Est-ce que les droites (d) et (d') sont parallèles ? », « Est-ce que x et y sont correspondants ? »…, Fin « x = y », « On ne peut pas calculer x ».
 
@@ -107,7 +107,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Bonne fin mais égalité du plus grand côté non testée, ou calculs non faits avant ce test : la réponse n'est pas fausse, il manque une étape dans le raisonnement (orange).
 - ⭐ Version simplifiée : le même logigramme avec les côtés nommés a, b et c (pas de noms de sommets ; « a=5 » écrit sur la figure). Conditions « Est-ce que le côté a est le plus grand côté ? »…, « Est-ce que a² = b² + c² ? »… ; actions « On calcule a² », « On calcule b² + c² »… ; Fin « Le triangle est rectangle », « Le triangle n'est pas rectangle », « C'est absurde ».
 
-Sur les figures d'angles, les points sont marqués par une petite croix, avec leur nom juste à côté ; les sommets (O, B, D) ne sont pas marqués.
+Sur les figures d'angles, les points sont marqués par une petite croix, avec leur nom juste à côté ; les sommets (O, X, Y) ne sont pas marqués.
 
 ## Conditions avec les valeurs
 Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).

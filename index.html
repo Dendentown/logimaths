@@ -860,7 +860,7 @@ const ACTIVITES = [
   {
     id: "angles-paralleles",
     theme: "Géométrie", titre: "Angles et droites parallèles",
-    consigne: `Fais un logigramme qui permet de savoir si on peut calculer l'angle ${angle("CDF")} (en bleu) à partir de l'angle ${angle("ABE")}, et de le calculer.`,
+    consigne: `Fais un logigramme qui permet de savoir si on peut calculer l'angle ${angle("DYF")} (en bleu) à partir de l'angle ${angle("BXE")}, et de le calculer.`,
     entree: "La figure :",
     largeurDepart: 400, hauteurDepart: 176,
     // chaque valeur : y (mesure connue), py et px = positions de y et de x (ex. "A-UR" : en A, au-dessus de (d), à droite de la sécante), par = droites parallèles ou non
@@ -871,14 +871,14 @@ const ACTIVITES = [
     conditions: [
       // pendant la vérification, les deux droites clignotent (avec leur codage), puis les angles x et y
       { key: "par", texte: "Est-ce que les droites (AB) et (CD) sont parallèles\u00a0?", test: e => !!e.t.par, cote: ["droites"], mot: "(AB) et (CD)" },
-      { key: "corr", texte: `Est-ce que ${angle("ABE")} et ${angle("CDF")} sont correspondants\u00a0?`, test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: `${angle("ABE")} et ${angle("CDF")}` },
-      { key: "ai", texte: `Est-ce que ${angle("ABE")} et ${angle("CDF")} sont alternes-internes\u00a0?`, test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: `${angle("ABE")} et ${angle("CDF")}` },
-      { key: "ae", texte: `Est-ce que ${angle("ABE")} et ${angle("CDF")} sont alternes-externes\u00a0?`, test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: `${angle("ABE")} et ${angle("CDF")}` }
+      { key: "corr", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")} sont correspondants\u00a0?`, test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` },
+      { key: "ai", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")} sont alternes-internes\u00a0?`, test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` },
+      { key: "ae", texte: `Est-ce que ${angle("BXE")} et ${angle("DYF")} sont alternes-externes\u00a0?`, test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: `${angle("BXE")} et ${angle("DYF")}` }
     ],
     actions: [],
     sorties: [
-      { key: "egal", texte: `${angle("CDF")} = ${angle("ABE")}` },
-      { key: "nc", texte: `On ne peut pas calculer ${angle("CDF")}` }
+      { key: "egal", texte: `${angle("DYF")} = ${angle("BXE")}` },
+      { key: "nc", texte: `On ne peut pas calculer ${angle("DYF")}` }
     ],
     attendu: t => attenduAngles(t),
     // « x = y » sans avoir vérifié que les droites sont parallèles : il manque une étape (orange)
@@ -886,7 +886,7 @@ const ACTIVITES = [
       if (fin !== attenduAngles(t)) return false;
       return fin === "egal" && !(e.tests || []).some(x => x.key === "par") ? "etape" : true;
     },
-    detailFin: (t, fin) => fin === "egal" ? [`${angle("CDF")} = ${t.y}°`] : null,
+    detailFin: (t, fin) => fin === "egal" ? [`${angle("DYF")} = ${t.y}°`] : null,
     // droites parallèles : deux figures par relation ; droites non parallèles : une par relation
     nombres: [{ y: 65, py: "A-UR", px: "B-UR", par: true }, { y: 110, py: "A-DR", px: "B-UL", par: true }, { y: 130, py: "A-UL", px: "B-DR", par: true },
               { y: 70, py: "A-UR", px: "B-UR", par: false }, { y: 120, py: "B-DL", px: "A-DL", par: true }, { y: 55, py: "B-UR", px: "A-DL", par: true },
@@ -1368,7 +1368,7 @@ function dessinTriangle(P, opts){
   }
   return svg + "</svg>";
 }
-// deux droites (AB) et (CD) coupées par la sécante (EF). L'angle connu est toujours ABE (arc blanc et sa mesure), l'angle cherché toujours CDF (arc bleu).
+// deux droites (AB) et (CD) coupées par la sécante (EF). L'angle connu est toujours BXE (arc blanc et sa mesure), l'angle cherché toujours DYF (arc bleu).
 // Si les droites sont parallèles, « (AB) // (CD) » est écrit ; sinon rien (la droite du bas est penchée, ou paraît parallèle si pente = 0).
 // Une position d'angle (py : angle connu, px : angle cherché) : intersection du haut "A" ou du bas "B", puis U/D (au-dessus / au-dessous) et L/R (à gauche / à droite de la sécante)
 function figureParalleles(t){
@@ -1387,7 +1387,7 @@ function figureParalleles(t){
     svg += `<line class="cote cote-droites" x1="${f(p1[0])}" y1="${f(p1[1])}" x2="${f(p2[0])}" y2="${f(p2[1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
   }
   // droites parallèles : c'est écrit (rien sinon, même si elles paraissent parallèles)
-  if (t.par) svg += `<text class="cote cote-droites" x="${W - 4}" y="12" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">(AB) // (CD)</text>`;
+  if (t.par) svg += `<text class="cote cote-droites" x="${W - 4}" y="${H - 6}" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">(AB) // (CD)</text>`;
   const Ls = 36;
   svg += `<line x1="${f(Ih[0] + dir[0]*Ls)}" y1="${f(Ih[1] + dir[1]*Ls)}" x2="${f(Ib[0] - dir[0]*Ls)}" y2="${f(Ib[1] - dir[1]*Ls)}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
   const inter = pos => pos[0] === "A" ? haut : bas;
@@ -1396,17 +1396,18 @@ function figureParalleles(t){
   const G = inter(t.py), Hh = inter(t.px);
   const point = (P, n, nom, marque = true) => (marque ? croix(P, f) : "") + `<text x="${f(P[0] + n[0])}" y="${f(P[1] + n[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">${nom}</text>`;
   const sur = (I, r, d) => [I.P[0] + r[0] * d, I.P[1] + r[1] * d];
-  // 6 points seulement : B et D sont les sommets des angles (intersections) ; A sur la droite de B, C sur celle de D, E et F sur la sécante,
-  // chacun sur un côté de l'angle : l'angle connu est toujours ABE, l'angle cherché toujours CDF ; les droites sont (AB), (CD) et (EF)
+  // X et Y sont les intersections (sommets des angles) ; A et B sur la droite de X (B du côté de l'angle connu), C et D sur celle de Y (D du côté de l'angle cherché),
+  // E et F sur la sécante, chacun sur un côté de son angle : l'angle connu est toujours BXE, l'angle cherché toujours DYF
   const rA = rayL(t.py), rC = rayL(t.px), nG = G === haut ? [0, -9] : [0, 10], nH = Hh === haut ? [0, -9] : [0, 10];
-  svg += point(sur(G, rA, 64), nG, "A") + point(sur(Hh, rC, 64), nH, "C");
+  svg += point(sur(G, rA, 64), nG, "B") + point(sur(G, [-rA[0], -rA[1]], 64), nG, "A");
+  svg += point(sur(Hh, rC, 64), nH, "D") + point(sur(Hh, [-rC[0], -rC[1]], 64), nH, "C");
   const GH = Math.hypot(Hh.P[0] - G.P[0], Hh.P[1] - G.P[1]);
   const placer = (I, r, autre) => { const versAutre = (autre.P[0] - I.P[0]) * r[0] + (autre.P[1] - I.P[1]) * r[1] > 0; return sur(I, r, versAutre ? GH * 0.33 : 26); };
   // E et F : écrits de l'autre côté de la sécante par rapport à leur angle ; B et D : dans le quart opposé à leur angle
   const perp = [-dir[1], dir[0]], cote = (r, d) => { const sg = perp[0] * r[0] + perp[1] * r[1] > 0 ? -1 : 1; return [perp[0] * d * sg, perp[1] * d * sg]; };
   svg += point(placer(G, rayS(t.py), Hh), cote(rA, 10), "E") + point(placer(Hh, rayS(t.px), G), cote(rC, 10), "F");
   const oppose = pos => { const a = rayS(pos), b = rayL(pos), m = [-(a[0] + b[0]), -(a[1] + b[1])], l = Math.hypot(...m) || 1; return [m[0] / l * 12, m[1] / l * 12]; };
-  svg += point(G.P, oppose(t.py), "B", false) + point(Hh.P, oppose(t.px), "D", false);
+  svg += point(G.P, oppose(t.py), "X", false) + point(Hh.P, oppose(t.px), "Y", false);
   const arc = (pos, R, cls, couleur, txt) => {
     const P = inter(pos).P, r1 = rayS(pos), r2 = rayL(pos);
     const sweep = r1[0]*r2[1] - r1[1]*r2[0] > 0 ? 1 : 0;
@@ -1477,7 +1478,7 @@ function figureParallelesXY(t){
   };
   svg += droite(8, y1, W - 8, y1, "(d)", "d");
   svg += droite(8, yC + pente * (8 - 108), W - 8, yC + pente * (W - 8 - 108), "(d')", "dp");
-  if (t.par) svg += `<text class="cote cote-d cote-dp" x="${W - 4}" y="12" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">(d) // (d')</text>`;
+  if (t.par) svg += `<text class="cote cote-d cote-dp" x="${W - 4}" y="${H - 6}" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">(d) // (d')</text>`;
   const L = 30;
   svg += `<line x1="${f(A[0] + dir[0]*L)}" y1="${f(A[1] + dir[1]*L)}" x2="${f(B[0] - dir[0]*L)}" y2="${f(B[1] - dir[1]*L)}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
   const arc = (pos, R, cls, couleur, txt) => {
