@@ -67,22 +67,22 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore »
 
 ### Angles complémentaires
-- Entrée : deux angles adjacents x et y de sommet O (seulement les demi-droites qui les forment) ; y est connu (« y = 35° »), x est cherché (en bleu). Angle droit codé au sommet → complémentaires ; sinon rien n'est codé.
-- Condition : « Est-ce que x et y sont complémentaires ? » (x, y et les côtés extérieurs clignotent)
-- Fin : « x = 90° − y » (la Fin affiche ensuite le calcul et la valeur de x), « On ne peut pas calculer x »
+- Entrée : deux angles adjacents de sommet O, définis par des points : on connaît toujours l'angle AOB (arc blanc avec sa mesure) et on cherche toujours l'angle BOC (arc bleu, sans nom : l'élève le retrouve grâce aux points). Angle droit codé au sommet → complémentaires ; sinon rien n'est codé.
+- Condition : « Est-ce que AOB et BOC sont complémentaires ? » (angles avec chapeau ; les arcs et les côtés extérieurs clignotent)
+- Fin : « BOC = 90° − AOB » (la Fin affiche ensuite le calcul et la valeur), « On ne peut pas calculer BOC »
 
 ### Angles supplémentaires
-- Même principe : les côtés extérieurs forment une droite → supplémentaires ; sinon ils ne sont pas alignés.
-- Condition : « Est-ce que x et y sont supplémentaires ? »
-- Fin : « x = 180° − y », « On ne peut pas calculer x »
+- Même principe : A, O et C alignés → supplémentaires.
+- Condition : « Est-ce que AOB et BOC sont supplémentaires ? »
+- Fin : « BOC = 180° − AOB », « On ne peut pas calculer BOC »
 
 ### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
 ### Angles et droites parallèles
-- Entrée : une figure avec deux droites (d) et (d') coupées par une sécante ; l'angle **y** est connu (mesure écrite), l'angle **x** est cherché (en bleu). Si les droites sont parallèles, elles portent le codage « > » ; sinon (d') est penchée.
-- Conditions : « Est-ce que les droites (d) et (d') sont parallèles ? » (les deux droites clignotent), « Est-ce que x et y sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les angles x et y clignotent)
-- Fin : « x = y » (la Fin affiche ensuite « x = 65° »), « On ne peut pas calculer x »
-- Orange si on conclut « x = y » sans avoir vérifié que les droites sont parallèles
+- Entrée : deux droites (AB) et (CD) coupées par une sécante en G et H, avec les points E et F sur la sécante. On connaît toujours l'angle EGB (arc blanc avec sa mesure) et on cherche toujours l'angle FHD (arc bleu) ; les points sont placés pour que ces noms correspondent à la figure. Droites parallèles : codage « > » ; sinon (CD) ou (AB) est penchée.
+- Conditions : « Est-ce que les droites (AB) et (CD) sont parallèles ? » (les droites clignotent), « Est-ce que EGB et FHD sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les deux arcs clignotent)
+- Fin : « FHD = EGB » (puis « FHD = 65° »), « On ne peut pas calculer FHD »
+- Orange si on conclut sans avoir vérifié que les droites sont parallèles
 
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
