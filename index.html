@@ -101,7 +101,7 @@ svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;strok
 #zoneBox{flex:1;position:relative;min-width:0;min-height:0}
 #zone{position:absolute;inset:0;overflow:auto}
 #wsWrap{position:relative}
-#btnSolution{position:absolute;right:12px;top:12px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#btnSolution{position:absolute;right:110px;bottom:12px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
 #btnVitesse{min-width:64px;font-weight:700}
 #btnPas.actif{border-color:var(--or);color:var(--or);background:rgba(255,207,74,.12)}
@@ -239,9 +239,9 @@ body.prof #panneau{display:block} body.prof.panneauFerme #panneau{display:none}
 .casProf .ctrl{display:flex;gap:3px} .casProf .ctrl .btn{padding:1px 6px;font-size:12px;border-radius:7px}
 #legCas{display:none;font-size:11.5px;color:var(--muted);line-height:1.35;margin-right:6px;white-space:nowrap} body.prof #legCas{display:block}
 #ctrlTous{display:inline-flex;margin-left:-4px} #ctrlTous .btn{padding:4px 8px;font-size:12.5px}
-#ctrlSol{position:absolute;right:12px;top:58px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#ctrlSol{position:absolute;right:110px;bottom:58px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 #ctrlSol .btn{padding:4px 9px;font-size:12.5px}
-#btnVider{position:absolute;left:12px;top:12px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#btnVider{position:absolute;left:12px;bottom:12px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #btnVider.confirmer{border-color:var(--ko);color:#ffb3b3}
 #bandeau{position:absolute;left:12px;top:12px;z-index:6;display:none;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:12px;background:rgba(255,201,77,.15);border:2px solid var(--accent);font-size:14px}
 body.lecture #ws{pointer-events:none}
@@ -317,6 +317,7 @@ body.eleve #btnSimple{display:none !important}
   footer .btn{font-size:13px;padding:6px 10px}
   #msg{font-size:13px;min-height:18px}
   #zoom .btn{width:38px;height:38px}
+  #btnSolution,#ctrlSol{right:102px}
 }
 /* ---------- téléphone en paysage : blocs à gauche, vérifications en bas ---------- */
 @media (max-height:500px) and (orientation:landscape){
@@ -343,6 +344,7 @@ body.eleve #btnSimple{display:none !important}
   footer .btn{font-size:12.5px;padding:6px 10px}
   #msg{flex-basis:100%;font-size:12px;min-height:16px}
   #zoom .btn{width:34px;height:34px;font-size:18px}
+  #btnSolution,#ctrlSol{right:94px}
   #bravo .carte{padding:16px 22px}
 }
 /* les valeurs restent sur une seule ligne qu'on fait défiler */
@@ -421,9 +423,9 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
   </div>
   <!-- en haut à gauche : quand on montre un autre logigramme (corrigé du professeur, logigramme d'un élève) -->
   <div id="bandeau"><span id="bandeauTxt"></span><button class="btn mini" id="bandeauRetour">↩ Revenir</button></div>
-  <!-- en haut à gauche de la zone de dessin : effacer tout son logigramme (deux clics pour confirmer) -->
+  <!-- en bas à gauche de la zone de dessin : effacer tout son logigramme (deux clics pour confirmer) -->
   <button class="btn" id="btnVider" title="Effacer tout mon logigramme">🗑 Tout effacer</button>
-  <!-- en haut à droite de la zone de dessin : ne bouge pas quand on fait défiler le logigramme -->
+  <!-- en bas à droite de la zone de dessin (à gauche du zoom) : ne bouge pas quand on fait défiler le logigramme -->
   <button class="btn" id="btnSolution" title="Afficher le logigramme corrigé">💡<span class="txt"> Résolution</span></button>
   <!-- mode pas à pas : reculer / avancer, en bas à gauche et à droite de la zone de dessin -->
   <button class="btn pasfleche" id="btnRecul" title="Étape précédente (flèche ←)">◀</button>

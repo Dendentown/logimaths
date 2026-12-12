@@ -117,7 +117,7 @@ Les bulles de calcul des actions sont aussi à gauche du bloc (elles passent à 
 
 ## Résolution
 Quand une condition parle d'un segment ou d'un côté (« [AB] est le plus grand côté », « le côté a est l'hypoténuse »), ce segment clignote en même temps dans la question et sur la figure.
-Le bouton **💡 Résolution** (en haut à droite de la zone de dessin) affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
+Le bouton **💡 Résolution** (en bas à droite de la zone de dessin, à gauche du zoom) affiche le logigramme corrigé de l'activité, cadré sur l'écran. Si un logigramme est déjà construit, il faut cliquer une deuxième fois pour confirmer (il sera remplacé).
 Dans les corrigés, les conditions qui se ressemblent sont alignées sur une même ligne, dans l'ordre de vérification. Les colonnes sont resserrées et les lignes espacées : le corrigé tient en largeur, on défile seulement de haut en bas. Le Début est placé juste au-dessus du premier bloc.
 Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le bloc suivant par le haut, avec des angles arrondis : elles ne passent plus sous les bulles. Les flèches sont plus épaisses quand on dézoome.
 
@@ -132,7 +132,7 @@ Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le blo
 - Relais : Firebase (même base que Rob et La Ruée vers l'Or), dans `games/<CODE>` ; une séance est effacée au bout de 24 h. Bibliothèques dans `lib/`. Mot de passe du professeur : empreinte `EMPREINTE` dans le module `Classe`.
 
 ## Comment jouer
-- **🗑 Tout effacer** (en haut à gauche de la zone de dessin) : efface tout son logigramme de l'activité ; il faut cliquer deux fois pour confirmer.
+- **🗑 Tout effacer** (en bas à gauche de la zone de dessin) : efface tout son logigramme de l'activité ; il faut cliquer deux fois pour confirmer.
 - Bouton **👣 Pas à pas** (pour le professeur) : pendant une vérification, chaque étape (bloc qui s'allume, ligne de calcul, clignotement, bulle, Oui/Non) attend un appui pour avancer : **barre Espace**, **flèche →** ou le bouton **▶** ; on peut **reculer** d'une étape avec la **flèche ←** ou le bouton **◀**. Les deux boutons ronds, semi-transparents, sont en bas à gauche et à droite de la zone de dessin (faciles à toucher avec les doigts sur téléphone) et n'apparaissent qu'en mode pas à pas. Les clignotements continuent tant qu'on n'a pas avancé. « Tout tester » n'est jamais pas à pas.
 - Dans les calculs avec des longueurs (« AC + BC = 4 + 5 », « AB² = 5² »), chaque côté clignote avec son nombre et le segment sur la figure, l'un après l'autre.
 - Pendant la vérification, les valeurs comparées, les calculs, l'angle droit, le chiffre des unités et les côtés clignotent en **doré** (trois éclats). Les blocs « On calcule » ne changent pas de couleur pendant la vérification d'une condition : seules les valeurs de leurs bulles clignotent (le rappel).
