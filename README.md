@@ -16,13 +16,13 @@ Jeu de logique : l'élève construit une **machine de vérification** sous forme
 
 On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lancer la vérification** : les blocs traversés s'allument en **blanc**, et la sortie atteinte s'affiche en **vert** (bonne réponse) ou en **rouge** (mauvaise réponse).
 
-### Multiple de 3 (version 1)
+### Multiple de 3 (⭐ version simplifiée)
 - Sans boucle. Entrée : `n = [   ]`
 - Action : « On calcule la somme des chiffres de n » : la somme se construit chiffre par chiffre dans la bulle (somme = 2 + 0 + 2 + 4, puis = 8) ; chaque chiffre ajouté clignote en doré dans la bulle et dans le Début
 - Condition : « Est-ce que la somme des chiffres de n est un multiple de 3 ? » : la bulle affiche « 12 = 3 × 4 » puis « 12 est un multiple de 3 », ou « 13 n'est pas un multiple de 3 » ; la somme clignote aussi dans la bulle du calcul
 - Fin : « n est un multiple de 3 », « n n'est pas un multiple de 3 »
 
-### Multiple de 3 (version 2)
+### Multiple de 3
 - Avec une boucle et une seule variable k. Entrée : `n = [   ]` (n ne change jamais), avec k affiché à côté, et l'historique de ses valeurs (k = 4539 → 21 → 3)
 - Actions : « k prend la valeur n », « k prend la valeur de la somme des chiffres de k » (la somme se construit chiffre par chiffre ; les chiffres de k clignotent dans la bulle et dans le Début)
 - Conditions : « Est-ce que k = 3, k = 6 ou k = 9 ? » (bulle : « 21 ≠ 3, 21 ≠ 6 et 21 ≠ 9 » ou « 3 = 3 / k = 3 »), « Est-ce que k < 10 ? »
