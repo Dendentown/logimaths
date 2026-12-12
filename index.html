@@ -722,8 +722,56 @@ const ACTIVITES = [
     nombres: [[3, 4, 5], [4, 9, 4], [6, 2, 4], [7, 5, 4], [10, 4, 5], [4.5, 6, 3.5], [3, 7, 4], [5, 5, 10], [2.5, 3, 6]]
   },
   {
+    id: "angles-complementaires",
+    theme: "Géométrie", titre: "Angles complémentaires",
+    consigne: "Fais un logigramme qui permet de calculer l'angle <b>x</b> à partir de l'angle <b>y</b>, quand c'est possible.",
+    entree: "La figure :",
+    largeurDepart: 380, hauteurDepart: 150,
+    // chaque valeur : y (mesure connue), tot = x + y (90 : angle droit codé), yPremier, rot
+    affiche: t => figureAdjacents(t),
+    nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    conditions: [
+      { key: "comp", texte: "Est-ce que x et y sont complémentaires\u00a0?", test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: "x et y" }
+    ],
+    actions: [],
+    sorties: [
+      { key: "f90", texte: "x = 90° − y" },
+      { key: "nc", texte: "On ne peut pas calculer x" }
+    ],
+    attendu: t => t.tot === 90 ? "f90" : "nc",
+    detailFin: (t, fin) => fin === "f90" ? [`x = 90° − ${t.y}°`, `x = ${90 - t.y}°`] : null,
+    nombres: [{ y: 35, tot: 90, yPremier: true, rot: 0 }, { y: 30, tot: 80, yPremier: true, rot: 5 }, { y: 62, tot: 90, yPremier: false, rot: 12 },
+              { y: 45, tot: 110, yPremier: false, rot: 0 }, { y: 20, tot: 90, yPremier: true, rot: -8 }, { y: 50, tot: 100, yPremier: true, rot: 10 },
+              { y: 48, tot: 90, yPremier: false, rot: 4 }]
+  },
+  {
+    id: "angles-supplementaires",
+    theme: "Géométrie", titre: "Angles supplémentaires",
+    consigne: "Fais un logigramme qui permet de calculer l'angle <b>x</b> à partir de l'angle <b>y</b>, quand c'est possible.",
+    entree: "La figure :",
+    largeurDepart: 380, hauteurDepart: 150,
+    // chaque valeur : y (mesure connue), tot = x + y (180 : les côtés extérieurs forment une droite), yPremier, rot
+    affiche: t => figureAdjacents(t),
+    nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    conditions: [
+      { key: "supp", texte: "Est-ce que x et y sont supplémentaires\u00a0?", test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: "x et y" }
+    ],
+    actions: [],
+    sorties: [
+      { key: "f180", texte: "x = 180° − y" },
+      { key: "nc", texte: "On ne peut pas calculer x" }
+    ],
+    attendu: t => t.tot === 180 ? "f180" : "nc",
+    detailFin: (t, fin) => fin === "f180" ? [`x = 180° − ${t.y}°`, `x = ${180 - t.y}°`] : null,
+    nombres: [{ y: 130, tot: 180, yPremier: true, rot: 0 }, { y: 60, tot: 150, yPremier: true, rot: 0 }, { y: 45, tot: 180, yPremier: false, rot: 0 },
+              { y: 100, tot: 165, yPremier: false, rot: 5 }, { y: 72, tot: 180, yPremier: true, rot: 8 }, { y: 50, tot: 140, yPremier: true, rot: 10 },
+              { y: 115, tot: 180, yPremier: false, rot: -6 }]
+  },
+  {
     id: "angles-adjacents",
-    theme: "Géométrie", titre: "Angles complémentaires et supplémentaires",
+    theme: "Géométrie", cachee: true, titre: "Angles complémentaires et supplémentaires",
     consigne: "Fais un logigramme qui permet de calculer l'angle <b>x</b> à partir de l'angle <b>y</b>, quand c'est possible.",
     entree: "La figure :",
     largeurDepart: 380, hauteurDepart: 150,
@@ -1089,6 +1137,8 @@ const SOLUTIONS = {
   "multiple3-v1": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"somme"},{id:3,type:"cond",x:400,y:380,key:"s3"},{id:4,type:"out",x:300,y:680,key:"oui"},{id:5,type:"out",x:640,y:680,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
   "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q369"},{id:4,type:"out",x:400,y:680,key:"oui"},{id:5,type:"cond",x:860,y:640,key:"q10"},{id:6,type:"out",x:860,y:940,key:"non"},{id:7,type:"act",x:1320,y:900,key:"qsomme"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7},{from:7,port:"next",to:3}] },
   "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
+  "angles-complementaires": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"comp"},{id:12,type:"out",x:300,y:480,key:"f90"},{id:30,type:"out",x:600,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:30}] },
+  "angles-supplementaires": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"supp"},{id:12,type:"out",x:300,y:480,key:"f180"},{id:30,type:"out",x:600,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:30}] },
   "angles-adjacents": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"comp"},{id:12,type:"out",x:300,y:480,key:"f90"},{id:20,type:"cond",x:760,y:200,key:"supp"},{id:22,type:"out",x:760,y:480,key:"f180"},{id:30,type:"out",x:1060,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:20},{from:20,port:"oui",to:22},{from:20,port:"non",to:30}] },
   "angles-paralleles": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
   "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
@@ -1209,7 +1259,7 @@ function figureParalleles(t){
 // t.tot = 90 (angle droit codé), 180 (les côtés extérieurs forment une droite) ou autre (on ne peut rien dire)
 function figureAdjacents(t){
   const i = act.nombres.indexOf(t), W = 210, H = 124, f = v => v.toFixed(1), rad = d => d * Math.PI / 180;
-  const plat = t.tot >= 150, O = plat ? [105, 82] : [80, 86], Lr = plat ? 78 : 72;
+  const plat = t.tot >= 130, O = plat ? [105, 92] : [62, 102], Lr = plat ? 80 : 86;
   const a0 = t.rot || 0, a1 = a0 + (t.yPremier ? t.y : t.tot - t.y), a2 = a0 + t.tot;
   const pt = (a, l) => [O[0] + Math.cos(rad(a)) * l, O[1] - Math.sin(rad(a)) * l];
   let svg = `<svg class="fig" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -1217,19 +1267,12 @@ function figureAdjacents(t){
   // les deux côtés extérieurs (qui clignotent avec l'angle droit ou la droite), puis le côté commun
   for (const a of [a0, a2]){ const p = pt(a, Lr); svg += `<line class="cote cote-bords" x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`; }
   { const p = pt(a1, Lr); svg += `<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`; }
-  // angle droit : les deux côtés se prolongent en deux droites perpendiculaires, et le codage est mis de l'autre côté
+  // angle droit codé au sommet (seulement les demi-droites qui forment les deux angles)
   if (t.tot === 90){
-    for (const a of [a0, a2]){ const p = pt(a + 180, 30); svg += `<line class="cote cote-bords" x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`; }
-    const d = 10, u = pt(a0 + 180, d), v = pt(a2 + 180, d), w = [u[0] + v[0] - O[0], u[1] + v[1] - O[1]];
+    const d = 9, u = pt(a0, d), v = pt(a2, d), w = [u[0] + v[0] - O[0], u[1] + v[1] - O[1]];
     svg += `<polyline class="cote cote-bords" points="${f(u[0])},${f(u[1])} ${f(w[0])},${f(w[1])} ${f(v[0])},${f(v[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
   }
-  // angle plat : un demi-cercle de l'autre côté de la droite, avec « 180° »
-  if (t.tot === 180){
-    const R = 12, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 11);
-    svg += `<path class="cote arcang cote-bords" d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 1 ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`
-         + `<text class="mesure cote-bords" x="${f(q[0])}" y="${f(q[1])}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">180°</text>`;
-  }
-  { const q = t.tot === 90 ? pt(a0 + 135, 11) : t.tot === 180 ? pt(a0 + 205, 22) : pt(a0 - 135, 11); /* « O » là où il n'y a ni angle ni codage */ svg += `<circle cx="${f(O[0])}" cy="${f(O[1])}" r="2" fill="currentColor"/><text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
+  { const q = t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); /* « O » là où il n'y a ni angle ni codage */ svg += `<circle cx="${f(O[0])}" cy="${f(O[1])}" r="2" fill="currentColor"/><text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
   const arc = (d1, d2, R, cls, couleur, txt) => {
     const p1 = pt(d1, R), p2 = pt(d2, R), m = (d1 + d2) / 2, c = Math.cos(rad(m));
     // le texte de y doit tenir entre les deux côtés : plus l'angle est fermé, plus on l'écrit loin du sommet

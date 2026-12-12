@@ -66,10 +66,17 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
 - Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore »
 
-### Angles complémentaires et supplémentaires
-- Entrée : deux angles adjacents x et y de sommet O ; y est connu (« y = 35° »), x est cherché (en bleu). Angle droit (deux droites perpendiculaires, codage mis de l'autre côté) → complémentaires ; angle plat (demi-cercle « 180° » de l'autre côté de la droite) → supplémentaires ; sinon rien n'est codé et on ne peut rien dire.
-- Conditions : « Est-ce que x et y sont complémentaires ? », « Est-ce que x et y sont supplémentaires ? » (x, y et les côtés extérieurs — avec l'angle droit — clignotent)
-- Fin : « x = 90° − y », « x = 180° − y » (la Fin affiche ensuite le calcul et la valeur de x), « On ne peut pas calculer x »
+### Angles complémentaires
+- Entrée : deux angles adjacents x et y de sommet O (seulement les demi-droites qui les forment) ; y est connu (« y = 35° »), x est cherché (en bleu). Angle droit codé au sommet → complémentaires ; sinon rien n'est codé.
+- Condition : « Est-ce que x et y sont complémentaires ? » (x, y et les côtés extérieurs clignotent)
+- Fin : « x = 90° − y » (la Fin affiche ensuite le calcul et la valeur de x), « On ne peut pas calculer x »
+
+### Angles supplémentaires
+- Même principe : les côtés extérieurs forment une droite → supplémentaires ; sinon ils ne sont pas alignés.
+- Condition : « Est-ce que x et y sont supplémentaires ? »
+- Fin : « x = 180° − y », « On ne peut pas calculer x »
+
+### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
 ### Angles et droites parallèles
 - Entrée : une figure avec deux droites (d) et (d') coupées par une sécante ; l'angle **y** est connu (mesure écrite), l'angle **x** est cherché (en bleu). Si les droites sont parallèles, elles portent le codage « > » ; sinon (d') est penchée.
