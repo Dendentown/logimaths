@@ -1155,7 +1155,7 @@ function figureParalleles(t){
   const droite = (x0, yy0, x1, yy1, nom, cls) => {
     let r = `<line class="cote cote-${cls}" x1="${f(x0)}" y1="${f(yy0)}" x2="${f(x1)}" y2="${f(yy1)}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
     if (t.par) r += `<path class="cote cote-${cls}" d="M28 ${yy0 - 4} L34 ${yy0} L28 ${yy0 + 4}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
-    return r + `<text x="${W - 10}" y="${f(yy1 - 6)}" font-size="10" font-weight="700" fill="currentColor" text-anchor="end">${nom}</text>`;
+    return r + `<text x="10" y="${f(yy0 - 6)}" font-size="10" font-weight="700" fill="currentColor">${nom}</text>`;   // nom à gauche : la droite laisse la place aux mesures
   };
   svg += droite(8, y1, W - 8, y1, "(d)", "d");
   svg += droite(8, yC + pente * (8 - 108), W - 8, yC + pente * (W - 8 - 108), "(d')", "dp");
@@ -1166,11 +1166,12 @@ function figureParalleles(t){
     const r1 = pos[2] === "U" ? dir : [-dir[0], -dir[1]], r2 = pos[3] === "R" ? hor : [-hor[0], -hor[1]];
     const sweep = r1[0]*r2[1] - r1[1]*r2[0] > 0 ? 1 : 0;
     const bi = [r1[0] + r2[0], r1[1] + r2[1]], lb = Math.hypot(...bi) || 1;
-    const ang = Math.acos(Math.max(-1, Math.min(1, r1[0]*r2[0] + r1[1]*r2[1]))) * 180 / Math.PI, dl = ang < 60 ? R + 15 : R + 9;
+    const ang = Math.acos(Math.max(-1, Math.min(1, r1[0]*r2[0] + r1[1]*r2[1]))) * 180 / Math.PI, dl = (ang < 60 ? R + 15 : R + 9) + (cls === "y" ? 2 : 0);
     return `<path class="cote arcang cote-${cls}" d="M${f(P[0]+r1[0]*R)} ${f(P[1]+r1[1]*R)} A${R} ${R} 0 0 ${sweep} ${f(P[0]+r2[0]*R)} ${f(P[1]+r2[1]*R)}" fill="none" stroke="${couleur}" stroke-width="1.8"/>`
-         + `<text class="mesure cote-${cls}" x="${f(P[0]+bi[0]/lb*dl)}" y="${f(P[1]+bi[1]/lb*dl)}" font-size="${cls === "x" ? 12 : 10}" font-weight="800" fill="${couleur}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+         // le texte part du bout de la bissectrice, vers l'extérieur de l'angle, pour ne pas chevaucher les droites
+         + `<text class="mesure cote-${cls}" x="${f(P[0]+bi[0]/lb*dl)}" y="${f(P[1]+bi[1]/lb*dl)}" font-size="${cls === "x" ? 12 : 10}" font-weight="800" fill="${couleur}" text-anchor="${cls === "x" ? "middle" : bi[0]/lb > 0.25 ? "start" : bi[0]/lb < -0.25 ? "end" : "middle"}" dominant-baseline="central">${txt}</text>`;
   };
-  svg += arc(t.py, 10, "y", "currentColor", t.y + "°");
+  svg += arc(t.py, 10, "y", "currentColor", `y = ${t.y}°`);   // l'angle connu porte son nom et sa mesure
   svg += arc(t.px, 13, "x", "#3d8bff", "x");
   return svg + "</svg>";
 }
