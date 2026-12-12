@@ -111,6 +111,7 @@ Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le blo
 - Relais : Firebase (même base que Rob et La Ruée vers l'Or), dans `games/<CODE>` ; une séance est effacée au bout de 24 h. Bibliothèques dans `lib/`. Mot de passe du professeur : empreinte `EMPREINTE` dans le module `Classe`.
 
 ## Comment jouer
+- **🗑 Tout effacer** (en haut à gauche de la zone de dessin) : efface tout son logigramme de l'activité ; il faut cliquer deux fois pour confirmer.
 - Bouton **👣 Pas à pas** (pour le professeur) : pendant une vérification, chaque étape (bloc qui s'allume, ligne de calcul, clignotement, bulle, Oui/Non) attend un appui pour avancer : **barre Espace**, **flèche →** ou le bouton **▶** ; on peut **reculer** d'une étape avec la **flèche ←** ou le bouton **◀**. Les deux boutons ronds, semi-transparents, sont en bas à gauche et à droite de la zone de dessin (faciles à toucher avec les doigts sur téléphone) et n'apparaissent qu'en mode pas à pas. Les clignotements continuent tant qu'on n'a pas avancé. « Tout tester » n'est jamais pas à pas.
 - Dans les calculs avec des longueurs (« AC + BC = 4 + 5 », « AB² = 5² »), chaque côté clignote avec son nombre et le segment sur la figure, l'un après l'autre.
 - Pendant la vérification, les valeurs comparées, les calculs, l'angle droit, le chiffre des unités et les côtés clignotent en **doré** (trois éclats). Les blocs « On calcule » ne changent pas de couleur pendant la vérification d'une condition : seules les valeurs de leurs bulles clignotent (le rappel).
