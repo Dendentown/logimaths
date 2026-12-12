@@ -743,7 +743,7 @@ const ACTIVITES = [
     nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
     etatInitial: t => ({ t }),
     conditions: [
-      { key: "comp", texte: `Est-ce que ${angle("AOB")} et ${angle("BOC")} sont complémentaires\u00a0?`, test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: `${angle("AOB")} et ${angle("BOC")}` }
+      { key: "comp", texte: `Est-ce que ${angle("AOB")} et ${angle("BOC")}\u00a0sont\u00a0complémentaires\u00a0?`, test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: `${angle("AOB")} et ${angle("BOC")}` }
     ],
     actions: [],
     sorties: [
@@ -767,7 +767,7 @@ const ACTIVITES = [
     nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
     etatInitial: t => ({ t }),
     conditions: [
-      { key: "comp", texte: "Est-ce que x et y sont complémentaires\u00a0?", test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: "x et y" }
+      { key: "comp", texte: "Est-ce que x et y\u00a0sont\u00a0complémentaires\u00a0?", test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: "x et y" }
     ],
     actions: [],
     sorties: [
@@ -791,7 +791,7 @@ const ACTIVITES = [
     nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
     etatInitial: t => ({ t }),
     conditions: [
-      { key: "supp", texte: `Est-ce que ${angle("AOB")} et ${angle("BOC")} sont supplémentaires\u00a0?`, test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: `${angle("AOB")} et ${angle("BOC")}` }
+      { key: "supp", texte: `Est-ce que ${angle("AOB")} et ${angle("BOC")}\u00a0sont\u00a0supplémentaires\u00a0?`, test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: `${angle("AOB")} et ${angle("BOC")}` }
     ],
     actions: [],
     sorties: [
@@ -815,7 +815,7 @@ const ACTIVITES = [
     nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
     etatInitial: t => ({ t }),
     conditions: [
-      { key: "supp", texte: "Est-ce que x et y sont supplémentaires\u00a0?", test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: "x et y" }
+      { key: "supp", texte: "Est-ce que x et y\u00a0sont\u00a0supplémentaires\u00a0?", test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: "x et y" }
     ],
     actions: [],
     sorties: [
@@ -840,8 +840,8 @@ const ACTIVITES = [
     etatInitial: t => ({ t }),
     conditions: [
       // pendant la vérification : les angles x et y clignotent, avec l'angle droit ou la droite formée par les côtés extérieurs
-      { key: "comp", texte: "Est-ce que x et y sont complémentaires\u00a0?", test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: "x et y" },
-      { key: "supp", texte: "Est-ce que x et y sont supplémentaires\u00a0?", test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: "x et y" }
+      { key: "comp", texte: "Est-ce que x et y\u00a0sont\u00a0complémentaires\u00a0?", test: e => e.t.tot === 90, cote: ["x", "y", "bords"], mot: "x et y" },
+      { key: "supp", texte: "Est-ce que x et y\u00a0sont\u00a0supplémentaires\u00a0?", test: e => e.t.tot === 180, cote: ["x", "y", "bords"], mot: "x et y" }
     ],
     // pas de bloc « On calcule » : le calcul se fait dans la Fin
     actions: [],
@@ -930,8 +930,58 @@ const ACTIVITES = [
               { y: 75, py: "A-UR", px: "B-UR", par: false, pente: 0 }, { y: 115, py: "A-DR", px: "B-UL", par: false, pente: 0 }]
   },
   {
-    id: "pythagore-rc",
+    id: "pythagore-reciproque-abc",
     theme: "Géométrie", cachee: true, versionDe: "pythagore-calculs", titre: "Réciproque et contraposée de Pythagore (version simplifiée)",
+    consigne: "Fais un logigramme qui permet de savoir si un triangle, dont on connaît les longueurs des côtés a, b et c, est rectangle, en calculant les carrés de ses côtés.",
+    entree: "Le triangle :",
+    largeurDepart: 420, hauteurDepart: 146,
+    // chaque valeur est un triangle [AB, AC, BC] = [c, b, a] ; mêmes clés que la version avec les points (calculs utiles, corrigé)
+    affiche: t => figureCotesABC(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t, calc: [] }),
+    suiviTests: true,
+    conditions: [
+      { key: "gBC", texte: "Est-ce que le côté a est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "BC", cote: "a", mot: "côté a" },
+      { key: "gAC", texte: "Est-ce que le côté b est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AC", cote: "b", mot: "côté b" },
+      { key: "gAB", texte: "Est-ce que le côté c est le plus grand côté\u00a0?", test: e => plusGrand(e.t) === "AB", cote: "c", mot: "côté c" },
+      { key: "egalA", texte: "Est-ce que a² = b² + c²\u00a0?", test: e => egalite(e.t[2], e.t[0], e.t[1]), lie: ["cBC", "sABAC"], valeurs: e => egaliteValeurs(e.t[2], e.t[0], e.t[1]) },
+      { key: "egalB", texte: "Est-ce que b² = a² + c²\u00a0?", test: e => egalite(e.t[1], e.t[0], e.t[2]), lie: ["cAC", "sABBC"], valeurs: e => egaliteValeurs(e.t[1], e.t[0], e.t[2]) },
+      { key: "egalC", texte: "Est-ce que c² = a² + b²\u00a0?", test: e => egalite(e.t[0], e.t[1], e.t[2]), lie: ["cAB", "sACBC"], valeurs: e => egaliteValeurs(e.t[0], e.t[1], e.t[2]) }
+    ],
+    actions: [
+      { key: "cBC", texte: "On calcule a²", f: e => calcule(e, "cBC"), detail: t => detailCarre("a", t[2]) },
+      { key: "cAC", texte: "On calcule b²", f: e => calcule(e, "cAC"), detail: t => detailCarre("b", t[1]) },
+      { key: "cAB", texte: "On calcule c²", f: e => calcule(e, "cAB"), detail: t => detailCarre("c", t[0]) },
+      { key: "sABAC", texte: "On calcule b² + c²", f: e => calcule(e, "sABAC"), detail: t => detailSomme("b", t[1], "c", t[0]) },
+      { key: "sABBC", texte: "On calcule a² + c²", f: e => calcule(e, "sABBC"), detail: t => detailSomme("a", t[2], "c", t[0]) },
+      { key: "sACBC", texte: "On calcule a² + b²", f: e => calcule(e, "sACBC"), detail: t => detailSomme("a", t[2], "b", t[1]) }
+    ],
+    sorties: [
+      { key: "rect", texte: "Le triangle est rectangle" },
+      { key: "nonrect", texte: "Le triangle n'est pas rectangle" },
+      { key: "absurde", texte: "C'est absurde" }
+    ],
+    attendu: t => attenduCotes(t) === "nonrect" ? "nonrect" : "rect",
+    // comme la version avec les points : bonne fin sans le test du plus grand côté ou sans les calculs avant → orange
+    valide: (t, e, fin) => {
+      if (fin !== (attenduCotes(t) === "nonrect" ? "nonrect" : "rect")) return false;
+      const besoin = CALCULS_UTILES[plusGrand(t)], test = (e.tests || []).find(x => x.key === besoin.egal);
+      if (!test || !besoin.calc.every(k => test.calc.includes(k))) return "etape";
+      return true;
+    },
+    bilan: t => {
+      const N = { AB: "c", AC: "b", BC: "a" }, V = { AB: t[0], AC: t[1], BC: t[2] };
+      const g = plusGrand(t), [x, y] = ["BC", "AC", "AB"].filter(k => k !== g);
+      const gg = fr(r2(V[g] ** 2)), ss = fr(r2(V[x] ** 2 + V[y] ** 2)), G = N[g], X = N[x], Y = N[y];
+      return attenduCotes(t) === "nonrect"
+        ? `${G}² = ${gg} et ${X}² + ${Y}² = ${ss} : ${G}² ≠ ${X}² + ${Y}², donc d'après la contraposée du théorème de Pythagore, le triangle n'est pas rectangle.`
+        : `${G}² = ${gg} et ${X}² + ${Y}² = ${ss} : ${G}² = ${X}² + ${Y}², donc d'après la réciproque du théorème de Pythagore, le triangle est rectangle.`;
+    },
+    nombres: [[3, 4, 5], [6, 10, 8], [4, 5, 6], [5, 3, 4], [5, 6, 7.8], [5, 13, 12], [8.5, 4, 7.5], [9, 6, 7], [5, 8, 6]]
+  },
+  {
+    id: "pythagore-rc",
+    theme: "Géométrie", cachee: true, titre: "Réciproque et contraposée de Pythagore 1",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est rectangle.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -1222,6 +1272,7 @@ const MODELES = {
   "triangle-constructible": { champs: COTES(["AB", "AC", "BC"], [4, 5, 6]), construire: f => [nb(f.AB), nb(f.AC), nb(f.BC)],
     erreur: f => (nb(f.AB) > 0 && nb(f.AC) > 0 && nb(f.BC) > 0) ? null : "Les trois longueurs doivent être positives." },
   "pythagore-calculs": { champs: COTES(["AB", "AC", "BC"], [6, 8, 10]), construire: f => [nb(f.AB), nb(f.AC), nb(f.BC)], erreur: f => erreurTriangle(nb(f.AB), nb(f.AC), nb(f.BC)) },
+  "pythagore-reciproque-abc": { champs: COTES(["a", "b", "c"], [10, 8, 6]), construire: f => [nb(f.c), nb(f.b), nb(f.a)], erreur: f => erreurTriangle(nb(f.c), nb(f.b), nb(f.a)) },
   "pythagore-rc": { champs: COTES(["AB", "AC", "BC"], [6, 8, 10]), construire: f => [nb(f.AB), nb(f.AC), nb(f.BC)], erreur: f => erreurTriangle(nb(f.AB), nb(f.AC), nb(f.BC)) }
 };
 // angle noté avec un chapeau qui couvre toutes les lettres (ex. ACB)
@@ -1242,6 +1293,7 @@ const SOLUTIONS = {
   "angles-paralleles-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
   "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
+  "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
   "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
@@ -1273,7 +1325,7 @@ function dessinTriangle(P, opts){
   if (opts.numero) svg += `<text x="4" y="12" font-size="11" font-weight="700" fill="currentColor" opacity=".75">n°${opts.numero}</text>`;
   // le triangle est tracé côté par côté, pour pouvoir faire clignoter un côté (classe cote-AB, cote-AC, cote-BC)
   for (const [k1, k2] of [["A","B"], ["A","C"], ["B","C"]])
-    svg += `<line class="cote cote-${k1}${k2}" x1="${f(S[k1][0])}" y1="${f(S[k1][1])}" x2="${f(S[k2][0])}" y2="${f(S[k2][1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+    svg += `<line class="cote cote-${k1}${k2}${opts.alias ? " cote-" + opts.alias[k1 + k2] : ""}" x1="${f(S[k1][0])}" y1="${f(S[k1][1])}" x2="${f(S[k2][0])}" y2="${f(S[k2][1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
   // angle droit
   if (opts.droit){
     const V = S[opts.droit], [k1, k2] = "ABC".replace(opts.droit, "").split("");
@@ -1307,7 +1359,7 @@ function dessinTriangle(P, opts){
   // longueurs écrites sur les côtés
   (opts.longueurs || []).forEach(([k1, k2, txt, couleur]) => {
     const M = [(S[k1][0] + S[k2][0]) / 2, (S[k1][1] + S[k2][1]) / 2], o = u(M, G);
-    svg += `<text class="mesure cote-${k1}${k2}" x="${f(M[0]+o[0]*(opts.ecart || 11))}" y="${f(M[1]+o[1]*(opts.ecart || 11))}" font-size="${couleur ? 12 : 10.5}" font-weight="${couleur ? 800 : 600}" fill="${couleur || "currentColor"}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+    svg += `<text class="mesure cote-${k1}${k2}${opts.alias ? " cote-" + opts.alias[k1 + k2] : ""}" x="${f(M[0]+o[0]*(opts.ecart || 11))}" y="${f(M[1]+o[1]*(opts.ecart || 11))}" font-size="${couleur ? 12 : 10.5}" font-weight="${couleur ? 800 : 600}" fill="${couleur || "currentColor"}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
   });
   // noms des sommets
   if (!opts.sansSommets) for (const k of "ABC"){
@@ -1342,7 +1394,7 @@ function figureParalleles(t){
   const rayS = pos => pos[2] === "U" ? dir : [-dir[0], -dir[1]];
   const rayL = pos => { const h = inter(pos).hor; return pos[3] === "R" ? h : [-h[0], -h[1]]; };
   const G = inter(t.py), Hh = inter(t.px);
-  const point = (P, n, nom) => `<circle cx="${f(P[0])}" cy="${f(P[1])}" r="2" fill="currentColor"/><text x="${f(P[0] + n[0])}" y="${f(P[1] + n[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">${nom}</text>`;
+  const point = (P, n, nom, marque = true) => (marque ? croix(P, f) : "") + `<text x="${f(P[0] + n[0])}" y="${f(P[1] + n[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">${nom}</text>`;
   const sur = (I, r, d) => [I.P[0] + r[0] * d, I.P[1] + r[1] * d];
   // 6 points seulement : B et D sont les sommets des angles (intersections) ; A sur la droite de B, C sur celle de D, E et F sur la sécante,
   // chacun sur un côté de l'angle : l'angle connu est toujours ABE, l'angle cherché toujours CDF ; les droites sont (AB), (CD) et (EF)
@@ -1354,7 +1406,7 @@ function figureParalleles(t){
   const perp = [-dir[1], dir[0]], cote = (r, d) => { const sg = perp[0] * r[0] + perp[1] * r[1] > 0 ? -1 : 1; return [perp[0] * d * sg, perp[1] * d * sg]; };
   svg += point(placer(G, rayS(t.py), Hh), cote(rA, 10), "E") + point(placer(Hh, rayS(t.px), G), cote(rC, 10), "F");
   const oppose = pos => { const a = rayS(pos), b = rayL(pos), m = [-(a[0] + b[0]), -(a[1] + b[1])], l = Math.hypot(...m) || 1; return [m[0] / l * 12, m[1] / l * 12]; };
-  svg += point(G.P, oppose(t.py), "B") + point(Hh.P, oppose(t.px), "D");
+  svg += point(G.P, oppose(t.py), "B", false) + point(Hh.P, oppose(t.px), "D", false);
   const arc = (pos, R, cls, couleur, txt) => {
     const P = inter(pos).P, r1 = rayS(pos), r2 = rayL(pos);
     const sweep = r1[0]*r2[1] - r1[1]*r2[0] > 0 ? 1 : 0;
@@ -1369,6 +1421,8 @@ function figureParalleles(t){
 }
 // deux angles adjacents de sommet O : AOB est connu (arc blanc et sa mesure), BOC est cherché (arc bleu, sans nom) ;
 // [OB) est le côté commun. t.tot = AOB + BOC (90 : angle droit codé ; 180 : A, O, C alignés)
+// petite croix pour marquer un point sur une droite (pas de rond)
+const croix = (P, f) => { const d = 3.2; return `<path d="M${f(P[0] - d)} ${f(P[1] - d)} L${f(P[0] + d)} ${f(P[1] + d)} M${f(P[0] - d)} ${f(P[1] + d)} L${f(P[0] + d)} ${f(P[1] - d)}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`; };
 function figureAdjacents(t){
   const i = act.nombres.indexOf(t), W = 210, H = 124, f = v => v.toFixed(1), rad = d => d * Math.PI / 180;
   const plat = t.tot >= 130, O = plat ? [105, 92] : [62, 102], Lr = plat ? 78 : 84;
@@ -1384,9 +1438,15 @@ function figureAdjacents(t){
     svg += `<polyline class="cote cote-bords" points="${f(u[0])},${f(u[1])} ${f(w[0])},${f(w[1])} ${f(v[0])},${f(v[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
   }
   // les points : A, B, C au bout des demi-droites, et O
-  const point = (a, nom) => { const p = pt(a, Lr - 8), q = pt(a, Lr + 6); return `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2" fill="currentColor"/><text x="${f(q[0])}" y="${f(q[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">${nom}</text>`; };
+  const point = (a, nom) => { const p = pt(a, Lr - 10), cote = a > a1 ? 90 : -90, q = [p[0] + Math.cos(rad(a + cote)) * 9, p[1] - Math.sin(rad(a + cote)) * 9]; return croix(p, f) + `<text x="${f(q[0])}" y="${f(q[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">${nom}</text>`; };
   svg += point(aA, "A") + point(a1, "B") + point(aC, "C");
-  { const q = t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); svg += `<circle cx="${f(O[0])}" cy="${f(O[1])}" r="2" fill="currentColor"/><text x="${f(q[0])}" y="${f(q[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
+  // angle plat : un demi-cercle de l'autre côté de la droite, avec « 180° »
+  if (t.tot === 180){
+    const R = 12, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 10);
+    svg += `<path class="cote arcang cote-bords" d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 1 ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`
+         + `<text class="mesure cote-bords" x="${f(q[0])}" y="${f(q[1])}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">180°</text>`;
+  }
+  { const q = t.tot === 180 ? pt(a0 + 205, 22) : t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); svg += `<text x="${f(q[0])}" y="${f(q[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
   const arc = (d1, d2, R, cls, couleur, txt) => {
     const p1 = pt(d1, R), p2 = pt(d2, R), m = (d1 + d2) / 2;
     const dl = Math.min(50, Math.max(R + 12, 16 / Math.sin(rad(d2 - d1) / 2))), q = pt(m, dl);
@@ -1449,7 +1509,13 @@ function figureAdjacentsXY(t){
     const d = 9, u = pt(a0, d), v = pt(a2, d), w = [u[0] + v[0] - O[0], u[1] + v[1] - O[1]];
     svg += `<polyline class="cote cote-bords" points="${f(u[0])},${f(u[1])} ${f(w[0])},${f(w[1])} ${f(v[0])},${f(v[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
   }
-  { const q = t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); /* « O » là où il n'y a ni angle ni codage */ svg += `<circle cx="${f(O[0])}" cy="${f(O[1])}" r="2" fill="currentColor"/><text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
+  // angle plat : un demi-cercle de l'autre côté de la droite, avec « 180° »
+  if (t.tot === 180){
+    const R = 12, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 10);
+    svg += `<path class="cote arcang cote-bords" d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 1 ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`
+         + `<text class="mesure cote-bords" x="${f(q[0])}" y="${f(q[1])}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">180°</text>`;
+  }
+  { const q = t.tot === 180 ? pt(a0 + 205, 22) : t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); /* « O » là où il n'y a ni angle ni codage */ svg += `<text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
   const arc = (d1, d2, R, cls, couleur, txt) => {
     const p1 = pt(d1, R), p2 = pt(d2, R), m = (d1 + d2) / 2, c = Math.cos(rad(m));
     // le texte de y doit tenir entre les deux côtés : plus l'angle est fermé, plus on l'écrit loin du sommet
@@ -1523,6 +1589,13 @@ function figureMainLevee(t){
   const P = sommets(a, b, c);
   return dessinTriangle(P, { rot: ROTATIONS[j % 8], numero: i >= 0 ? i + 1 : null,
     longueurs: [["A","B", fr(t[0])], ["A","C", fr(t[1])], ["B","C", fr(t[2])]] });
+}
+// même triangle, mais les côtés s'appellent a (= BC), b (= AC) et c (= AB) ; pas de noms de sommets
+function figureCotesABC(t){
+  const i = act.nombres.indexOf(t);
+  const P = sommets(t[2], t[1], t[0]);
+  return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, sansSommets: true, W: 150, H: 112, pad: 28, ecart: 13, alias: { AB: "c", AC: "b", BC: "a" },
+    longueurs: [["A","B", "c=" + fr(t[0])], ["A","C", "b=" + fr(t[1])], ["B","C", "a=" + fr(t[2])]] });
 }
 function figureCotes(t){
   const i = act.nombres.indexOf(t);

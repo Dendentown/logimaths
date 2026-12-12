@@ -72,7 +72,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « BOC = 90° − AOB » (la Fin affiche ensuite le calcul et la valeur), « On ne peut pas calculer BOC »
 
 ### Angles supplémentaires
-- Même principe : A, O et C alignés → supplémentaires.
+- Même principe : A, O et C alignés → supplémentaires ; l'angle plat est noté de l'autre côté de la droite (demi-cercle et « 180° »).
 - Condition : « Est-ce que AOB et BOC sont supplémentaires ? »
 - Fin : « BOC = 180° − AOB », « On ne peut pas calculer BOC »
 - ⭐ Version simplifiée (pour les deux activités) : les anciennes figures avec les angles nommés x et y (« y = 35° » écrit, x en bleu) ; « Est-ce que x et y sont complémentaires / supplémentaires ? », « x = 90° − y » / « x = 180° − y », « On ne peut pas calculer x ».
@@ -94,7 +94,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Fin : « Le triangle ABC est constructible », « Le triangle ABC n'est pas constructible » (un triangle aplati, avec l'égalité, est constructible), et « C'est absurde » pour la branche où aucun côté ne serait le plus grand
 - Orange si la bonne Fin est atteinte sans avoir testé l'inégalité du plus grand côté, ou sans avoir calculé la somme avant
 
-### Réciproque et contraposée de Pythagore 1 (cachée : plus proposée dans le menu)
+### Réciproque et contraposée de Pythagore 1 (cachée : plus proposée dans le menu, gardée dans le fichier)
 - On connaît les longueurs des côtés du triangle ABC (figures cotées).
 - Conditions : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
 - Fin : « ABC est rectangle en A / en B / en C », « ABC n'est pas rectangle »
@@ -105,6 +105,9 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Actions : « On calcule AB² », « On calcule AC² », « On calcule BC² », « On calcule AB² + AC² », « On calcule AB² + BC² », « On calcule AC² + BC² » — le détail du calcul s'affiche à côté du bloc, ligne par ligne en clignotant.
 - Fin : « ABC est rectangle en A / en B / en C », « ABC n'est pas rectangle », « C'est absurde »
 - Bonne fin mais égalité du plus grand côté non testée, ou calculs non faits avant ce test : la réponse n'est pas fausse, il manque une étape dans le raisonnement (orange).
+- ⭐ Version simplifiée : le même logigramme avec les côtés nommés a, b et c (pas de noms de sommets ; « a=5 » écrit sur la figure). Conditions « Est-ce que le côté a est le plus grand côté ? »…, « Est-ce que a² = b² + c² ? »… ; actions « On calcule a² », « On calcule b² + c² »… ; Fin « Le triangle est rectangle », « Le triangle n'est pas rectangle », « C'est absurde ».
+
+Sur les figures d'angles, les points sont marqués par une petite croix, avec leur nom juste à côté ; les sommets (O, B, D) ne sont pas marqués.
 
 ## Conditions avec les valeurs
 Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).
