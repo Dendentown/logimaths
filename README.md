@@ -52,7 +52,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Conditions : « Le triangle ABC est rectangle en A », « Le triangle ABC est rectangle en B », « Le triangle ABC est rectangle en C »
 - Fin : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² », « On ne peut pas conclure avec le théorème de Pythagore »
 
-### Théorème de Pythagore 2 (cachée : plus proposée dans le menu)
+### Théorème de Pythagore 2 (cachée : c'est la ⭐ version simplifiée de Théorème de Pythagore)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`
 - Conditions : « Le triangle est rectangle », « a est l'hypoténuse », « c est l'hypoténuse », « b est l'hypoténuse »
 - Si une égalité est oubliée (Pythagore ou a² = …), la réponse n'est pas fausse : il manque une étape dans le raisonnement, la figure et la Fin passent en orange.
