@@ -254,6 +254,11 @@ body.eleve .num.verrou{opacity:.75} body.eleve .num.verrou::before{content:"🔒
 
 /* ---------- menu des activités ---------- */
 #btnAct{display:flex;align-items:center;gap:9px;max-width:420px;padding:6px 12px 6px 6px;border-radius:999px;border-width:2px;font-weight:700}
+#boiteAct{display:flex;align-items:center;gap:8px;min-width:0}
+#btnSimple{display:none;white-space:nowrap;font-size:13px;padding:6px 10px}
+#btnSimple.visible{display:inline-flex}
+#btnSimple.actif{border-color:var(--or);color:var(--or);background:rgba(255,207,74,.14)}
+body.eleve #btnSimple{display:none !important}
 #btnAct:hover{border-color:var(--accent);box-shadow:0 0 12px rgba(255,201,77,.25)}
 #actTitre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #btnAct .chev{color:var(--accent);font-size:13px;margin-left:2px}
@@ -375,6 +380,8 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
   <div id="boiteAct">
     <button class="btn" id="btnAct" title="Choisir une activité"><span id="actTag" class="tag"></span><span id="actTitre"></span><span class="chev">▾</span></button>
     <select id="choixAct" hidden></select>
+    <!-- seulement pour les activités qui ont une version simplifiée : on passe de l'une à l'autre -->
+    <button class="btn" id="btnSimple" title="Passer à la version simplifiée de l'activité (et revenir)">⭐ Version simplifiée</button>
   </div>
   <div id="consigne"></div>
   <button class="btn" id="btnClasse" title="Séance en classe : professeur ou élève">👥<span class="txt"> Classe</span></button>
@@ -835,7 +842,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-rc",
-    theme: "Géométrie", cachee: true, titre: "Réciproque et contraposée de Pythagore 1",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-calculs", titre: "Réciproque et contraposée de Pythagore (version simplifiée)",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est rectangle.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -983,7 +990,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-direct",
-    theme: "Géométrie", cachee: true, titre: "Théorème de Pythagore 1",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-segments", titre: "Théorème de Pythagore (version simplifiée)",
     consigne: "Fais un logigramme qui permet de dire ce que le théorème de Pythagore permet de conclure sur un triangle ABC dont on connaît les angles.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -2763,7 +2770,19 @@ THEMES.forEach(th => {
   th.activites.forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
   $("#choixAct").appendChild(g);
 });
+// version simplifiée : l'activité « parente » et sa version simplifiée (champ versionDe)
+const versionSimple = a => ACTIVITES.find(b => b.versionDe === a.id);
+function majBoutonSimple(){
+  const bt = $("#btnSimple"), autre = act.versionDe ? ACTIVITES.find(b => b.id === act.versionDe) : versionSimple(act);
+  bt.classList.toggle("visible", !!autre); bt.classList.toggle("actif", !!act.versionDe);
+}
+$("#btnSimple").onclick = () => {
+  const autre = act.versionDe ? ACTIVITES.find(b => b.id === act.versionDe) : versionSimple(act);
+  if (!autre) return;
+  const i = ACTIVITES.indexOf(autre); $("#choixAct").value = i; chargerActivite(i);
+};
 function majBoutonAct(){
+  majBoutonSimple();
   const th = themeDe(act), tg = $("#actTag");
   tg.innerHTML = th.icone; tg.style.setProperty("--c", th.c); tg.title = th.nom;
   $("#actTitre").textContent = act.titre;
@@ -2776,8 +2795,8 @@ function ouvrirMenuAct(){
     const sec = document.createElement("section"); sec.className = "theme"; sec.style.setProperty("--c", th.c);
     sec.innerHTML = `<h3><span class="tag" style="--c:${th.c}">${th.icone}</span>${th.nom}</h3><div class="tuiles"></div>`;
     th.activites.forEach(([a, i]) => {
-      const t = document.createElement("button"); t.className = "tuile" + (a === act ? " actuelle" : "");
-      t.innerHTML = `${a === act ? '<span class="etat">▶ en cours</span>' : ""}<b></b>`;
+      const t = document.createElement("button"); t.className = "tuile" + (a === act || act.versionDe === a.id ? " actuelle" : "");
+      t.innerHTML = `${a === act || act.versionDe === a.id ? '<span class="etat">▶ en cours</span>' : ""}<b></b>`;
       t.querySelector("b").textContent = a.titre;
       t.onclick = () => { fermerMenuAct(); if (a !== act){ $("#choixAct").value = i; $("#choixAct").dispatchEvent(new Event("change")); } };
       sec.querySelector(".tuiles").appendChild(t);
