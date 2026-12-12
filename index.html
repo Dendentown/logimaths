@@ -1019,10 +1019,10 @@ const ACTIVITES = [
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
-      { key: "eqA", texte: "c² + b² = a²", f: e => ({ ...e, eq: "a" }) },
-      { key: "eqC", texte: "a² + b² = c²", f: e => ({ ...e, eq: "c" }) },
+      { key: "eqA", texte: "c² + b² = a²", f: e => ({ ...e, eq: "a" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqC", texte: "a² + b² = c²", f: e => ({ ...e, eq: "c" }), detail: () => ["D'après le théorème de Pythagore"] },
       { key: "isole", texte: "a² = c² − b²", f: e => ({ ...e, isoleC: e.eq === "c" }) },
-      { key: "eqB", texte: "a² + c² = b²", f: e => ({ ...e, eq: "b" }) },
+      { key: "eqB", texte: "a² + c² = b²", f: e => ({ ...e, eq: "b" }), detail: () => ["D'après le théorème de Pythagore"] },
       { key: "isoleB", texte: "a² = b² − c²", f: e => ({ ...e, isoleB: e.eq === "b" }) }
     ],
     sorties: [
@@ -1085,10 +1085,10 @@ const ACTIVITES = [
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
-      { key: "eqAB", texte: "AC² + BC² = AB²", f: e => ({ ...e, eq: "AB" }) },
-      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }) },
+      { key: "eqAB", texte: "AC² + BC² = AB²", f: e => ({ ...e, eq: "AB" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), detail: () => ["D'après le théorème de Pythagore"] },
       { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" }) },
-      { key: "eqAC", texte: "AB² + BC² = AC²", f: e => ({ ...e, eq: "AC" }) },
+      { key: "eqAC", texte: "AB² + BC² = AC²", f: e => ({ ...e, eq: "AC" }), detail: () => ["D'après le théorème de Pythagore"] },
       { key: "isoAC", texte: "AB² = AC² − BC²", f: e => ({ ...e, isoleAC: e.eq === "AC" }) }
     ],
     sorties: [
@@ -1841,7 +1841,9 @@ function texteBloc(b){
     // bulle à droite du bloc : les lignes du calcul, alignées sur le signe égal
     const lignes = b.bulle.map((l, k) => {
       const m = /^(.*?)\s*= (.*)$/.exec(l), fl = k === b.bulleNew || (b.bulleFlash || []).includes(k) ? " flash" : "";
-      return `<span class="calc${fl}">${m ? m[1] : ""}</span><span class="calc${fl}">=</span><span class="calc d${fl}">${m ? m[2] : l}</span>`;
+      // ligne sans « = » (ex. « D'après le théorème de Pythagore ») : sur toute la largeur
+      if (!m) return `<span class="calc plein${fl}">${l}</span>`;
+      return `<span class="calc${fl}">${m[1]}</span><span class="calc${fl}">=</span><span class="calc d${fl}">${m[2]}</span>`;
     }).join("");
     return `<span>${t}</span><div class="bulle"><div class="egal">${lignes}</div></div>`;
   }
