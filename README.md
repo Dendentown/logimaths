@@ -66,6 +66,13 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
 - Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore »
 
+### Angles complémentaires et supplémentaires
+- Entrée : deux angles adjacents x et y de sommet O ; y est connu (« y = 35° »), x est cherché (en bleu). Angle droit codé → complémentaires ; côtés extérieurs alignés → supplémentaires ; sinon on ne peut rien dire.
+- Conditions : « Est-ce que x et y sont complémentaires ? », « Est-ce que x et y sont supplémentaires ? » (x, y et les côtés extérieurs — avec l'angle droit — clignotent)
+- Actions : « On calcule 90° − y », « On calcule 180° − y »
+- Fin : « x = 90° − y », « x = 180° − y » (la Fin affiche ensuite le calcul et la valeur de x), « On ne peut pas calculer x »
+- Orange si la bonne Fin est atteinte sans avoir fait le calcul
+
 ### Angles et droites parallèles
 - Entrée : une figure avec deux droites (d) et (d') coupées par une sécante ; l'angle **y** est connu (mesure écrite), l'angle **x** est cherché (en bleu). Si les droites sont parallèles, elles portent le codage « > » ; sinon (d') est penchée.
 - Conditions : « Est-ce que les droites (d) et (d') sont parallèles ? » (les deux droites clignotent), « Est-ce que x et y sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les angles x et y clignotent)
