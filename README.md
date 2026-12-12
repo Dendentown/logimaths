@@ -80,11 +80,12 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 ### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
 ### Angles et droites parallèles
-- Entrée : deux droites (AB) et (CD) coupées par une sécante en G et H, avec les points E et F sur la sécante. On connaît toujours l'angle EGB (arc blanc avec sa mesure) et on cherche toujours l'angle FHD (arc bleu) ; les points sont placés pour que ces noms correspondent à la figure. Droites parallèles : codage « > » ; sinon (CD) ou (AB) est penchée.
-- Conditions : « Est-ce que les droites (AB) et (CD) sont parallèles ? » (les droites clignotent), « Est-ce que EGB et FHD sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les deux arcs clignotent)
-- Fin : « FHD = EGB » (puis « FHD = 65° »), « On ne peut pas calculer FHD »
+- Entrée : deux droites (AB) et (CD) coupées par la sécante (EF). 6 points seulement : B et D sont les sommets des angles (aux intersections), A, C, E et F sont ailleurs sur les droites. On connaît toujours l'angle ABE (arc blanc avec sa mesure) et on cherche toujours l'angle CDF (arc bleu) ; les points sont placés pour que ces noms correspondent à la figure.
+- Droites parallèles : « (AB) // (CD) » est écrit sur la figure ; sinon rien n'est écrit (certaines figures ont des droites qui paraissent parallèles sans que ce soit dit : on ne peut pas calculer).
+- Conditions : « Est-ce que les droites (AB) et (CD) sont parallèles ? » (les droites et « (AB) // (CD) » clignotent), « Est-ce que ABE et CDF sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les deux arcs clignotent)
+- Fin : « CDF = ABE » (puis « CDF = 65° »), « On ne peut pas calculer CDF »
 - Orange si on conclut sans avoir vérifié que les droites sont parallèles
-- ⭐ Version simplifiée : l'ancienne figure avec les droites (d) et (d') et les angles x et y ; « Est-ce que les droites (d) et (d') sont parallèles ? », « Est-ce que x et y sont correspondants ? »…, Fin « x = y », « On ne peut pas calculer x ».
+- ⭐ Version simplifiée : l'ancienne figure avec les droites (d) et (d') et les angles x et y (« (d) // (d') » écrit si elles sont parallèles, rien sinon) ; « Est-ce que les droites (d) et (d') sont parallèles ? », « Est-ce que x et y sont correspondants ? »…, Fin « x = y », « On ne peut pas calculer x ».
 
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
