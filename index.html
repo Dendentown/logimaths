@@ -289,7 +289,9 @@ body.eleve #btnSimple{display:none !important}
   header{gap:6px 10px;padding:6px 10px}
   h1{font-size:19px}
   #boiteAct{flex:1;min-width:0}
-  #btnAct{width:100%;max-width:none;font-size:13px;padding:4px 10px 4px 4px}
+  #btnAct{flex:1;min-width:0;width:auto;max-width:none;font-size:13px;padding:4px 10px 4px 4px}
+  #btnSimple{flex-shrink:0;padding:5px 9px;font-size:15px}
+  #btnSimple .txt{display:none}
   .tag{width:24px;height:24px;font-size:13px}
   .tuiles{grid-template-columns:1fr 1fr}
   #btnPlein{padding:5px 9px}
@@ -381,7 +383,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <button class="btn" id="btnAct" title="Choisir une activité"><span id="actTag" class="tag"></span><span id="actTitre"></span><span class="chev">▾</span></button>
     <select id="choixAct" hidden></select>
     <!-- seulement pour les activités qui ont une version simplifiée : on passe de l'une à l'autre -->
-    <button class="btn" id="btnSimple" title="Passer à la version simplifiée de l'activité (et revenir)">⭐ Version simplifiée</button>
+    <button class="btn" id="btnSimple" title="Passer à la version simplifiée de l'activité (et revenir)">⭐<span class="txt"> Version simplifiée</span></button>
   </div>
   <div id="consigne"></div>
   <button class="btn" id="btnClasse" title="Séance en classe : professeur ou élève">👥<span class="txt"> Classe</span></button>
