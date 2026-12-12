@@ -1442,11 +1442,11 @@ function figureAdjacents(t){
   svg += point(aA, "A") + point(a1, "B") + point(aC, "C");
   // angle plat : un demi-cercle de l'autre côté de la droite, avec « 180° »
   if (t.tot === 180){
-    const R = 12, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 10);
+    const R = 19, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 9);
     svg += `<path class="cote arcang cote-bords" d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 1 ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`
          + `<text class="mesure cote-bords" x="${f(q[0])}" y="${f(q[1])}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">180°</text>`;
   }
-  { const q = t.tot === 180 ? pt(a0 + 205, 22) : t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); svg += `<text x="${f(q[0])}" y="${f(q[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
+  { const q = t.tot === 180 ? pt(a0 + 240, 10) : t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); svg += `<text x="${f(q[0])}" y="${f(q[1])}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
   const arc = (d1, d2, R, cls, couleur, txt) => {
     const p1 = pt(d1, R), p2 = pt(d2, R), m = (d1 + d2) / 2;
     const dl = Math.min(50, Math.max(R + 12, 16 / Math.sin(rad(d2 - d1) / 2))), q = pt(m, dl);
@@ -1511,11 +1511,11 @@ function figureAdjacentsXY(t){
   }
   // angle plat : un demi-cercle de l'autre côté de la droite, avec « 180° »
   if (t.tot === 180){
-    const R = 12, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 10);
+    const R = 19, p1 = pt(a0, R), p2 = pt(a0 + 180, R), q = pt(a0 - 90, R + 9);
     svg += `<path class="cote arcang cote-bords" d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 1 ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="currentColor" stroke-width="1.5"/>`
          + `<text class="mesure cote-bords" x="${f(q[0])}" y="${f(q[1])}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">180°</text>`;
   }
-  { const q = t.tot === 180 ? pt(a0 + 205, 22) : t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); /* « O » là où il n'y a ni angle ni codage */ svg += `<text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
+  { const q = t.tot === 180 ? pt(a0 + 240, 10) : t.tot >= 150 ? pt(a0 + 270, 12) : pt(a0 - 135, 11); /* « O » là où il n'y a ni angle ni codage */ svg += `<text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">O</text>`; }
   const arc = (d1, d2, R, cls, couleur, txt) => {
     const p1 = pt(d1, R), p2 = pt(d2, R), m = (d1 + d2) / 2, c = Math.cos(rad(m));
     // le texte de y doit tenir entre les deux côtés : plus l'angle est fermé, plus on l'écrit loin du sommet
