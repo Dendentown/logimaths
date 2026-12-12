@@ -40,8 +40,8 @@ main{flex:1;display:flex;min-height:0}
 .pal.cond:hover .bord{background:var(--accent)}
 .pal.start{border-color:var(--accent);border-radius:999px;text-align:center;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:15px}
 .minislot{display:inline-block;width:34px;height:18px;border:2px dashed var(--accent);border-radius:4px;vertical-align:middle}
-.block.act{width:220px;height:62px}
-.block.act .face{background:var(--block);border:3px solid #3fc1a5;border-radius:4px;font-size:15px;font-weight:700;padding:0 10px}
+.block.act{width:260px;height:66px}
+.block.act .face{background:var(--block);border:3px solid #3fc1a5;border-radius:4px;font-size:17px;font-weight:700;padding:0 10px}
 .pal.act{border-color:#3fc1a5;border-radius:4px;font-weight:600}
 .pal.act::before{content:"⚙ ";color:#3fc1a5}
 .var{display:inline-block;margin-left:14px;padding:2px 8px;border-radius:6px;border:2px solid #3fc1a5;font-size:17px;color:#3fc1a5}
@@ -58,7 +58,7 @@ main{flex:1;display:flex;min-height:0}
 .block.out.revele .face{border-color:#fff;box-shadow:0 0 22px 6px rgba(255,255,255,.55)}
 .block.cond .face{flex-direction:column}
 .formule{white-space:nowrap;display:inline-block;margin-top:2px}
-.block.cond .face .formule{font-size:14.5px}
+.block.cond .face .formule{font-size:17px}
 .pal.cond .face{flex-direction:column}
 .pal.cond .face .formule{font-size:11.5px}
 .valcond{font-size:16px;font-weight:800;white-space:nowrap}
@@ -131,13 +131,13 @@ svg#links path.hit:hover + path.vis{stroke:var(--ko)}
 .block.start{width:190px;height:60px}
 .block.start .face{background:#2d3f73;border:3px solid var(--accent);border-radius:999px;padding:0 28px;font-size:20px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
 /* condition (losange) */
-.block.cond{width:240px;height:150px}
+.block.cond{width:340px;height:160px}
 .block.cond .bord,.block.cond .face{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .block.cond .bord{position:absolute;inset:0;background:#7a8fd6;transition:background .25s}
-.block.cond .face{inset:3px;background:var(--block);font-size:13.5px;line-height:1.25;padding:0 58px}
+.block.cond .face{inset:3px;background:var(--block);font-size:16px;line-height:1.25;padding:0 36px}
 /* sorties */
-.block.out{width:240px;height:68px}
-.block.out .face{background:var(--block);border:3px solid var(--blockb);border-radius:999px;font-size:14px;line-height:1.2;font-weight:600;padding:0 30px}
+.block.out{width:300px;height:72px}
+.block.out .face{background:var(--block);border:3px solid var(--blockb);border-radius:999px;font-size:16.5px;line-height:1.2;font-weight:600;padding:0 22px}
 /* états */
 .block.lit .face{background:var(--lit);color:#111;box-shadow:0 0 22px 6px rgba(255,255,255,.55)}
 .block.cond.lit .bord{background:#fff}
@@ -633,7 +633,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-calculs",
-    theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore",
+    theme: "Géométrie", titre: "Réciproque de Pythagore",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC est rectangle, en calculant les carrés de ses côtés.",
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 132,
@@ -930,7 +930,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-reciproque-abc",
-    theme: "Géométrie", cachee: true, versionDe: "pythagore-calculs", titre: "Réciproque et contraposée de Pythagore (version simplifiée)",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-calculs", titre: "Réciproque de Pythagore (version simplifiée)",
     consigne: "Fais un logigramme qui permet de savoir si un triangle, dont on connaît les longueurs des côtés a, b et c, est rectangle, en calculant les carrés de ses côtés.",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -1291,8 +1291,8 @@ const SOLUTIONS = {
   "angles-paralleles": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
   "angles-paralleles-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
   "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
-  "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
-  "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
+  "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
+  "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
   "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
@@ -1607,7 +1607,9 @@ const nom = v => act.nomEntree ? act.nomEntree(v) : "n = " + v;
 const Nom = v => { const t = nom(v); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 /* ===================== Dimensions des blocs ===================== */
-const DIM = { act:{w:220,h:62}, start:{w:190,h:60}, cond:{w:240,h:150}, out:{w:240,h:68} };
+const DIM = { act:{w:260,h:66}, start:{w:190,h:60}, cond:{w:340,h:160}, out:{w:300,h:72} };
+// tailles des blocs quand les corrigés ont été placés : on garde les colonnes, en les écartant pour les blocs plus grands
+const DIM_CORRIGES = { act:{w:220,h:62}, cond:{w:240,h:150}, out:{w:240,h:68} }, ECART_X = 1.3, ECART_Y = 1.08;
 const VITESSE = 800;
 
 /* ===================== État ===================== */
@@ -1754,6 +1756,8 @@ let solTimer = null;
 function solutionPlacee(){
   const S = SOLUTIONS[act.id];
   const bl = S.blocks.map(b => ({ ...b })), li = S.links.map(l => ({ ...l }));
+  for (const b of bl){ const o = DIM_CORRIGES[b.type]; if (!o) continue;
+    b.x = (b.x + o.w / 2) * ECART_X - DIM[b.type].w / 2; b.y = (b.y + o.h / 2) * ECART_Y - DIM[b.type].h / 2; }
   const st = bl.find(b => b.type === "start"), l0 = li.find(l => l.from === st.id), b0 = l0 && bl.find(b => b.id === l0.to);
   if (b0){
     st.x = b0.x + DIM[b0.type].w / 2 - DIM.start.w / 2; st.y = b0.y - DIM.start.h - 120;
