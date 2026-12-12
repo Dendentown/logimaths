@@ -66,6 +66,12 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Actions : « AC² + BC² = AB² », « AB² + AC² = BC² », « AB² = BC² − AC² », « AB² + BC² = AC² », « AB² = AC² − BC² »
 - Fin : « AB = √AC² + BC² », « AB = √BC² − AC² », « AB = √AC² − BC² », « On ne peut pas utiliser le théorème de Pythagore »
 
+### Angles et droites parallèles
+- Entrée : une figure avec deux droites (d) et (d') coupées par une sécante ; l'angle **y** est connu (mesure écrite), l'angle **x** est cherché (en bleu). Si les droites sont parallèles, elles portent le codage « > » ; sinon (d') est penchée.
+- Conditions : « Est-ce que les droites (d) et (d') sont parallèles ? » (les deux droites clignotent), « Est-ce que x et y sont correspondants ? », « … alternes-internes ? », « … alternes-externes ? » (les angles x et y clignotent)
+- Fin : « x = y » (la Fin affiche ensuite « x = 65° »), « On ne peut pas calculer x »
+- Orange si on conclut « x = y » sans avoir vérifié que les droites sont parallèles
+
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
 - Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : d'abord « 9 < 10 » — « ≥ » si c'est vrai, « < » sinon —, puis le 9 clignote avec le résultat du calcul, puis le 10 clignote avec la longueur sur la figure, puis la conclusion « AC + BC < AB »)

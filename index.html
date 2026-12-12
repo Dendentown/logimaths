@@ -67,6 +67,7 @@ main{flex:1;display:flex;min-height:0}
 .var .hist{opacity:.6;font-weight:400}
 .var.flash{animation:flashLigne var(--dflash) ease-out}
 .unite.clignote{display:inline-block;animation:clignoteAngle var(--dflash) ease-in-out;color:var(--or)}
+svg path.arcang.clignote{stroke-width:4 !important}
 svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
 /* segment de la question qui clignote : il reste à sa place dans la phrase, sans soulignement */
 .segflash{animation:segBlink var(--dflash) ease-in-out}
@@ -721,6 +722,41 @@ const ACTIVITES = [
     nombres: [[3, 4, 5], [4, 9, 4], [6, 2, 4], [7, 5, 4], [10, 4, 5], [4.5, 6, 3.5], [3, 7, 4], [5, 5, 10], [2.5, 3, 6]]
   },
   {
+    id: "angles-paralleles",
+    theme: "Géométrie", titre: "Angles et droites parallèles",
+    consigne: "Fais un logigramme qui permet de savoir si on peut calculer l'angle <b>x</b> à partir de l'angle <b>y</b>, et de le calculer.",
+    entree: "La figure :",
+    largeurDepart: 380, hauteurDepart: 150,
+    // chaque valeur : y (mesure connue), py et px = positions de y et de x (ex. "A-UR" : en A, au-dessus de (d), à droite de la sécante), par = droites parallèles ou non
+    affiche: t => figureParalleles(t),
+    nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    suiviTests: true,
+    conditions: [
+      // pendant la vérification, les deux droites clignotent (avec leur codage), puis les angles x et y
+      { key: "par", texte: "Est-ce que les droites (d) et (d') sont parallèles\u00a0?", test: e => !!e.t.par, cote: ["d", "dp"], mot: "(d) et (d')" },
+      { key: "corr", texte: "Est-ce que x et y sont correspondants\u00a0?", test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: "x et y" },
+      { key: "ai", texte: "Est-ce que x et y sont alternes-internes\u00a0?", test: e => relationAngles(e.t) === "ai", cote: ["x", "y"], mot: "x et y" },
+      { key: "ae", texte: "Est-ce que x et y sont alternes-externes\u00a0?", test: e => relationAngles(e.t) === "ae", cote: ["x", "y"], mot: "x et y" }
+    ],
+    actions: [],
+    sorties: [
+      { key: "egal", texte: "x = y" },
+      { key: "nc", texte: "On ne peut pas calculer x" }
+    ],
+    attendu: t => attenduAngles(t),
+    // « x = y » sans avoir vérifié que les droites sont parallèles : il manque une étape (orange)
+    valide: (t, e, fin) => {
+      if (fin !== attenduAngles(t)) return false;
+      return fin === "egal" && !(e.tests || []).some(x => x.key === "par") ? "etape" : true;
+    },
+    detailFin: (t, fin) => fin === "egal" ? [`x = ${t.y}°`] : null,
+    // droites parallèles : deux figures par relation ; droites non parallèles : une par relation
+    nombres: [{ y: 65, py: "A-UR", px: "B-UR", par: true }, { y: 110, py: "A-DR", px: "B-UL", par: true }, { y: 130, py: "A-UL", px: "B-DR", par: true },
+              { y: 70, py: "A-UR", px: "B-UR", par: false }, { y: 120, py: "B-DL", px: "A-DL", par: true }, { y: 55, py: "B-UR", px: "A-DL", par: true },
+              { y: 60, py: "A-DL", px: "B-UR", par: false, pente: 0.2 }, { y: 60, py: "B-DL", px: "A-UR", par: true }, { y: 125, py: "A-UL", px: "B-DR", par: false }]
+  },
+  {
     id: "pythagore-rc",
     theme: "Géométrie", titre: "Réciproque et contraposée de Pythagore 1",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est rectangle.",
@@ -1024,6 +1060,7 @@ const SOLUTIONS = {
   "multiple3-v1": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"somme"},{id:3,type:"cond",x:400,y:380,key:"s3"},{id:4,type:"out",x:300,y:680,key:"oui"},{id:5,type:"out",x:640,y:680,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5}] },
   "multiple3": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:410,y:200,key:"qn"},{id:3,type:"cond",x:400,y:380,key:"q369"},{id:4,type:"out",x:400,y:680,key:"oui"},{id:5,type:"cond",x:860,y:640,key:"q10"},{id:6,type:"out",x:860,y:940,key:"non"},{id:7,type:"act",x:1320,y:900,key:"qsomme"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7},{from:7,port:"next",to:3}] },
   "multiple7-i": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:490,y:200,key:"in"},{id:3,type:"cond",x:480,y:380,key:"i7"},{id:4,type:"act",x:300,y:640,key:"imoins7"},{id:5,type:"cond",x:800,y:720,key:"i0"},{id:6,type:"out",x:800,y:1000,key:"oui"},{id:7,type:"out",x:1100,y:1000,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"oui",to:4},{from:4,port:"next",to:3},{from:3,port:"non",to:5},{from:5,port:"oui",to:6},{from:5,port:"non",to:7}] },
+  "angles-paralleles": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
   "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
@@ -1100,6 +1137,54 @@ function dessinTriangle(P, opts){
   }
   return svg + "</svg>";
 }
+// deux droites (d) et (d') coupées par une sécante ; y est connu (mesure écrite), x est cherché (en bleu)
+// si les droites sont parallèles, elles portent le codage « > » ; sinon (d') est penchée
+// une position d'angle : point A (sur d) ou B (sur d'), puis U/D (au-dessus / au-dessous de la droite) et L/R (à gauche / à droite de la sécante)
+function figureParalleles(t){
+  const i = act.nombres.indexOf(t), W = 210, H = 124, f = v => v.toFixed(1);
+  const th = (["UR", "DL"].includes(t.py.slice(2)) ? t.y : 180 - t.y) * Math.PI / 180;
+  const dir = [Math.cos(th), -Math.sin(th)];
+  const y1 = 40, A = [108 + 28 * Math.cos(th) / Math.sin(th), y1];
+  // (d') : horizontale si parallèle, sinon penchée de 12°
+  const pente = t.par ? 0 : (t.pente || -0.21), dp = [Math.cos(Math.atan(pente)), Math.sin(Math.atan(pente))];
+  const yC = 96;   // (d') passe par (108, yC)
+  // intersection de la sécante (A + k·dir) avec (d') : y = yC + pente·(x − 108)
+  const k = (yC + pente * (A[0] - 108) - A[1]) / (dir[1] - pente * dir[0]), B = [A[0] + k * dir[0], A[1] + k * dir[1]];
+  let svg = `<svg class="fig" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+  if (i >= 0) svg += `<text x="4" y="12" font-size="11" font-weight="700" fill="currentColor" opacity=".75">n°${i + 1}</text>`;
+  const droite = (x0, yy0, x1, yy1, nom, cls) => {
+    let r = `<line class="cote cote-${cls}" x1="${f(x0)}" y1="${f(yy0)}" x2="${f(x1)}" y2="${f(yy1)}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+    if (t.par) r += `<path class="cote cote-${cls}" d="M28 ${yy0 - 4} L34 ${yy0} L28 ${yy0 + 4}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+    return r + `<text x="${W - 10}" y="${f(yy1 - 6)}" font-size="10" font-weight="700" fill="currentColor" text-anchor="end">${nom}</text>`;
+  };
+  svg += droite(8, y1, W - 8, y1, "(d)", "d");
+  svg += droite(8, yC + pente * (8 - 108), W - 8, yC + pente * (W - 8 - 108), "(d')", "dp");
+  const L = 30;
+  svg += `<line x1="${f(A[0] + dir[0]*L)}" y1="${f(A[1] + dir[1]*L)}" x2="${f(B[0] - dir[0]*L)}" y2="${f(B[1] - dir[1]*L)}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+  const arc = (pos, R, cls, couleur, txt) => {
+    const P = pos[0] === "A" ? A : B, hor = pos[0] === "A" ? [1, 0] : dp;
+    const r1 = pos[2] === "U" ? dir : [-dir[0], -dir[1]], r2 = pos[3] === "R" ? hor : [-hor[0], -hor[1]];
+    const sweep = r1[0]*r2[1] - r1[1]*r2[0] > 0 ? 1 : 0;
+    const bi = [r1[0] + r2[0], r1[1] + r2[1]], lb = Math.hypot(...bi) || 1;
+    const ang = Math.acos(Math.max(-1, Math.min(1, r1[0]*r2[0] + r1[1]*r2[1]))) * 180 / Math.PI, dl = ang < 60 ? R + 15 : R + 9;
+    return `<path class="cote arcang cote-${cls}" d="M${f(P[0]+r1[0]*R)} ${f(P[1]+r1[1]*R)} A${R} ${R} 0 0 ${sweep} ${f(P[0]+r2[0]*R)} ${f(P[1]+r2[1]*R)}" fill="none" stroke="${couleur}" stroke-width="1.8"/>`
+         + `<text class="mesure cote-${cls}" x="${f(P[0]+bi[0]/lb*dl)}" y="${f(P[1]+bi[1]/lb*dl)}" font-size="${cls === "x" ? 12 : 10}" font-weight="800" fill="${couleur}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+  };
+  svg += arc(t.py, 10, "y", "currentColor", t.y + "°");
+  svg += arc(t.px, 13, "x", "#3d8bff", "x");
+  return svg + "</svg>";
+}
+// position relative de x et de y : correspondants, alternes-internes, alternes-externes
+function relationAngles(t){
+  const [P1, , v1, s1] = t.py, [P2, , v2, s2] = t.px;
+  if (P1 === P2) return "autre";
+  if (v1 === v2 && s1 === s2) return "corr";
+  const interne = (P, v) => (P === "A" && v === "D") || (P === "B" && v === "U");
+  if (s1 !== s2 && interne(P1, v1) && interne(P2, v2)) return "ai";
+  if (s1 !== s2 && !interne(P1, v1) && !interne(P2, v2)) return "ae";
+  return "autre";
+}
+const attenduAngles = t => t.par && ["corr", "ai", "ae"].includes(relationAngles(t)) ? "egal" : "nc";
 // triangle connu par ses côtés a = BC, b = AC, c = AB
 function sommets(a, b, c){
   const x = (c*c - b*b + a*a) / (2*a), y = Math.sqrt(Math.max(0, c*c - x*x));
@@ -1211,7 +1296,7 @@ function chargerActivite(i){
   pal.insertAdjacentHTML("beforeend", "<h3>Conditions</h3>");
   act.conditions.forEach(c => pal.appendChild(itemPalette("cond", c.key, c.texte)));
   if (act.actions){
-    pal.insertAdjacentHTML("beforeend", "<h3>Actions</h3>");
+    if (act.actions.length) pal.insertAdjacentHTML("beforeend", "<h3>Actions</h3>");
     act.actions.forEach(a => pal.appendChild(itemPalette("act", a.key, a.texte)));
   }
   pal.insertAdjacentHTML("beforeend", "<h3>Fin</h3>");
