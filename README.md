@@ -132,6 +132,7 @@ Sur les figures d'angles, les points sont marqués par une petite croix, avec le
 ## « Donc » et « D'après »
 - Une action sans calcul (une proposition comme « AB² + AC² = BC² » ou « AB² = BC² − AC² ») : quand la machine passe dessus, « Donc » apparaît dans le bloc, devant la proposition, et y reste jusqu'à la fin de la vérification. Pas de « Donc » pour « On calcule… » ni pour « k prend la valeur… ».
 - Une Fin : si la réponse est juste (ou juste mais incomplète), « Donc » apparaît d'abord (« Donc le triangle ABC est constructible »), puis les calculs de la Fin, puis la couleur.
+- Une égalité déduite (« AB² + AC² = BC² », « AB² = BC² − AC² », « a² + b² = c² »…) : une bulle à gauche du bloc reprend l'égalité avec les longueurs connues du triangle à la place de leur nom (« Donc 3² + 4² = BC² ») ; il ne reste que la longueur cherchée. « Donc » n'y est que si les connecteurs logiques sont affichés.
 - Les égalités de Pythagore : avant que le bloc s'allume, une bulle apparaît sur la flèche qui y mène : « D'après » apparaît, puis seul « le théorème de Pythagore » clignote.
 
 ## Conditions avec les valeurs

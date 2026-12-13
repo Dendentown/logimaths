@@ -74,6 +74,7 @@ svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-widt
 /* « Donc » dans un bloc (action sans calcul, Fin juste) ; « D'après … » sur la flèche avant un bloc */
 .donc{display:inline-block;font-style:italic;font-weight:800;color:var(--accent);margin-right:.28em}
 .block.lit .donc{color:#8a5d00}
+.block .bulle .donc,.block.lit .bulle .donc{color:var(--accent)}
 .block.out.ok .donc,.block.out.etape .donc{color:inherit}
 .apparait{animation:apparait .7s ease-out}
 @keyframes apparait{0%{opacity:0;transform:scale(1.7)}60%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
@@ -2089,6 +2090,17 @@ let CONNECTEURS = true;
 try { CONNECTEURS = localStorage.getItem("logimaths-connecteurs") !== "0"; } catch(e){}
 const enSeance = () => document.body.classList.contains("prof") || document.body.classList.contains("eleve");
 const connecteursActifs = () => enSeance() ? (typeof Classe === "undefined" || !Classe.connecteurs || Classe.connecteurs()) : CONNECTEURS;
+// bulle d'une action : son calcul, ou pour une égalité déduite (« AB² + AC² = BC² ») la même égalité
+// avec les longueurs connues du triangle à la place de leur nom (« 3² + 4² = BC² ») : il reste celle qu'on cherche
+function detailAction(a, n, avant){
+  if (a.detail) return a.detail(n, avant);
+  if (!estDeduction(a) || !a.texte.includes("=") || !n || Array.isArray(n) || typeof n !== "object") return null;
+  const connues = Object.fromEntries(Object.entries(n).filter(([k, v]) => /^(AB|AC|BC|[abc])$/.test(k) && typeof v === "number"));
+  if (!Object.keys(connues).length) return null;
+  const ligne = a.texte.replace(/(AB|AC|BC|\b[abc])²/g, (m, k) => k in connues ? fr(connues[k]) + "²" : m);
+  if (ligne === a.texte) return null;
+  return [connecteursActifs() ? `<span class="donc">Donc</span>${ligne}` : ligne];
+}
 const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
 function texteBloc(b){
   if (b.type === "start"){
@@ -2717,10 +2729,11 @@ async function executer(i, vitesse, token){
       const nv = a.f(v), avant = v;
       if (nv == null){ cur.stuck = true; majEtats(); return "sansvaleur"; }
       v = nv; nbActions++;
-      if (a.detail){
+      const det = detailAction(a, n, avant);
+      if (det){
         // les lignes du calcul apparaissent une par une, en clignotant en blanc
         cur.bulle = [];
-        for (const l of a.detail(n, avant)){
+        for (const l of det){
           if (typeof l === "object" && l.paires){
             // ligne avec des longueurs : elle apparaît, puis chaque côté clignote avec son nombre,
             // ici et sur la figure du Début (AB avec 5 et le segment [AB], puis AC avec 6…)
