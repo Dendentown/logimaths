@@ -113,7 +113,8 @@ svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;strok
 #btnSolution{box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
 #btnVitesse{min-width:64px;font-weight:700}
-#btnPas.actif{border-color:var(--or);color:var(--or);background:rgba(255,207,74,.12)}
+#btnPas.actif,#btnConn.actif{border-color:var(--or);color:var(--or);background:rgba(255,207,74,.12)}
+body.eleve #btnConn,body.prof #btnConn{display:none !important}   /* en séance : c'est le professeur qui choisit, dans son panneau */
 .pasfleche{position:absolute;bottom:68px;z-index:6;width:58px;height:58px;border-radius:50%;font-size:22px;display:none;align-items:center;justify-content:center;
   opacity:.45;background:rgba(21,31,61,.6);backdrop-filter:blur(2px)}
 #btnRecul{left:12px} #btnAvance{right:12px}
@@ -379,7 +380,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
 #mApercu .grosNombre{font-size:44px;font-weight:800;font-family:ui-monospace,Consolas,monospace}
 #mErreur{min-height:22px;margin:10px 0 4px;color:var(--warn);font-weight:700;font-size:14px}
 #modele .boutons{display:flex;gap:10px;justify-content:flex-end}
-@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt,#btnPas .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
+@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt,#btnPas .txt,#btnConn .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
 .angle{position:relative;display:inline-block;padding-top:.45em;line-height:1}
 .angle::before{content:"";position:absolute;left:2%;right:2%;top:0;height:.42em;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolyline points='2,19 50,3 98,19' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E") center/100% 100% no-repeat;
@@ -453,6 +454,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <button class="btn" id="btnTous">⏩ Tout tester</button><span id="ctrlTous"></span>
     <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
     <button class="btn" id="btnPas" title="Mode pas à pas : chaque étape de la vérification se lance avec la barre Espace">👣<span class="txt"> Pas à pas</span></button>
+    <button class="btn actif" id="btnConn" title="Afficher ou cacher « Donc » et « D'après » pendant les vérifications">🔗<span class="txt"> Connecteurs : oui</span></button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
   </div>
   <div id="msg"></div>
@@ -2033,7 +2035,11 @@ function avecDonc(t, etat){
 }
 // les actions sans calcul (une proposition : « AB² + AC² = BC² ») reçoivent « Donc » quand la machine passe dessus
 // en séance, le professeur peut cacher les connecteurs logiques (« Donc », « D'après »)
-const connecteursActifs = () => typeof Classe === "undefined" || !Classe.connecteurs || Classe.connecteurs();
+// hors séance : le bouton 🔗 Connecteurs (mémorisé dans le navigateur)
+let CONNECTEURS = true;
+try { CONNECTEURS = localStorage.getItem("logimaths-connecteurs") !== "0"; } catch(e){}
+const enSeance = () => document.body.classList.contains("prof") || document.body.classList.contains("eleve");
+const connecteursActifs = () => enSeance() ? (typeof Classe === "undefined" || !Classe.connecteurs || Classe.connecteurs()) : CONNECTEURS;
 const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
 function texteBloc(b){
   if (b.type === "start"){
@@ -3330,6 +3336,13 @@ $("#choixAct").onchange = e => { stopRun(); selPort = null; chargerActivite(+e.t
 $("#btnTous").onclick = testerTous;
 $("#btnVitesse").onclick = () => { ACC = ACC === 1 ? 2 : ACC === 2 ? 4 : 1; majVitesse(); };
 $("#btnPas").onclick = () => { PAS = !PAS; majPas(); if (!PAS) etapeSuivante(); };
+function majConn(){
+  $("#btnConn").classList.toggle("actif", CONNECTEURS);
+  $("#btnConn").querySelector(".txt").textContent = CONNECTEURS ? " Connecteurs : oui" : " Connecteurs : non";
+  try { localStorage.setItem("logimaths-connecteurs", CONNECTEURS ? "1" : "0"); } catch(e){}
+}
+majConn();
+$("#btnConn").onclick = () => { CONNECTEURS = !CONNECTEURS; majConn(); };
 $("#btnAvance").onclick = etapeSuivante;
 $("#btnRecul").onclick = etapePrecedente;
 // barre Espace : étape suivante (sans « recliquer » le bouton qui a le focus)
