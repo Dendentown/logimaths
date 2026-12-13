@@ -160,7 +160,7 @@ Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le blo
 - Les élèves n'ont que l'activité choisie par le professeur ; quand il change d'activité, tout le monde suit et tous les droits sont refermés.
 - Relais : Firebase (même base que Rob et La Ruée vers l'Or), dans `games/<CODE>` ; une séance est effacée au bout de 24 h. Bibliothèques dans `lib/`. Mot de passe du professeur : empreinte `EMPREINTE` dans le module `Classe`.
 
-- 🔗 Connecteurs logiques : oui / non (panneau du professeur ; hors séance, bouton « 🔗 Connecteurs » à côté de « Pas à pas », mémorisé dans le navigateur) : affiche ou cache « Donc » et « D'après » pendant les vérifications, pour toute la séance (élèves et professeur). Le choix est gardé quand on change d'activité ou qu'on referme tout.
+- 🔗 Connecteurs logiques : oui / non (panneau du professeur ; hors séance, bouton « 🔗 Connecteurs » avec une case à cocher, à côté de « Pas à pas », mémorisé dans le navigateur) : affiche ou cache « Donc » et « D'après » pendant les vérifications, pour toute la séance (élèves et professeur). Le choix est gardé quand on change d'activité ou qu'on referme tout.
 
 ## Comment jouer
 - **🗑 Tout effacer** (en bas à gauche de la zone de dessin) : efface tout son logigramme de l'activité ; il faut cliquer deux fois pour confirmer.

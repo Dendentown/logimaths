@@ -27,7 +27,7 @@ h1 b{color:var(--accent)}
 #consigne{flex:1;min-width:260px;font-size:14px;color:var(--muted);line-height:1.35}
 header button,footer button{font:inherit}
 .btn{background:var(--block);color:var(--txt);border:1px solid var(--blockb);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
-.btn:hover{border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}}   /* sur écran tactile, pas de survol qui reste collé après un appui */
 .btn.main{background:var(--accent);color:#1b1b1b;border-color:var(--accent);font-weight:700}
 main{flex:1;display:flex;min-height:0}
 #palette{width:240px;flex-shrink:0;background:var(--panel);padding:10px 12px;overflow:auto;border-right:1px solid var(--line)}
@@ -115,6 +115,11 @@ svg .angledroit.clignote{animation:clignoteAngle var(--dflash) ease-in-out;strok
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
 #btnVitesse{min-width:64px;font-weight:700}
 #btnPas.actif,#btnConn.actif{border-color:var(--or);color:var(--or);background:rgba(255,207,74,.12)}
+/* case à cocher des boutons Pas à pas et Connecteurs : cochée quand le mode est actif */
+.coche{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:2px solid currentColor;border-radius:4px;margin-right:6px;font-size:12px;font-weight:900;line-height:1;opacity:.8;flex-shrink:0}
+.actif > .coche{background:var(--or);border-color:var(--or);color:#1a1300;opacity:1}
+.actif > .coche::after{content:"✓"}
+#btnPas,#btnConn{flex-direction:row !important;align-items:center;white-space:nowrap}
 body.eleve #btnConn,body.prof #btnConn{display:none !important}   /* en séance : c'est le professeur qui choisit, dans son panneau */
 .pasfleche{position:absolute;bottom:68px;z-index:6;width:58px;height:58px;border-radius:50%;font-size:22px;display:none;align-items:center;justify-content:center;
   opacity:.45;background:rgba(21,31,61,.6);backdrop-filter:blur(2px)}
@@ -381,7 +386,9 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
 #mApercu .grosNombre{font-size:44px;font-weight:800;font-family:ui-monospace,Consolas,monospace}
 #mErreur{min-height:22px;margin:10px 0 4px;color:var(--warn);font-weight:700;font-size:14px}
 #modele .boutons{display:flex;gap:10px;justify-content:flex-end}
-@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt,#btnPas .txt,#btnConn .txt{display:none} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
+@media (max-width:760px),(max-height:500px){ #btnModele .txt,#btnSolution .txt,#btnPas .txt,#btnConn .txt{display:none}
+  /* téléphone : la case est une petite pastille sur le coin du bouton (pas de place en plus) */
+  #btnPas,#btnConn{position:relative} #btnPas .coche,#btnConn .coche{position:absolute;top:-7px;right:-7px;margin:0;width:15px;height:15px} #btnPas:not(.actif) .coche,#btnConn:not(.actif) .coche{background:#0e1630} #mApercu svg.fig{width:200px} #modele .carte{padding:12px 14px} }
 .angle{position:relative;display:inline-block;padding-top:.45em;line-height:1}
 .angle::before{content:"";position:absolute;left:2%;right:2%;top:0;height:.42em;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpolyline points='2,19 50,3 98,19' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E") center/100% 100% no-repeat;
@@ -454,8 +461,8 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
     <button class="btn main" id="btnLancer">▶ Lancer la vérification</button>
     <button class="btn" id="btnTous">⏩ Tout tester</button><span id="ctrlTous"></span>
     <button class="btn" id="btnVitesse" title="Vitesse de la vérification">🐢 ×1</button>
-    <button class="btn" id="btnPas" title="Mode pas à pas : chaque étape de la vérification se lance avec la barre Espace">👣<span class="txt"> Pas à pas</span></button>
-    <button class="btn actif" id="btnConn" title="Afficher ou cacher « Donc » et « D'après » pendant les vérifications">🔗<span class="txt"> Connecteurs : oui</span></button>
+    <button class="btn" id="btnPas" title="Mode pas à pas : chaque étape de la vérification se lance avec la barre Espace"><span class="coche"></span>👣<span class="txt"> Pas à pas</span></button>
+    <button class="btn actif" id="btnConn" title="Afficher ou cacher « Donc » et « D'après » pendant les vérifications"><span class="coche"></span>🔗<span class="txt"> Connecteurs</span></button>
     <button class="btn" id="btnModele">＋<span class="txt"> Créer un modèle</span></button>
   </div>
   <div id="msg"></div>
@@ -3397,10 +3404,10 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fermerMenuAc
 $("#choixAct").onchange = e => { stopRun(); selPort = null; chargerActivite(+e.target.value); };
 $("#btnTous").onclick = testerTous;
 $("#btnVitesse").onclick = () => { ACC = ACC === 1 ? 2 : ACC === 2 ? 4 : 1; majVitesse(); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("button"); if (b) b.blur(); });
 $("#btnPas").onclick = () => { PAS = !PAS; majPas(); if (!PAS) etapeSuivante(); };
 function majConn(){
   $("#btnConn").classList.toggle("actif", CONNECTEURS);
-  $("#btnConn").querySelector(".txt").textContent = CONNECTEURS ? " Connecteurs : oui" : " Connecteurs : non";
   try { localStorage.setItem("logimaths-connecteurs", CONNECTEURS ? "1" : "0"); } catch(e){}
 }
 majConn();
