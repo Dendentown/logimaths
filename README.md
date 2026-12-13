@@ -155,6 +155,8 @@ Les flèches « Non » montent (ou descendent) d'abord, puis entrent dans le blo
 - Les élèves n'ont que l'activité choisie par le professeur ; quand il change d'activité, tout le monde suit et tous les droits sont refermés.
 - Relais : Firebase (même base que Rob et La Ruée vers l'Or), dans `games/<CODE>` ; une séance est effacée au bout de 24 h. Bibliothèques dans `lib/`. Mot de passe du professeur : empreinte `EMPREINTE` dans le module `Classe`.
 
+- 🔗 Connecteurs logiques : oui / non (panneau du professeur) : affiche ou cache « Donc » et « D'après » pendant les vérifications, pour toute la séance (élèves et professeur). Le choix est gardé quand on change d'activité ou qu'on referme tout.
+
 ## Comment jouer
 - **🗑 Tout effacer** (en bas à gauche de la zone de dessin) : efface tout son logigramme de l'activité ; il faut cliquer deux fois pour confirmer.
 - Bouton **👣 Pas à pas** (pour le professeur) : pendant une vérification, chaque étape (bloc qui s'allume, ligne de calcul, clignotement, bulle, Oui/Non) attend un appui pour avancer : **barre Espace**, **flèche →** ou le bouton **▶** ; on peut **reculer** d'une étape avec la **flèche ←** ou le bouton **◀**. Les deux boutons ronds, semi-transparents, sont en bas à gauche et à droite de la zone de dessin (faciles à toucher avec les doigts sur téléphone) et n'apparaissent qu'en mode pas à pas. Les clignotements continuent tant qu'on n'a pas avancé. « Tout tester » n'est jamais pas à pas.

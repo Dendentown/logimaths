@@ -2032,6 +2032,8 @@ function avecDonc(t, etat){
   return `<span class="donc${etat === "new" ? " apparait" : ""}">Donc</span>${u}`;
 }
 // les actions sans calcul (une proposition : « AB² + AC² = BC² ») reçoivent « Donc » quand la machine passe dessus
+// en séance, le professeur peut cacher les connecteurs logiques (« Donc », « D'après »)
+const connecteursActifs = () => typeof Classe === "undefined" || !Classe.connecteurs || Classe.connecteurs();
 const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
 function texteBloc(b){
   if (b.type === "start"){
@@ -2628,7 +2630,7 @@ async function executer(i, vitesse, token){
     dejaVu.add(etat);
     if (cur.type === "out"){
       const verdict0 = act.valide ? act.valide(n, v, cur.key) : cur.key === act.attendu(n);
-      if (verdict0 === true || verdict0 === "etape"){
+      if ((verdict0 === true || verdict0 === "etape") && connecteursActifs()){
         // réponse juste : « Donc » apparaît d'abord, puis les calculs, puis la couleur
         cur.donc = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.2)); if (token !== runToken) return null;
         cur.donc = true; majEtats();
@@ -2803,13 +2805,13 @@ async function executer(i, vitesse, token){
     if (cur.type === "cond"){ await pause(delai(cur) / 2); if (token !== runToken) return null; }
     else {
       const a0 = cur.type === "act" ? act.actions.find(a => a.key === cur.key) : null;
-      if (a0 && a0.dapres){
+      if (a0 && a0.dapres && connecteursActifs()){
         // sur la flèche : « D'après » apparaît, puis « le théorème de Pythagore » clignote
         cur.dapres = "new"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
         cur.dapres = true; majEtats();
       }
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
-      if (estDeduction(a0)){
+      if (estDeduction(a0) && connecteursActifs()){
         // proposition déduite : « Donc » apparaît dans le bloc et y reste
         cur.donc = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.2)); if (token !== runToken) return null;
         cur.donc = true; majEtats();
@@ -2999,7 +3001,7 @@ const Classe = (() => {
     if (role !== "prof") return;
     if (vue) quitterVue();
     if (droits.act === act.id) return;
-    ref.child("droits").set({ ...RIEN, act: act.id });
+    ref.child("droits").set({ ...RIEN, act: act.id, sansConnecteurs: !!droits.sansConnecteurs });   // le choix des connecteurs est gardé
     ref.child("perso").remove();
   }
   function voirEleve(id, maj){
@@ -3077,6 +3079,7 @@ const Classe = (() => {
         <button class="btn mini" id="tabToutesVer" title="Autoriser la vérification de tous les cas">▶ Toutes les vérifs</button>
         <button class="btn mini" id="tabFermer" title="Tout cacher et tout refermer">🔒 Tout refermer</button>
       </div>
+      <div class="rangee">${bascule(!droits.sansConnecteurs, `id="tabConn"`, "🔗", droits.sansConnecteurs ? "Connecteurs logiques : non" : "Connecteurs logiques : oui", "Afficher « Donc » et « D'après » pendant les vérifications (pour tout le monde)")}</div>
       <h3>Élèves (${(k => k + (k > 1 ? " connectés" : " connecté"))(liste.filter(([, e]) => e.enLigne).length)})</h3>
       <div class="eleves">${lignes}</div>
       <div class="rangee fin"><button class="btn mini" id="tabTerminer">Terminer la séance</button></div>`;
@@ -3085,7 +3088,8 @@ const Classe = (() => {
     $("#pQr").onclick = () => { qrGrand = !qrGrand; panneau(); };
     $("#tabTousVis").onclick = () => { const m = {}; for (let i = 0; i < n; i++) m[`visibles/${i}`] = true; ecrireDroits(m); };
     $("#tabToutesVer").onclick = () => { const m = {}; for (let i = 0; i < n; i++){ m[`visibles/${i}`] = true; m[`verifs/${i}`] = true; } ecrireDroits(m); };
-    $("#tabFermer").onclick = () => { ref.child("droits").set({ ...RIEN, act: act.id }); ref.child("perso").remove(); };
+    $("#tabFermer").onclick = () => { ref.child("droits").set({ ...RIEN, act: act.id, sansConnecteurs: !!droits.sansConnecteurs }); ref.child("perso").remove(); };
+    $("#tabConn").onclick = () => ecrireDroits({ sansConnecteurs: !droits.sansConnecteurs });
     $("#tabTerminer").onclick = terminer;
   }
   let qrGrand = false;
@@ -3223,6 +3227,7 @@ const Classe = (() => {
   }
 
   return {
+    connecteurs: () => !(role && droits.sansConnecteurs),
     demarrer, rafraichir: () => tableau(), envoyerLogi, envoyerResultat, activiteChangee, appliquerEleve,
     get eleve(){ return role === "eleve"; }, get prof(){ return role === "prof"; },
     get lecture(){ return !!reserve; },
