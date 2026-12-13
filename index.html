@@ -1078,6 +1078,43 @@ const ACTIVITES = [
     nombres: [[3, 4, 5], [6, 10, 8], [4, 5, 6], [5, 3, 4], [5, 6, 7.8], [5, 13, 12], [8.5, 4, 7.5], [9, 6, 7], [5, 8, 6]]
   },
   {
+    id: "pythagore-reciproque-bc",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-calculs", titre: "Réciproque de Pythagore (encore plus simplifiée)",
+    consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont [BC] est le plus grand côté, est rectangle, en calculant les carrés de ses côtés.",
+    entree: "Triangle ABC :",
+    largeurDepart: 420, hauteurDepart: 132,
+    // chaque valeur est un triangle [AB, AC, BC] où [BC] est toujours le plus grand côté : un seul cas
+    affiche: t => figureCotes(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t, calc: [] }),
+    suiviTests: true,
+    conditions: [
+      { key: "egalA", texte: "Est-ce que BC² = AB² + AC²\u00a0?", test: e => egalite(e.t[2], e.t[0], e.t[1]), lie: ["cBC", "sABAC"], valeurs: e => egaliteValeurs(e.t[2], e.t[0], e.t[1]) }
+    ],
+    actions: [
+      { key: "cBC", texte: "On calcule BC²", f: e => calcule(e, "cBC"), detail: t => detailCarre("BC", t[2]) },
+      { key: "sABAC", texte: "On calcule AB² + AC²", f: e => calcule(e, "sABAC"), detail: t => detailSomme("AB", t[0], "AC", t[1]) }
+    ],
+    sorties: [
+      { key: "rectA", texte: "ABC est rectangle en A" },
+      { key: "nonrect", texte: "ABC n'est pas rectangle" }
+    ],
+    attendu: t => attenduCotes(t),
+    // orange si l'égalité est testée sans avoir calculé BC² et AB² + AC² avant
+    valide: (t, e, fin) => {
+      if (fin !== attenduCotes(t)) return false;
+      const test = (e.tests || []).find(x => x.key === "egalA");
+      return test && ["cBC", "sABAC"].every(k => test.calc.includes(k)) ? true : "etape";
+    },
+    bilan: t => {
+      const g = fr(r2(t[2] ** 2)), ss = fr(r2(t[0] ** 2 + t[1] ** 2));
+      return attenduCotes(t) === "nonrect"
+        ? `BC² = ${g} et AB² + AC² = ${ss} : BC² ≠ AB² + AC², donc d'après la contraposée du théorème de Pythagore, ABC n'est pas rectangle.`
+        : `BC² = ${g} et AB² + AC² = ${ss} : BC² = AB² + AC², donc d'après la réciproque du théorème de Pythagore, ABC est rectangle en A.`;
+    },
+    nombres: [[3, 4, 5], [4, 5, 6], [6, 8, 10], [2, 3, 4], [5, 12, 13], [6, 7, 9], [8, 15, 17], [5, 5, 7], [9, 12, 15]]
+  },
+  {
     id: "pythagore-rc",
     theme: "Géométrie", cachee: true, titre: "Réciproque et contraposée de Pythagore 1",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les longueurs des côtés, est rectangle.",
@@ -1431,6 +1468,8 @@ const SOLUTIONS = {
   "triangle-constructible-ab": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"sACBC"},{id:11,type:"cond",x:300,y:340,key:"iAB"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },
   "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
+  "pythagore-reciproque-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:11,type:"act",x:310,y:200,key:"cBC"},{id:12,type:"act",x:310,y:340,key:"sABAC"},{id:13,type:"cond",x:300,y:490,key:"egalA"},{id:14,type:"out",x:300,y:760,key:"rectA"},{id:99,type:"out",x:640,y:700,key:"nonrect"}],
+    links: [{from:1,port:"next",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99}] },
   "pythagore-calculs": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:14,type:"out",x:300,y:1030,key:"rectA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rectB"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:34,type:"out",x:1220,y:1030,key:"rectC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:14},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:34},{from:33,port:"non",to:99}] },
   "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },

@@ -106,6 +106,10 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 - ⭐ Version simplifiée : [AB] est toujours le plus grand côté et tous les triangles ont le même dessin : un seul cas. « On calcule AC + BC », « Est-ce que AC + BC ≥ AB ? », Fin « Le triangle ABC est constructible » / « n'est pas constructible ».
 
+### Réciproque de Pythagore (⭐⭐ encore plus simplifiée)
+- Troisième appui sur ⭐ dans « Réciproque de Pythagore » (normale → ⭐ côtés a, b, c → ⭐⭐ → normale).
+- Triangle ABC dont [BC] est toujours le plus grand côté : un seul cas. « On calcule BC² », « On calcule AB² + AC² », « Est-ce que BC² = AB² + AC² ? », Fin « ABC est rectangle en A » ou « ABC n'est pas rectangle ». Orange si l'égalité est testée sans les deux calculs avant.
+
 ### Réciproque et contraposée de Pythagore 1 (cachée : plus proposée dans le menu, gardée dans le fichier)
 - On connaît les longueurs des côtés du triangle ABC (figures cotées).
 - Conditions : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² »
