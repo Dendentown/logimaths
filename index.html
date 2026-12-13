@@ -71,6 +71,14 @@ svg path.arcang.clignote{stroke-width:4 !important}
 svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-width:6;stroke:var(--or);filter:drop-shadow(0 0 4px var(--orH))}
 /* segment de la question qui clignote : il reste à sa place dans la phrase, sans soulignement */
 .segflash{animation:segBlink var(--dflash) ease-in-out}
+/* « Donc » dans un bloc (action sans calcul, Fin juste) ; « D'après … » sur la flèche avant un bloc */
+.donc{display:inline-block;font-style:italic;font-weight:800;color:var(--accent);margin-right:.28em}
+.block.lit .donc{color:#8a5d00}
+.block.out.ok .donc,.block.out.etape .donc{color:inherit}
+.apparait{animation:apparait .7s ease-out}
+@keyframes apparait{0%{opacity:0;transform:scale(1.7)}60%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
+.bulle-fleche{position:absolute;transform:translate(calc(-100% - 14px),-50%);background:#101a36;border:2px solid #3fc1a5;border-radius:10px;padding:5px 11px;white-space:nowrap;z-index:7;font-weight:700;color:var(--txt);pointer-events:none;font-size:15px}
+.bulle-fleche .dap{display:inline-block;font-style:italic;color:var(--accent);margin-right:.25em}
 @keyframes segBlink{0%,33%,66%,100%{color:#b8860b}16%,50%,83%{color:inherit}}
 svg text.mesure.clignote{fill:var(--or);font-weight:800;animation:clignoteAngle var(--dflash) ease-in-out;filter:drop-shadow(0 0 3px var(--orH))}
 svg .arcsommet{visibility:hidden}
@@ -1155,10 +1163,10 @@ const ACTIVITES = [
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
-      { key: "eqA", texte: "c² + b² = a²", f: e => ({ ...e, eq: "a" }), detail: () => ["D'après le théorème de Pythagore"] },
-      { key: "eqC", texte: "a² + b² = c²", f: e => ({ ...e, eq: "c" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqA", texte: "c² + b² = a²", f: e => ({ ...e, eq: "a" }), dapres: "le théorème de Pythagore" },
+      { key: "eqC", texte: "a² + b² = c²", f: e => ({ ...e, eq: "c" }), dapres: "le théorème de Pythagore" },
       { key: "isole", texte: "a² = c² − b²", f: e => ({ ...e, isoleC: e.eq === "c" }) },
-      { key: "eqB", texte: "a² + c² = b²", f: e => ({ ...e, eq: "b" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqB", texte: "a² + c² = b²", f: e => ({ ...e, eq: "b" }), dapres: "le théorème de Pythagore" },
       { key: "isoleB", texte: "a² = b² − c²", f: e => ({ ...e, isoleB: e.eq === "b" }) }
     ],
     sorties: [
@@ -1216,7 +1224,7 @@ const ACTIVITES = [
       { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => e.t.hyp === "BC", sommet: "A" }
     ],
     actions: [
-      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
       { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" }) }
     ],
     sorties: [
@@ -1253,10 +1261,10 @@ const ACTIVITES = [
     ],
     // les actions écrivent les étapes du calcul ; la machine vérifie qu'elles sont faites dans le bon ordre
     actions: [
-      { key: "eqAB", texte: "AC² + BC² = AB²", f: e => ({ ...e, eq: "AB" }), detail: () => ["D'après le théorème de Pythagore"] },
-      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqAB", texte: "AC² + BC² = AB²", f: e => ({ ...e, eq: "AB" }), dapres: "le théorème de Pythagore" },
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
       { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" }) },
-      { key: "eqAC", texte: "AB² + BC² = AC²", f: e => ({ ...e, eq: "AC" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "eqAC", texte: "AB² + BC² = AC²", f: e => ({ ...e, eq: "AC" }), dapres: "le théorème de Pythagore" },
       { key: "isoAC", texte: "AB² = AC² − BC²", f: e => ({ ...e, isoleAC: e.eq === "AC" }) }
     ],
     sorties: [
@@ -1833,7 +1841,7 @@ function etatInitial(){
   blocks = []; links = []; nextId = 1;
 }
 // états de la vérification en cours (lumières, bulles, clignotements) : jamais enregistrés
-const TRANSITOIRES = ["lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
+const TRANSITOIRES = ["donc", "dapres", "lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
 function sauver(){
   if (typeof Classe !== "undefined" && Classe.lecture) return;   // on regarde un autre logigramme : rien à enregistrer
   if (typeof Classe !== "undefined") Classe.envoyerLogi();
@@ -2018,6 +2026,13 @@ function itemPalette(type, key, texte){
 }
 
 /* ===================== Rendu ===================== */
+// « Donc » devant la proposition (« Le triangle… » devient « Donc le triangle… ») ; il apparaît en grossissant
+function avecDonc(t, etat){
+  const u = /^[A-ZÀ-Ý][a-zà-ÿ'’]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+  return `<span class="donc${etat === "new" ? " apparait" : ""}">Donc</span>${u}`;
+}
+// les actions sans calcul (une proposition : « AB² + AC² = BC² ») reçoivent « Donc » quand la machine passe dessus
+const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
 function texteBloc(b){
   if (b.type === "start"){
     const i = b.val ?? nCourant;
@@ -2043,7 +2058,8 @@ function texteBloc(b){
     return b.motFlash ? `<span>${t.replace(b.motFlash, `<span class="segflash">${b.motFlash}</span>`)}</span>` : t;
   }
   if (b.type === "act"){
-    const t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
+    let t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
+    if (b.donc) t = avecDonc(t, b.donc);
     if (!b.bulle) return `<span>${t}</span>`;
     // bulle à droite du bloc : les lignes du calcul, alignées sur le signe égal
     const lignes = b.bulle.map((l, k) => {
@@ -2054,7 +2070,8 @@ function texteBloc(b){
     }).join("");
     return `<span>${t}</span><div class="bulle"><div class="egal">${lignes}</div></div>`;
   }
-  const t = act.sorties.find(s => s.key === b.key)?.texte ?? "?";
+  let t = act.sorties.find(s => s.key === b.key)?.texte ?? "?";
+  if (b.donc) t = avecDonc(t, b.donc);
   // lignes de calcul ajoutées quand la machine arrive sur ce bloc de Fin
   if (!b.extra) return `<span>${t}</span>`;
   // les lignes « a = … » sont alignées sur le signe égal (grille à 3 colonnes)
@@ -2158,6 +2175,7 @@ function cheminFleche(x1, y1, dir, x2, y2, a, t){
 }
 function dessinerLiens(){
   linksG.innerHTML = "";
+  ws.querySelectorAll(".bulle-fleche").forEach(x => x.remove());
   links.forEach((l, i) => {
     const a = blocks.find(b => b.id === l.from), t = blocks.find(b => b.id === l.to);
     if (!a || !t) return;
@@ -2172,6 +2190,16 @@ function dessinerLiens(){
     vis.setAttribute("d", dpath); vis.setAttribute("class", "vis" + (l.lit ? " lit" : ""));
     vis.setAttribute("marker-end", l.lit ? "url(#flLit)" : "url(#fl)");
     linksG.appendChild(hit); linksG.appendChild(vis);
+    if (t.dapres && l.lit){
+      const ac = act.actions && act.actions.find(x => x.key === t.key);
+      if (ac && ac.dapres){
+        const L = vis.getTotalLength(), q = vis.getPointAtLength(L / 2), d = document.createElement("div");
+        d.className = "bulle-fleche"; d.style.left = q.x + "px"; d.style.top = q.y + "px";
+        const neuf = t.dapres === "new";
+        d.innerHTML = `<span class="dap${neuf ? " apparait" : ""}">D'après</span><span class="${neuf ? "unite clignote" : ""}">${ac.dapres}</span>`;
+        ws.appendChild(d);
+      }
+    }
   });
 }
 
@@ -2574,7 +2602,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; delete b.motFlash; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; delete b.motFlash; delete b.donc; delete b.dapres; });
   links.forEach(l => delete l.lit);
 }
 
@@ -2599,6 +2627,12 @@ async function executer(i, vitesse, token){
     if (dejaVu.has(etat)){ cur.stuck = true; majEtats(); return "boucle"; }
     dejaVu.add(etat);
     if (cur.type === "out"){
+      const verdict0 = act.valide ? act.valide(n, v, cur.key) : cur.key === act.attendu(n);
+      if (verdict0 === true || verdict0 === "etape"){
+        // réponse juste : « Donc » apparaît d'abord, puis les calculs, puis la couleur
+        cur.donc = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.2)); if (token !== runToken) return null;
+        cur.donc = true; majEtats();
+      }
       if (act.detailFin){
         const d = act.detailFin(n, cur.key);
         if (d){
@@ -2767,7 +2801,20 @@ async function executer(i, vitesse, token){
       }
     }
     if (cur.type === "cond"){ await pause(delai(cur) / 2); if (token !== runToken) return null; }
-    else { cur.lit = true; majEtats(); await attendre(delai(cur)); }
+    else {
+      const a0 = cur.type === "act" ? act.actions.find(a => a.key === cur.key) : null;
+      if (a0 && a0.dapres){
+        // sur la flèche : « D'après » apparaît, puis « le théorème de Pythagore » clignote
+        cur.dapres = "new"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+        cur.dapres = true; majEtats();
+      }
+      cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
+      if (estDeduction(a0)){
+        // proposition déduite : « Donc » apparaît dans le bloc et y reste
+        cur.donc = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.2)); if (token !== runToken) return null;
+        cur.donc = true; majEtats();
+      }
+    }
     if (++pas > 300) return "boucle";
   }
 }

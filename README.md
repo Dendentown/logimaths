@@ -54,7 +54,7 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Théorème de Pythagore (⭐⭐ encore plus simplifiée)
 - Troisième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ version simplifiée → ⭐⭐ encore plus simplifiée → normale).
-- Triangle ABC ; s'il est rectangle, l'hypoténuse est toujours [BC] : un seul cas. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (bulle « D'après le théorème de Pythagore »), « AB² = BC² − AC² », Fin « AB = √(BC² − AC²) » ou « On ne peut pas utiliser le théorème de Pythagore ».
+- Triangle ABC ; s'il est rectangle, l'hypoténuse est toujours [BC] : un seul cas. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), « AB² = BC² − AC² », Fin « AB = √(BC² − AC²) » ou « On ne peut pas utiliser le théorème de Pythagore ».
 
 ### Théorème de Pythagore 2 (cachée : c'est la ⭐ version simplifiée de Théorème de Pythagore)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`
@@ -124,6 +124,11 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - ⭐ Version simplifiée : le même logigramme avec les côtés nommés a, b et c (pas de noms de sommets ; « a=5 » écrit sur la figure). Conditions « Est-ce que le côté a est le plus grand côté ? »…, « Est-ce que a² = b² + c² ? »… ; actions « On calcule a² », « On calcule b² + c² »… ; Fin « Le triangle est rectangle », « Le triangle n'est pas rectangle », « C'est absurde ».
 
 Sur les figures d'angles, les points sont marqués par une petite croix, avec leur nom juste à côté ; les sommets (O, X, Y) ne sont pas marqués.
+
+## « Donc » et « D'après »
+- Une action sans calcul (une proposition comme « AB² + AC² = BC² » ou « AB² = BC² − AC² ») : quand la machine passe dessus, « Donc » apparaît dans le bloc, devant la proposition, et y reste jusqu'à la fin de la vérification. Pas de « Donc » pour « On calcule… » ni pour « k prend la valeur… ».
+- Une Fin : si la réponse est juste (ou juste mais incomplète), « Donc » apparaît d'abord (« Donc le triangle ABC est constructible »), puis les calculs de la Fin, puis la couleur.
+- Les égalités de Pythagore : avant que le bloc s'allume, une bulle apparaît sur la flèche qui y mène : « D'après » apparaît, puis seul « le théorème de Pythagore » clignote.
 
 ## Conditions avec les valeurs
 Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).
