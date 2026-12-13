@@ -87,12 +87,20 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Orange si on conclut sans avoir vérifié que les droites sont parallèles
 - ⭐ Version simplifiée : l'ancienne figure avec les droites (d) et (d') et les angles x et y (« (d) // (d') » écrit si elles sont parallèles, rien sinon) ; « Est-ce que les droites (d) et (d') sont parallèles ? », « Est-ce que x et y sont correspondants ? »…, Fin « x = y », « On ne peut pas calculer x ».
 
+### Supplémentaires ou non ? / Complémentaires ou non ?
+- Entrée : deux angles adjacents AÔB et BÔC, les deux mesures écrites (arcs blancs). Figures à main levée : l'angle AÔC dessiné n'est pas la somme (certaines figures paraissent alignées ou droites sans l'être).
+- Action : « On calcule AÔB + BÔC » (la ligne « AÔB + BÔC = 35° + 145° » apparaît, puis chaque angle clignote avec sa mesure, dans la bulle et sur la figure, puis « = 180° »).
+- Condition : « Est-ce que AÔB + BÔC = 180° ? » (ou 90°) ; la bulle montre « 180° = 180° » ou « 170° ≠ 180° » (la somme calculée clignote dans la bulle du calcul), puis « AÔB + BÔC = 180° » / « ≠ ».
+- Fin : « AÔB et BÔC sont supplémentaires » / « ne sont pas supplémentaires » (ou complémentaires). Orange si la question est posée sans avoir calculé la somme avant.
+
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
 - Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : d'abord « 9 < 10 » — « ≥ » si c'est vrai, « < » sinon —, puis le 9 clignote avec le résultat du calcul, puis le 10 clignote avec la longueur sur la figure, puis la conclusion « AC + BC < AB »)
 - Actions : « On calcule AC + BC », « On calcule AB + BC », « On calcule AB + AC »
 - Fin : « Le triangle ABC est constructible », « Le triangle ABC n'est pas constructible » (un triangle aplati, avec l'égalité, est constructible), et « C'est absurde » pour la branche où aucun côté ne serait le plus grand
 - Orange si la bonne Fin est atteinte sans avoir testé l'inégalité du plus grand côté, ou sans avoir calculé la somme avant
+
+- ⭐ Version simplifiée : [AB] est toujours le plus grand côté et tous les triangles ont le même dessin : un seul cas. « On calcule AC + BC », « Est-ce que AC + BC ≥ AB ? », Fin « Le triangle ABC est constructible » / « n'est pas constructible ».
 
 ### Réciproque et contraposée de Pythagore 1 (cachée : plus proposée dans le menu, gardée dans le fichier)
 - On connaît les longueurs des côtés du triangle ABC (figures cotées).
