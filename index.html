@@ -1166,6 +1166,38 @@ const ACTIVITES = [
               { b: 15, c: 9, hyp: "b" }, { b: 10, c: 6, hyp: "b" }, { b: 6, c: 8, hyp: "a" }, { b: 5, c: 7, hyp: null, aDessin: 6.2 }]
   },
   {
+    id: "pythagore-bc",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-segments", titre: "Théorème de Pythagore (encore plus simplifiée)",
+    consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC. Si le triangle est rectangle, son hypoténuse est toujours [BC].",
+    entree: "Le triangle :",
+    largeurDepart: 420, hauteurDepart: 146,
+    // un seul cas : rectangle en A (hypoténuse [BC]) ou pas rectangle du tout
+    affiche: t => figureSegments(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    conditions: [
+      { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => e.t.hyp === "BC", sommet: "A" }
+    ],
+    actions: [
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), detail: () => ["D'après le théorème de Pythagore"] },
+      { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" }) }
+    ],
+    sorties: [
+      { key: "fBC", texte: "AB = " + rac("BC² − AC²") },
+      { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
+    ],
+    attendu: t => t.hyp === "BC" ? "fBC" : "nc",
+    valide: (t, e, fin) => {
+      if (fin !== (t.hyp === "BC" ? "fBC" : "nc")) return false;
+      if (fin === "fBC" && !(e.eq === "BC" && e.isoleBC)) return "etape";
+      return true;
+    },
+    detailFin: (t, fin) => ACTIVITES.find(a => a.id === "pythagore-segments").detailFin(t, fin),
+    bilan: (t, e) => ACTIVITES.find(a => a.id === "pythagore-segments").bilan(t, e),
+    nombres: [{ AC: 6, BC: 10, hyp: "BC" }, { AC: 5, BC: 13, hyp: "BC" }, { AC: 4, BC: 6, hyp: null, ABdessin: 5 }, { AC: 8, BC: 17, hyp: "BC" },
+              { AC: 3, BC: 5, hyp: "BC" }, { AC: 5, BC: 7, hyp: null, ABdessin: 6.2 }, { AC: 9, BC: 15, hyp: "BC" }, { AC: 12, BC: 13, hyp: "BC" }]
+  },
+  {
     id: "pythagore-segments",
     theme: "Géométrie", titre: "Théorème de Pythagore",
     consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC.",
@@ -1403,6 +1435,8 @@ const SOLUTIONS = {
   "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
+  "pythagore-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
   "pythagore-direct": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rectA"},{id:5,type:"out",x:300,y:500,key:"egal"},{id:3,type:"cond",x:760,y:200,key:"rectB"},{id:6,type:"out",x:760,y:500,key:"egalB"},{id:4,type:"cond",x:1220,y:200,key:"rectC"},{id:7,type:"out",x:1220,y:500,key:"egalC"},{id:8,type:"out",x:1420,y:680,key:"nc"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "solution": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"act",x:420,y:200,key:"cG"},{id:3,type:"act",x:420,y:340,key:"cD"},{id:4,type:"cond",x:410,y:490,key:"egal"},{id:5,type:"out",x:280,y:770,key:"oui"},{id:6,type:"out",x:660,y:770,key:"non"}], links: [{from:1,port:"next",to:2},{from:2,port:"next",to:3},{from:3,port:"next",to:4},{from:4,port:"oui",to:5},{from:4,port:"non",to:6}] }
@@ -3158,15 +3192,19 @@ THEMES.forEach(th => {
   $("#choixAct").appendChild(g);
 });
 // version simplifiée : l'activité « parente » et sa version simplifiée (champ versionDe)
+// versions d'une activité : l'activité du menu, puis ses versions simplifiées (dans l'ordre du fichier) ; le bouton ⭐ passe à la suivante
+const versionsDe = a => { const base = a.versionDe ? ACTIVITES.find(b => b.id === a.versionDe) : a; return [base, ...ACTIVITES.filter(b => b.versionDe === base.id)]; };
 const versionSimple = a => ACTIVITES.find(b => b.versionDe === a.id);
 function majBoutonSimple(){
-  const bt = $("#btnSimple"), autre = act.versionDe ? ACTIVITES.find(b => b.id === act.versionDe) : versionSimple(act);
-  bt.classList.toggle("visible", !!autre); bt.classList.toggle("actif", !!act.versionDe);
+  const bt = $("#btnSimple"), vs = versionsDe(act), niv = vs.indexOf(act);
+  bt.classList.toggle("visible", vs.length > 1); bt.classList.toggle("actif", niv > 0);
+  bt.innerHTML = "⭐".repeat(Math.max(1, niv)) + `<span class="txt"> ${niv >= 2 ? "Encore plus simplifiée" : "Version simplifiée"}</span>`;
+  const suiv = vs[(niv + 1) % vs.length];
+  bt.title = suiv === vs[0] ? "Revenir à la version normale" : niv === 0 ? "Passer à la version simplifiée" : "Passer à une version encore plus simplifiée";
 }
 $("#btnSimple").onclick = () => {
-  const autre = act.versionDe ? ACTIVITES.find(b => b.id === act.versionDe) : versionSimple(act);
-  if (!autre) return;
-  const i = ACTIVITES.indexOf(autre); $("#choixAct").value = i; chargerActivite(i);
+  const vs = versionsDe(act); if (vs.length < 2) return;
+  const autre = vs[(vs.indexOf(act) + 1) % vs.length], i = ACTIVITES.indexOf(autre); $("#choixAct").value = i; chargerActivite(i);
 };
 function majBoutonAct(){
   majBoutonSimple();
