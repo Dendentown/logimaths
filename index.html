@@ -82,7 +82,9 @@ svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-widt
 /* apparition douce puis clignotement doux (« le théorème de Pythagore », l'égalité après « Donc ») */
 .clignoteDoux{display:inline-block;color:var(--or);animation:apparait 1s ease-out both,pulseDoux var(--dflash) ease-in-out 1s}
 .segDoux{animation:apparait 1s ease-out both,segBlink var(--dflash) ease-in-out 1s}
-@keyframes pulseDoux{0%,50%,100%{opacity:1}25%,75%{opacity:.45}}   /* garde sa place, pour que le texte ne bouge pas quand il apparaît */
+@keyframes pulseDoux{0%,50%,100%{opacity:1}25%,75%{opacity:.45}}
+/* pendant un clignotement, le terme bleu (AB, BC) clignote en doré comme le reste, puis redevient bleu */
+.segDoux .rouge,.segflash .rouge,.clignote .rouge,.clignoteDoux .rouge{color:inherit}   /* garde sa place, pour que le texte ne bouge pas quand il apparaît */
 .bulle-fleche{position:absolute;transform:translate(calc(-100% - 14px),-50%);background:#101a36;border:2px solid #3fc1a5;border-radius:10px;padding:5px 11px;white-space:nowrap;z-index:7;font-weight:700;color:var(--txt);pointer-events:none;font-size:15px}
 .bulle-fleche .dap{display:inline-block;margin-right:.25em}
 @keyframes segBlink{0%,33%,66%,100%{color:#b8860b}16%,50%,83%{color:inherit}}
@@ -2758,9 +2760,9 @@ async function executer(i, vitesse, token){
     if (cur.type === "out"){
       const verdict0 = act.valide ? act.valide(n, v, cur.key) : cur.key === act.attendu(n);
       if ((verdict0 === true || verdict0 === "etape") && connecteursActifs()){
-        // réponse juste : la Fin clignote, puis « Donc » apparaît, puis les calculs, puis la couleur
-        cur.donc = "flash"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
-        cur.donc = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
+        // réponse juste : « Donc » apparaît, puis la conclusion apparaît en clignotant, puis les calculs, puis la couleur
+        cur.donc = "d1"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
+        cur.donc = "d2"; majEtats(); await attendre(Math.max(2600 * vitesse / VITESSE, vitesse * 2.6)); if (token !== runToken) return null;
         cur.donc = true; majEtats();
       }
       if (act.detailFin){
