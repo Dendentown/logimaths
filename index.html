@@ -1211,13 +1211,11 @@ const ACTIVITES = [
     ],
     actions: [
       // la deuxième ligne apparaît avec la mesure de l'angle en B, qui clignote avec l'angle sur la figure
-      { key: "somme", texte: `${angle("BAC")} + 2 × ${angle("ABC")} = 180°`, ligneValeurs: true, f: e => ({ ...e, somme: true }) },
-      // le calcul de 2 × AB̂C, juste avant la Fin : deuxième ligne « 2 × AB̂C = 2 × 50° = 100° » (50° clignote avec l'angle en B)
-      { key: "double", texte: `On calcule 2 × ${angle("ABC")}`, ligneValeurs: true, f: e => ({ ...e, double: true }),
-        calcul: t => { const l = x => `2 × ${angle("ABC")} = 2 × ${x} = ${2 * t.B}°`;
-          return { texte: l(`${t.B}°`), flash: [{ texte: l(`<span class="unite clignote">${t.B}°</span>`), cote: "angB" }] }; } }
+      // 2e ligne « BÂC + 2 × 50° = 180° », puis 3e ligne avec 2 × 50° calculé : « BÂC + 100° = 180° »
+      { key: "somme", texte: `${angle("BAC")} + 2 × ${angle("ABC")} = 180°`, ligneValeurs: true, hauteur: 112,
+        calculFinal: t => `${angle("BAC")} + ${2 * t.B}° = 180°`, f: e => ({ ...e, somme: true }) }
     ],
-    doubleCalcule: true,   // dans la Fin, 2 × AB̂C est remplacé par sa valeur (100°)
+    doubleCalcule: true,   // dans la Fin, 2 × AB̂C est remplacé par sa valeur (100°), calculée dans le bloc d'avant
     termeRouge: angle("BAC"),
     sorties: [
       // comme le 2e bloc de « Pythagore : calculer une longueur » : on enlève 2 × AB̂C des deux côtés (barré), puis BÂC, puis le calcul
@@ -1226,10 +1224,10 @@ const ACTIVITES = [
       { key: "nc", texte: `On ne peut pas calculer ${angle("BAC")}` }
     ],
     attendu: t => t.iso ? "egal" : "nc",
-    // il manque une étape si on n'a pas vérifié que ABC est isocèle en A, pas écrit BÂC + 2 × AB̂C = 180° ou pas calculé 2 × AB̂C
+    // il manque une étape si on n'a pas vérifié que ABC est isocèle en A, ou pas écrit BÂC + 2 × AB̂C = 180°
     valide: (t, e, fin) => {
       if (fin !== (t.iso ? "egal" : "nc")) return false;
-      return fin === "egal" && !((e.tests || []).some(x => x.key === "iso") && e.somme && e.double) ? "etape" : true;
+      return fin === "egal" && !((e.tests || []).some(x => x.key === "iso") && e.somme) ? "etape" : true;
     },
     nombres: [{ B: 50, iso: true, dx: 0 }, { B: 40, iso: false, dx: 0 }, { B: 70, iso: true, dx: 8 }, { B: 65, iso: true, dx: -6 },
               { B: 55, iso: false, dx: 24 }, { B: 35, iso: true, dx: 4 }, { B: 75, iso: false, dx: -3 }, { B: 45, iso: true, dx: -10 }]
@@ -1910,8 +1908,8 @@ const SOLUTIONS = {
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:20},{from:10,port:"non",to:21}] },
   "triangle-isocele-v2": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"egaux"},{id:11,type:"act",x:310,y:450,key:"iso"},{id:20,type:"out",x:300,y:600,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:20},{from:10,port:"non",to:21}] },
-  "triangle-isocele-v3": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"iso"},{id:11,type:"act",x:310,y:450,key:"somme"},{id:12,type:"act",x:310,y:590,key:"double"},{id:20,type:"out",x:300,y:740,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
-    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:20},{from:10,port:"non",to:21}] },
+  "triangle-isocele-v3": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"iso"},{id:11,type:"act",x:310,y:450,key:"somme"},{id:20,type:"out",x:300,y:620,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:20},{from:10,port:"non",to:21}] },
   "angles-correspondants": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:450,key:"corr"},{id:20,type:"out",x:300,y:700,key:"egal"},{id:21,type:"out",x:760,y:640,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"oui",to:20},{from:10,port:"non",to:21},{from:11,port:"non",to:21}] },
   "angles-paralleles-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
@@ -3282,8 +3280,8 @@ async function executer(i, vitesse, token){
           delete start.coteFlash;
         }
         cur[champ] = nu.premier ?? nu.texte; majEtats();
-        if (a.dapres && a.calculFinal){
-          // troisième ligne : le carré cherché calculé (« BC² = 25 »)
+        if ((a.dapres || a.ligneValeurs) && a.calculFinal){
+          // troisième ligne : le carré cherché calculé (« BC² = 25 »), ou 2 × 50° calculé (« BÂC + 100° = 180° »)
           cur.ligne2 = nu.texte + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return false;
           delete cur.ligne2New; majEtats();
         }
@@ -3361,7 +3359,7 @@ async function executer(i, vitesse, token){
       const nv = a.f(v), avant = v;
       if (nv == null){ cur.stuck = true; majEtats(); return "sansvaleur"; }
       v = nv; nbActions++;
-      const nu = act.valeursDansBlocs ? (estDeduction(a) ? numerique(a, n) : a.calcul ? a.calcul(n) : null) : null;
+      const nu = act.valeursDansBlocs && estDeduction(a) ? numerique(a, n) : null;
       if (nu && !(await animerValeurs(cur, a, nu))) return null;
       const det = nu ? null : detailAction(a, n, avant);
       if (det){
