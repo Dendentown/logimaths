@@ -42,7 +42,12 @@ main{flex:1;display:flex;min-height:0}
 .minislot{display:inline-block;width:34px;height:18px;border:2px dashed var(--accent);border-radius:4px;vertical-align:middle}
 .block.act{width:260px;height:66px}
 .block.act .face{background:var(--block);border:3px solid #3fc1a5;border-radius:4px;font-size:17px;font-weight:700;padding:0 10px}
-.block.act .face{flex-direction:column;justify-content:center;line-height:1.25}   /* une ligne de plus possible : l'égalité avec les valeurs */
+.block.act .face{flex-direction:column;justify-content:center;line-height:1.25}
+.egalBloc{display:inline-grid;grid-template-columns:auto auto auto;column-gap:.3em;align-items:baseline}
+.egalBloc > span{white-space:nowrap}
+.egalBloc .g{text-align:right}
+.egalBloc .d{text-align:left}
+.egalBloc .plein{grid-column:1 / -1}   /* une ligne de plus possible : l'égalité avec les valeurs */
 .pal.act{border-color:#3fc1a5;border-radius:4px;font-weight:600}
 .pal.act::before{content:"⚙ ";color:#3fc1a5}
 .var{display:inline-block;margin-left:14px;padding:2px 8px;border-radius:6px;border:2px solid #3fc1a5;font-size:17px;color:#3fc1a5}
@@ -2168,6 +2173,22 @@ function ajusterLigne(face){
   const dispo = face.clientWidth - 20, large = () => Math.max(...lignes.map(x => x.scrollWidth));
   while (large() > dispo && fs > 11){ fs -= 0.5; face.style.fontSize = fs + "px"; }
 }
+// bloc action sur plusieurs lignes (ex. l'égalité puis l'égalité avec les valeurs) : les signes « = » sont alignés
+function egalitesAlignees(b, t){
+  const lignes = t.split("<br>"); if (b.ligne2) lignes.push(b.ligne2);
+  const rangs = lignes.map((l, k) => {
+    let c = "", pre = "";
+    if (k === 0 && b.donc){
+      pre = `<span class="donc${b.donc === "d1" ? " apparait" : ""}">Donc</span>`;
+      c = b.donc === "d1" ? "cache" : b.donc === "d2" ? "segDoux" : b.donc === "flash" ? "segflash" : "";
+    }
+    if (b.ligne2 && k === lignes.length - 1 && b.ligne2New) c = "apparait";
+    const m = /^(.*?) = (.*)$/.exec(l);
+    if (!m) return `<span class="plein"><span class="${c}">${pre}${l}</span></span>`;
+    return `<span class="g">${pre}<span class="${c}">${m[1]}</span></span><span class="${c}">=</span><span class="d"><span class="${c}">${m[2]}</span></span>`;
+  }).join("");
+  return `<span class="egalBloc">${rangs}</span>`;
+}
 function texteBloc(b){
   if (b.type === "start"){
     const i = b.val ?? nCourant;
@@ -2195,6 +2216,7 @@ function texteBloc(b){
   if (b.type === "act"){
     let t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
     if (b.num) t = b.num; else if (b.rouge) t = enRouge(t);
+    if (t.includes("<br>") || b.ligne2) return egalitesAlignees(b, t);
     if (b.donc) t = avecDonc(t, b.donc);
     if (b.ligne2){
       // deuxième ligne : l'égalité réécrite avec les longueurs connues (elle apparaît doucement)
