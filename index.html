@@ -1131,6 +1131,39 @@ const ACTIVITES = [
               { y: 50, tot: 150, yPremier: false, rot: 0 }, { y: 72, tot: 180, yPremier: true, rot: 8 }]
   },
   {
+    id: "angles-correspondants",
+    theme: "Géométrie", titre: "Angles correspondants : calculer un angle",
+    consigne: "Fais un logigramme qui permet de calculer l'angle <b>x</b> à partir de l'angle <b>y</b> quand c'est possible. Ici, x et y sont toujours placés comme des angles correspondants.",
+    entree: "La figure :",
+    largeurDepart: 380, hauteurDepart: 150,
+    // même figure que « Angles et droites parallèles » (version x, y) ; x et y toujours en position d'angles correspondants
+    affiche: t => figureParallelesXY(t),
+    nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    suiviTests: true,
+    conditions: [
+      { key: "par", texte: "Est-ce que les droites (d) et (d') sont parallèles\u00a0?", test: e => !!e.t.par, cote: ["d", "dp"], mot: "(d) et (d')" },
+      { key: "corr", texte: "Est-ce que x et y\u00a0sont\u00a0correspondants\u00a0?", test: e => relationAngles(e.t) === "corr", cote: ["x", "y"], mot: "x et y" }
+    ],
+    actions: [],
+    sorties: [
+      { key: "egal", texte: "x = y" },
+      { key: "nc", texte: "On ne peut pas calculer x" }
+    ],
+    attendu: t => attenduAngles(t),
+    // « x = y » sans avoir vérifié les deux conditions (droites parallèles, angles correspondants) : il manque une étape (orange)
+    valide: (t, e, fin) => {
+      if (fin !== attenduAngles(t)) return false;
+      const testes = (e.tests || []).map(x => x.key);
+      return fin === "egal" && !(testes.includes("par") && testes.includes("corr")) ? "etape" : true;
+    },
+    detailFin: (t, fin) => fin === "egal" ? [`x = ${t.y}°`] : null,
+    // parallèles : 5 figures ; pas parallèles : 3 (dont 2 qui paraissent parallèles)
+    nombres: [{ y: 65, py: "A-UR", px: "B-UR", par: true }, { y: 110, py: "A-UL", px: "B-UL", par: true }, { y: 70, py: "A-DR", px: "B-DR", par: false },
+              { y: 120, py: "B-DL", px: "A-DL", par: true }, { y: 75, py: "A-UR", px: "B-UR", par: false, pente: 0 }, { y: 55, py: "B-UR", px: "A-UR", par: true },
+              { y: 115, py: "A-DL", px: "B-DL", par: false, pente: 0 }, { y: 125, py: "B-DR", px: "A-DR", par: true }]
+  },
+  {
     id: "angles-paralleles",
     theme: "Géométrie", titre: "Angles et droites parallèles",
     consigne: `Fais un logigramme qui permet de savoir si on peut calculer l'angle ${angle("DYF")} (en bleu) à partir de l'angle ${angle("BXE")}, et de le calculer.`,
@@ -1754,7 +1787,7 @@ const MODELES = {
 // angle noté avec un chapeau qui couvre toutes les lettres (ex. ACB)
 function angle(l){ return `<span class="angle">${l}</span>`; }
 // ordre des activités de géométrie dans le menu
-const ORDRE_GEO = ["angles-supp-verif", "angles-supplementaires", "angles-comp-verif", "angles-complementaires", "angles-sommes", "angles-paralleles", "triangle-constructible", "triangle-constructible-fluide", "triangle-angles", "pythagore-segments", "pythagore-bc", "pythagore-calculs"];
+const ORDRE_GEO = ["angles-supp-verif", "angles-supplementaires", "angles-comp-verif", "angles-complementaires", "angles-sommes", "angles-correspondants", "angles-paralleles", "triangle-constructible", "triangle-constructible-fluide", "triangle-angles", "pythagore-segments", "pythagore-bc", "pythagore-calculs"];
 const rangGeo = a => { const r = ORDRE_GEO.indexOf(a.id); return r < 0 ? 99 : r; };
 // logigrammes corrigés (bouton « Résolution »)
 const SOLUTIONS = {
@@ -1769,6 +1802,8 @@ const SOLUTIONS = {
   "angles-supplementaires-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"supp"},{id:12,type:"out",x:300,y:480,key:"f180"},{id:30,type:"out",x:600,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:30}] },
   "angles-adjacents": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"comp"},{id:12,type:"out",x:300,y:480,key:"f90"},{id:20,type:"cond",x:760,y:200,key:"supp"},{id:22,type:"out",x:760,y:480,key:"f180"},{id:30,type:"out",x:1060,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:20},{from:20,port:"oui",to:22},{from:20,port:"non",to:30}] },
   "angles-paralleles": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
+  "angles-correspondants": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:450,key:"corr"},{id:20,type:"out",x:300,y:700,key:"egal"},{id:21,type:"out",x:760,y:640,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"oui",to:20},{from:10,port:"non",to:21},{from:11,port:"non",to:21}] },
   "angles-paralleles-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
   "angles-supp-verif": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"somme"},{id:11,type:"cond",x:300,y:340,key:"s180"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },

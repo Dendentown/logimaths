@@ -89,6 +89,9 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
+### Angles correspondants : calculer un angle
+- Figures avec les droites (d) et (d') et une sécante ; x et y sont toujours en position d'angles correspondants (« (d) // (d') » écrit quand elles sont parallèles ; certaines paraissent parallèles sans l'être). Un seul chemin : « Est-ce que les droites (d) et (d') sont parallèles ? », « Est-ce que x et y sont correspondants ? », Fin « x = y » (puis « x = 65° ») ; sinon « On ne peut pas calculer x ». Orange si on conclut sans avoir vérifié les deux conditions.
+
 ### Angles et droites parallèles
 - Entrée : deux droites (AB) et (CD) coupées par la sécante (EF) en X et Y (les intersections, sommets des angles). A, B, C, D, E et F ne sont jamais sur les intersections. On connaît toujours l'angle BXE (arc blanc avec sa mesure) et on cherche toujours l'angle DYF (arc bleu) ; les points sont placés pour que ces noms correspondent à la figure.
 - Droites parallèles : « (AB) // (CD) » est écrit en bas à droite de la figure ; sinon rien n'est écrit (certaines figures ont des droites qui paraissent parallèles sans que ce soit dit : on ne peut pas calculer).
