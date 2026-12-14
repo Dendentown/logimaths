@@ -1277,7 +1277,7 @@ const ACTIVITES = [
     actions: [
       { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" }
     ],
-    termeRouge: "AB",
+    termeRouge: "BC",
     sorties: [
       { key: "fBC", texte: "BC = " + rac("AB² + AC²") },
       { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
@@ -1291,7 +1291,8 @@ const ACTIVITES = [
     detailFin: (t, fin) => {
       if (fin !== "fBC") return null;
       const sq = t.AB * t.AB + t.AC * t.AC, bc = Math.sqrt(sq);
-      return ["BC = " + rac(`<span class="rouge">${fr(t.AB)}</span>² + ${fr(t.AC)}²`), "BC = " + rac(fr(r2(sq))), Number.isInteger(bc) ? `BC = ${bc}` : `BC ≈ ${fr(r2(bc))}`];
+      const BC = '<span class="rouge">BC</span>';
+      return [BC + " = " + rac(`${fr(t.AB)}² + ${fr(t.AC)}²`), BC + " = " + rac(fr(r2(sq))), Number.isInteger(bc) ? `${BC} = ${bc}` : `${BC} ≈ ${fr(r2(bc))}`];
     },
     bilan: t => {
       if (!t.droit) return "Le triangle ABC n'est pas rectangle : on ne peut pas utiliser le théorème de Pythagore.";
@@ -2137,7 +2138,8 @@ function detailAction(a, n, avant){
   if (!cotes.length) return null;
   // la ligne apparaît, puis chaque longueur connue clignote avec son côté sur la figure (10 avec [BC], puis 6 avec [AC]…)
   // bloc où l'on soustrait des deux côtés (a.moins = côté soustrait) : seuls les « − 6² » des deux membres clignotent
-  if (a.moins && a.moins in connues) return [{ texte: rendre(null), flash: [{ texte: rendre(a.moins, true), cote: a.moins }] }];
+  // (rien ne clignote sur la figure : « − 6² » n'y est pas représenté)
+  if (a.moins && a.moins in connues) return [{ texte: rendre(null), flash: [{ texte: rendre(a.moins, true), cote: null }] }];
   return [{ texte: rendre(null), flash: cotes.map(k => ({ texte: rendre(k), cote: k })) }];
 }
 const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
@@ -2782,7 +2784,7 @@ async function executer(i, vitesse, token){
             await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
             delete cur.bulleNew;
             for (const f of l.flash){
-              cur.bulle[cur.bulle.length - 1] = f.texte; start.coteFlash = f.cote; majEtats();
+              cur.bulle[cur.bulle.length - 1] = f.texte; if (f.cote) start.coteFlash = f.cote; majEtats();
               await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
               delete start.coteFlash;
             }
