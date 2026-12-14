@@ -2151,7 +2151,7 @@ function numerique(a, n){
     // plusieurs lignes : seule la première clignote, les suivantes sont écrites avec les valeurs
     const [l1, ...reste] = a.texte.split("<br>"), suite = reste.map(x => numerique({ ...a, texte: x }, n)?.texte ?? enRouge(x)).join("<br>");
     const p = numerique({ ...a, texte: l1 }, n); if (!p) return null;
-    return { texte: p.texte + "<br>" + suite, flash: p.flash.map(f => ({ texte: f.texte + "<br>" + suite, cote: f.cote })) };
+    return { texte: p.texte + "<br>" + suite, premier: p.texte, suite, flash: p.flash.map(f => ({ texte: f.texte + "<br>" + suite, cote: f.cote })), flash1: p.flash };
   }
   if (a.moins && a.moins in connues) return { texte: rendre(null), flash: [{ texte: rendre(a.moins, true), cote: null }] };
   return { texte: rendre(null), flash: cotes.map(k => ({ texte: rendre(k), cote: k })) };
@@ -2843,12 +2843,17 @@ async function executer(i, vitesse, token){
         // sinon à la place des lettres ; puis chaque longueur connue clignote avec son côté sur la figure
         const champ = a.dapres ? "ligne2" : "num";
         if (a.dapres){ cur.ligne2 = nu.texte; cur.ligne2New = true; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null; delete cur.ligne2New; }
-        for (const f of nu.flash){
+        for (const f of (nu.flash1 || nu.flash)){
           cur[champ] = f.texte; if (f.cote) start.coteFlash = f.cote; majEtats();
           await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
           delete start.coteFlash;
         }
-        cur[champ] = nu.texte; majEtats();
+        cur[champ] = nu.premier ?? nu.texte; majEtats();
+        if (nu.suite){
+          // bloc sur deux lignes : la deuxième égalité apparaît après la première
+          cur.ligne2 = nu.suite; cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+          delete cur.ligne2New; majEtats();
+        }
       }
       const det = nu ? null : detailAction(a, n, avant);
       if (det){
@@ -3013,7 +3018,7 @@ async function executer(i, vitesse, token){
         cur.dapres = true; majEtats();
       }
       if (act.termeRouge) cur.rouge = true;   // le terme (ex. AB) passe en couleur dans ce bloc et y reste
-      if (act.valeursDansBlocs && a0 && estDeduction(a0) && !a0.dapres){ const nu = numerique(a0, n); if (nu) cur.num = nu.texte; }
+      if (act.valeursDansBlocs && a0 && estDeduction(a0) && !a0.dapres){ const nu = numerique(a0, n); if (nu) cur.num = nu.premier ?? nu.texte; }   // plusieurs lignes : d'abord la première
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       // (dans « Pythagore : calculer une longueur », « Donc » seulement devant l'égalité de Pythagore)
       if (estDeduction(a0) && connecteursActifs() && (!act.valeursDansBlocs || a0.dapres)){
