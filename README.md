@@ -52,10 +52,11 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Conditions : « Le triangle ABC est rectangle en A », « Le triangle ABC est rectangle en B », « Le triangle ABC est rectangle en C »
 - Fin : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² », « On ne peut pas conclure avec le théorème de Pythagore »
 
-### Pythagore : calculer une longueur (⭐ version 1, ⭐⭐ version 2)
-- Activité à part (dans le menu après « Théorème de Pythagore ») ; le bouton ⭐ passe de la version 1 à la version 2 et revient.
+### Pythagore : calculer une longueur (⭐ version 1, ⭐⭐ version 2, ⭐⭐⭐ version 3)
+- Activité à part (dans le menu après « Théorème de Pythagore ») ; le bouton ⭐ passe de la version 1 à la version 2, puis à la version 3, et revient.
 - Version 1 : triangle ABC, rectangle en A ou pas rectangle ; on cherche AB (hypoténuse [BC]). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² », puis un seul bloc « AB² + AC² − AC² = BC² − AC² / AB² = BC² − AC² » (plus haut que les autres) : à la vérification, « + 6² » et « − 6² » sont barrés en même temps, chacun par son trait en diagonale, la 2e ligne apparaît, puis une 3e ligne avec le calcul (« AB² = 64 ») ; Fin « AB = √(BC² − AC²) », qui devient « AB = √64 », puis « AB = 8 ». AB en bleu.
 - Version 2 : on cherche l'hypoténuse BC. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (bloc plus haut : à la vérification, « 3² + 4² = BC² » puis « BC² = 25 »), Fin « BC = √(AB² + AC²) », qui devient « BC = √25 », puis « BC = 5 ». BC en bleu.
+- Version 3 : comme la version 1 (on cherche AB), mais la simplification a son propre bloc : « AB² + AC² − AC² = BC² − AC² » (une seule ligne : « + 6² » et « − 6² » barrés), puis un bloc « AB² = BC² − AC² » (« AB² = 10² − 6² », 10 et 6 clignotent avec leur côté, puis « AB² = 64 »), puis la Fin « AB = √64 », « AB = 8 ». Orange s'il manque un bloc.
 - « Donc » seulement devant l'égalité de Pythagore (ni sur la ligne des valeurs, ni dans les autres blocs, ni dans la Fin).
 - Pas de bulles à côté des blocs : les valeurs sont écrites dans les blocs. L'égalité de Pythagore garde sa ligne en lettres, et une deuxième ligne apparaît avec les longueurs connues (« AB² + 6² = 10² ») ; les blocs suivants et la Fin s'écrivent directement avec les valeurs (« AB² + 6² − 6² = 10² − 6² », « AB = √(10² − 6²) », puis « AB = √64 », « AB = 8 »). Chaque longueur connue clignote avec son côté sur la figure (les « − 6² » clignotent ensemble, sans rien sur la figure).
 
@@ -89,11 +90,12 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Angles complémentaires et supplémentaires (cachée : plus proposée dans le menu)
 
-### Triangle isocèle : calculer un angle (⭐ version 1, ⭐⭐ version 2, ⭐⭐⭐ version 3)
+### Triangle isocèle : calculer un angle (⭐ version 1, ⭐⭐ version 2, ⭐⭐⭐ version 3, ⭐⭐⭐⭐ version 4)
 - Triangle ABC à main levée, sommet A en haut ; l'angle en B est connu (arc blanc et sa mesure), l'angle au sommet A est cherché (arc bleu et « ? »). Le codage AB = AC (un petit trait sur [AB] et sur [AC]) est dessiné seulement quand le triangle est isocèle en A ; certains triangles en ont l'air sans codage.
 - Version 1 : « Est-ce que le triangle ABC est isocèle en A ? » ([AB] et [AC] clignotent), Fin « BÂC = 180° − 2 × AB̂C » (puis « BÂC = 180° − 2 × 50° », « BÂC = 80° ») ; sinon « On ne peut pas calculer BÂC ».
 - Version 2 : « Est-ce que le triangle ABC a deux côtés égaux ? » (« deux côtés égaux » clignote dans la question, et sur la figure les deux côtés codés et leur codage ; rien s'il n'y a pas de codage), bloc action « ABC est isocèle en A », puis la même Fin.
 - Version 3 : « Est-ce que le triangle ABC est isocèle en A ? » (les deux côtés codés et leur codage clignotent ; rien s'il n'y a pas de codage), bloc action « BÂC + 2 × AB̂C = 180° » (« Donc », puis la ligne « BÂC + 2 × 50° = 180° » où 50° clignote avec l'angle en B sur la figure), puis une 3e ligne « BÂC + 100° = 180° » (2 × 50° calculé), puis la Fin, qui fait le calcul comme le 2e bloc de « Pythagore : calculer une longueur » : « BÂC + 100° − 100° = 180° − 100° » (les « − 100° » clignotent, puis « + 100° » et « − 100° » sont barrés), « BÂC = 180° − 100° », « BÂC = 80° » ; BÂC est en bleu. Orange s'il manque la condition ou le bloc action.
+- Version 4 : comme la version 3, mais la soustraction est un bloc action « BÂC + 2 × AB̂C − 2 × AB̂C = 180° − 2 × AB̂C » (« BÂC + 100° − 100° = 180° − 100° », les « 100° » barrés), et la Fin est « BÂC = 180° − 2 × AB̂C » (« BÂC = 180° − 100° », puis « BÂC = 80° »). Orange s'il manque la condition ou un bloc action.
 - Orange si on conclut sans avoir fait toutes les étapes.
 
 ### Angles correspondants : calculer un angle
