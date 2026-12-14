@@ -1132,7 +1132,38 @@ const ACTIVITES = [
   },
   {
     id: "triangle-isocele",
-    theme: "Géométrie", titre: "Triangle isocèle : calculer un angle",
+    theme: "Géométrie", titre: "Triangle isocèle : calculer un angle", versionsNumerotees: true,
+    consigne: `Fais un logigramme qui permet de calculer l'angle au sommet ${angle("BAC")} à partir de l'angle ${angle("ABC")} quand c'est possible. (Les figures sont à main levée.)`,
+    entree: "Triangle ABC :",
+    largeurDepart: 400, hauteurDepart: 140,
+    // chaque valeur : B = mesure de l'angle en B, iso = codé isocèle en A (AB = AC), dx = décalage du sommet A (figure à main levée)
+    affiche: t => figureIsocele(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    suiviTests: true,
+    conditions: [
+      // les côtés [AB] et [AC] clignotent avec leur codage (s'il y en a un)
+      { key: "iso", texte: "Est-ce que le triangle ABC est isocèle en A\u00a0?", test: e => !!e.t.iso, cote: ["AB", "AC"] }
+    ],
+    actions: [],
+    sorties: [
+      { key: "egal", texte: `${angle("BAC")} = 180° − 2 × ${angle("ABC")}` },
+      { key: "nc", texte: `On ne peut pas calculer ${angle("BAC")}` }
+    ],
+    attendu: t => t.iso ? "egal" : "nc",
+    // isocèle en A : BÂC = 180° − 2 × AB̂C ; bonne fin sans avoir vérifié que le triangle est isocèle : il manque une étape (orange)
+    valide: (t, e, fin) => {
+      if (fin !== (t.iso ? "egal" : "nc")) return false;
+      return fin === "egal" && !(e.tests || []).some(x => x.key === "iso") ? "etape" : true;
+    },
+    detailFin: (t, fin) => fin === "egal" ? [`${angle("BAC")} = 180° − 2 × ${t.B}°`, `${angle("BAC")} = ${180 - 2 * t.B}°`] : null,
+    // isocèles : 5 ; pas isocèles : 3 (dont 2 qui en ont l'air)
+    nombres: [{ B: 50, iso: true, dx: 0 }, { B: 40, iso: false, dx: 0 }, { B: 70, iso: true, dx: 8 }, { B: 65, iso: true, dx: -6 },
+              { B: 55, iso: false, dx: 24 }, { B: 35, iso: true, dx: 4 }, { B: 75, iso: false, dx: -3 }, { B: 45, iso: true, dx: -10 }]
+  },
+  {
+    id: "triangle-isocele-v2",
+    theme: "Géométrie", cachee: true, versionDe: "triangle-isocele", titre: "Triangle isocèle : calculer un angle (version 2)",
     consigne: `Fais un logigramme qui permet de calculer l'angle au sommet ${angle("BAC")} à partir de l'angle ${angle("ABC")} quand c'est possible. (Les figures sont à main levée.)`,
     entree: "Triangle ABC :",
     largeurDepart: 400, hauteurDepart: 140,
@@ -1836,7 +1867,9 @@ const SOLUTIONS = {
   "angles-supplementaires-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"supp"},{id:12,type:"out",x:300,y:480,key:"f180"},{id:30,type:"out",x:600,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:30}] },
   "angles-adjacents": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"comp"},{id:12,type:"out",x:300,y:480,key:"f90"},{id:20,type:"cond",x:760,y:200,key:"supp"},{id:22,type:"out",x:760,y:480,key:"f180"},{id:30,type:"out",x:1060,y:400,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:12},{from:10,port:"non",to:20},{from:20,port:"oui",to:22},{from:20,port:"non",to:30}] },
   "angles-paralleles": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
-  "triangle-isocele": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"egaux"},{id:11,type:"act",x:310,y:450,key:"iso"},{id:20,type:"out",x:300,y:600,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
+  "triangle-isocele": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"iso"},{id:20,type:"out",x:300,y:460,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:20},{from:10,port:"non",to:21}] },
+  "triangle-isocele-v2": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"egaux"},{id:11,type:"act",x:310,y:450,key:"iso"},{id:20,type:"out",x:300,y:600,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:20},{from:10,port:"non",to:21}] },
   "angles-correspondants": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:450,key:"corr"},{id:20,type:"out",x:300,y:700,key:"egal"},{id:21,type:"out",x:760,y:640,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"oui",to:20},{from:10,port:"non",to:21},{from:11,port:"non",to:21}] },
