@@ -2143,6 +2143,14 @@ function detailAction(a, n, avant){
   return [{ texte: rendre(null), flash: cotes.map(k => ({ texte: rendre(k), cote: k })) }];
 }
 const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
+// une action tient sur une seule ligne : si elle est trop longue (ex. « Donc AB² + AC² − AC² = BC² − AC² »), la police rapetisse
+function ajusterLigne(face){
+  const sp = face.firstElementChild; if (!sp) return;
+  sp.style.whiteSpace = "nowrap"; face.style.fontSize = "";
+  let fs = parseFloat(getComputedStyle(face).fontSize);
+  const dispo = face.clientWidth - 20;
+  while (sp.scrollWidth > dispo && fs > 11){ fs -= 0.5; face.style.fontSize = fs + "px"; }
+}
 function texteBloc(b){
   if (b.type === "start"){
     const i = b.val ?? nCourant;
@@ -2684,6 +2692,7 @@ function majEtats(){
     el.classList.toggle("etape", b.res === "etape");
     el.classList.toggle("stuck", !!b.stuck);
     if (b.type === "start" || b.type === "out" || b.type === "act" || b.type === "cond") el.querySelector(".face").innerHTML = texteBloc(b);
+    if (b.type === "act" && estDeduction((act.actions || []).find(x => x.key === b.key))) ajusterLigne(el.querySelector(".face"));   // une égalité reste sur une ligne
     if (b.type === "cond"){
       // bulle à gauche du losange : la comparaison des valeurs (ex. « 60,84 ≠ 61 »)
       let bu = el.querySelector(":scope > .bulle");
