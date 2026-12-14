@@ -48,6 +48,10 @@ main{flex:1;display:flex;min-height:0}
 .egalBloc .g{text-align:right}
 .egalBloc .d{text-align:left}
 .egalBloc .plein{grid-column:1 / -1}
+/* termes qui s'annulent : un trait les barre (il se trace de gauche à droite) */
+.barre{background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/100% 2px}
+.barre.trace{animation:barreTrace 1s ease-out both}
+@keyframes barreTrace{from{background-size:0% 2px}to{background-size:100% 2px}}
 .pal.plusieurs{font-size:12.5px;overflow:hidden}   /* une ligne de plus possible : l'égalité avec les valeurs */
 .pal.act{border-color:#3fc1a5;border-radius:4px;font-weight:600}
 .pal.act::before{content:"⚙ ";color:#3fc1a5}
@@ -84,6 +88,7 @@ svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-widt
 .rouge{color:#5aa2ff;font-weight:800}
 .block.lit .rouge{color:#0050d0}
 .block.out.ok .rouge,.block.out.etape .rouge{color:#0b3b8f}
+.block .bulle .rouge,.block.lit .bulle .rouge{color:#5aa2ff}   /* lisible sur le fond foncé des bulles */
 .apparait{animation:apparait .9s ease-out both}   /* apparaît doucement */
 @keyframes apparait{from{opacity:0}to{opacity:1}}
 .cache{visibility:hidden}
@@ -1235,9 +1240,91 @@ const ACTIVITES = [
     nombres: [{ b: 3, c: 4, hyp: "a" }, { b: 6, c: 10, hyp: "c" }, { b: 13, c: 5, hyp: "b" }, { b: 4, c: 6, hyp: null, aDessin: 5 },
               { b: 15, c: 9, hyp: "b" }, { b: 10, c: 6, hyp: "b" }, { b: 6, c: 8, hyp: "a" }, { b: 5, c: 7, hyp: null, aDessin: 6.2 }]
   },
+  // anciennes versions ⭐⭐ et ⭐⭐⭐ de « Théorème de Pythagore », telles qu'avant la nouvelle activité (bulles à côté des blocs)
+  {
+    id: "pythagore-segments-bc",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-segments", titre: "Théorème de Pythagore (encore plus simplifiée)",
+    consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC. Si le triangle est rectangle, son hypoténuse est toujours [BC].",
+    entree: "Le triangle :",
+    largeurDepart: 420, hauteurDepart: 146,
+    // un seul cas : rectangle en A (hypoténuse [BC]) ou pas rectangle du tout
+    affiche: t => figureSegments(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    conditions: [
+      { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => e.t.hyp === "BC", sommet: "A" }
+    ],
+    actions: [
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
+      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²", moins: "AC", f: e => ({ ...e, moins: e.eq === "BC" }) },
+      { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" && !!e.moins }) }
+    ],
+    termeRouge: "AB",
+    sorties: [
+      { key: "fBC", texte: "AB = " + rac("BC² − AC²") },
+      { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
+    ],
+    attendu: t => t.hyp === "BC" ? "fBC" : "nc",
+    valide: (t, e, fin) => {
+      if (fin !== (t.hyp === "BC" ? "fBC" : "nc")) return false;
+      if (fin === "fBC" && !(e.eq === "BC" && e.isoleBC)) return "etape";
+      return true;
+    },
+    // comme la version normale, avec la longueur AC en rouge
+    detailFin: (t, fin) => {
+      if (fin !== "fBC") return null;
+      const sq = t.BC * t.BC - t.AC * t.AC, ab = Math.sqrt(sq);
+      const AB = '<span class="rouge">AB</span>';
+      return [AB + " = " + rac(`${fr(t.BC)}² − ${fr(t.AC)}²`), AB + " = " + rac(fr(r2(sq))), Number.isInteger(ab) ? `${AB} = ${ab}` : `${AB} ≈ ${fr(r2(ab))}`];
+    },
+    bilan: (t, e) => ACTIVITES.find(a => a.id === "pythagore-segments").bilan(t, e),
+    nombres: [{ AC: 6, BC: 10, hyp: "BC" }, { AC: 5, BC: 13, hyp: "BC" }, { AC: 4, BC: 6, hyp: null, ABdessin: 5 }, { AC: 8, BC: 17, hyp: "BC" },
+              { AC: 3, BC: 5, hyp: "BC" }, { AC: 5, BC: 7, hyp: null, ABdessin: 6.2 }, { AC: 9, BC: 15, hyp: "BC" }, { AC: 12, BC: 13, hyp: "BC" }]
+  },
+  {
+    id: "pythagore-segments-hyp",
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-segments", titre: "Théorème de Pythagore (calculer l'hypoténuse)",
+    consigne: "Fais un logigramme qui permet de calculer la longueur <b>BC</b> d'un triangle ABC dont on connaît les longueurs AB et AC. Si le triangle est rectangle, il est toujours rectangle en A.",
+    entree: "Le triangle :",
+    largeurDepart: 420, hauteurDepart: 146,
+    // un seul cas : rectangle en A (on cherche l'hypoténuse [BC]) ou pas rectangle du tout
+    affiche: t => figureHypotenuse(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    conditions: [
+      { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => !!e.t.droit, sommet: "A" }
+    ],
+    actions: [
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" }
+    ],
+    termeRouge: "BC",
+    sorties: [
+      { key: "fBC", texte: "BC = " + rac("AB² + AC²") },
+      { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
+    ],
+    attendu: t => t.droit ? "fBC" : "nc",
+    valide: (t, e, fin) => {
+      if (fin !== (t.droit ? "fBC" : "nc")) return false;
+      if (fin === "fBC" && e.eq !== "BC") return "etape";
+      return true;
+    },
+    detailFin: (t, fin) => {
+      if (fin !== "fBC") return null;
+      const sq = t.AB * t.AB + t.AC * t.AC, bc = Math.sqrt(sq);
+      const BC = '<span class="rouge">BC</span>';
+      return [BC + " = " + rac(`${fr(t.AB)}² + ${fr(t.AC)}²`), BC + " = " + rac(fr(r2(sq))), Number.isInteger(bc) ? `${BC} = ${bc}` : `${BC} ≈ ${fr(r2(bc))}`];
+    },
+    bilan: t => {
+      if (!t.droit) return "Le triangle ABC n'est pas rectangle : on ne peut pas utiliser le théorème de Pythagore.";
+      const sq = t.AB * t.AB + t.AC * t.AC, bc = Math.sqrt(sq);
+      return `ABC est rectangle en A, donc d'après le théorème de Pythagore, AB² + AC² = BC², donc BC = ${rac(`${fr(t.AB)}² + ${fr(t.AC)}²`)} = ${rac(fr(r2(sq)))} ${Number.isInteger(bc) ? "= " + bc : "≈ " + fr(r2(bc))}.`;
+    },
+    nombres: [{ AB: 3, AC: 4, droit: true }, { AB: 6, AC: 8, droit: true }, { AB: 4, AC: 5, droit: false, BCdessin: 7 }, { AB: 5, AC: 12, droit: true },
+              { AB: 2, AC: 3, droit: true }, { AB: 3, AC: 6, droit: false, BCdessin: 5.5 }, { AB: 4, AC: 7, droit: true }, { AB: 8, AC: 15, droit: true }]
+  },
   {
     id: "pythagore-bc",
-    theme: "Géométrie", titre: "Pythagore : calculer une longueur", versionsNumerotees: true, valeursDansBlocs: true,
+    theme: "Géométrie", titre: "Pythagore : calculer une longueur", versionsNumerotees: true, valeursDansBlocs: true, finRacineNombre: true,
     consigne: "Fais un logigramme qui permet de calculer la longueur <b>AB</b> d'un triangle ABC dont on connaît les longueurs AC et BC. Si le triangle est rectangle, son hypoténuse est toujours [BC].",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -1251,7 +1338,9 @@ const ACTIVITES = [
     actions: [
       { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
       // un seul bloc : on enlève AC² des deux côtés, et on obtient AB² (deux lignes)
-      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²<br>AB² = BC² − AC²", moins: "AC", f: e => ({ ...e, moins: e.eq === "BC", isoleBC: e.eq === "BC" }) }
+      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²<br>AB² = BC² − AC²", moins: "AC", hauteur: 112,
+        calculFinal: t => `AB² = ${fr(r2(t.BC * t.BC - t.AC * t.AC))}`,   // 3e ligne pendant la vérification : le calcul de 10² − 6²
+        f: e => ({ ...e, moins: e.eq === "BC", isoleBC: e.eq === "BC" }) }
     ],
     termeRouge: "AB",
     sorties: [
@@ -1559,6 +1648,10 @@ const SOLUTIONS = {
   "pythagore-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:13,type:"act",x:310,y:590,key:"moinsAC"},{id:15,type:"out",x:300,y:740,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:13},{from:13,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-hyp": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:15,type:"out",x:300,y:600,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:99}] },
+  "pythagore-segments-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:13,type:"act",x:310,y:590,key:"moinsAC"},{id:12,type:"act",x:310,y:730,key:"isoBC"},{id:15,type:"out",x:300,y:870,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:13},{from:13,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:99}] },
+  "pythagore-segments-hyp": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:15,type:"out",x:300,y:600,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
   "pythagore-direct": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rectA"},{id:5,type:"out",x:300,y:500,key:"egal"},{id:3,type:"cond",x:760,y:200,key:"rectB"},{id:6,type:"out",x:760,y:500,key:"egalB"},{id:4,type:"cond",x:1220,y:200,key:"rectC"},{id:7,type:"out",x:1220,y:500,key:"egalC"},{id:8,type:"out",x:1420,y:680,key:"nc"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
@@ -1909,6 +2002,8 @@ const nom = v => act.nomEntree ? act.nomEntree(v) : "n = " + v;
 const Nom = v => { const t = nom(v); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 /* ===================== Dimensions des blocs ===================== */
+// taille d'un bloc posé : celle de son type, sauf une action plus haute (a.hauteur, ex. trois lignes d'égalités)
+const dimB = b => { const d = DIM[b.type], a = b.type === "act" && act && act.actions && act.actions.find(x => x.key === b.key); return a && a.hauteur ? { w: d.w, h: a.hauteur } : d; };
 const DIM = { act:{w:300,h:84}, start:{w:190,h:60}, cond:{w:340,h:160}, out:{w:300,h:72} };
 // tailles des blocs quand les corrigés ont été placés : on garde les colonnes, en les écartant pour les blocs plus grands
 const DIM_CORRIGES = { act:{w:220,h:62}, cond:{w:240,h:150}, out:{w:240,h:68} }, ECART_X = 1.3, ECART_Y = 1.08;
@@ -2050,7 +2145,7 @@ function ajusterVue(){
   appliquerEchelle(); rendu();
   let bx = Infinity; try { const bb = linksG.getBBox(); if (bb.width) bx = bb.x; } catch(e){}
   const x0 = Math.min(Math.min(...blocks.map(b => b.x)) - 180, bx - 20), y0 = Math.min(...blocks.map(b => b.y)) - 30;
-  const x1 = Math.max(...blocks.map(b => b.x + DIM[b.type].w)) + 60, y1 = Math.max(...blocks.map(b => b.y + DIM[b.type].h)) + 40;
+  const x1 = Math.max(...blocks.map(b => b.x + dimB(b).w)) + 60, y1 = Math.max(...blocks.map(b => b.y + dimB(b).h)) + 40;
   // on cadre surtout en largeur : on peut défiler de haut en bas, pas de gauche à droite
   const eL = (zone.clientWidth - 20) / (x1 - x0), eH = (zone.clientHeight - 20) / (y1 - y0);
   E = Math.min(1, eL, Math.max(eH, 0.6));
@@ -2064,7 +2159,7 @@ function solutionPlacee(){
   const S = SOLUTIONS[act.id];
   const bl = S.blocks.map(b => ({ ...b })), li = S.links.map(l => ({ ...l }));
   for (const b of bl){ const o = DIM_CORRIGES[b.type]; if (!o) continue;
-    b.x = (b.x + o.w / 2) * ECART_X - DIM[b.type].w / 2; b.y = (b.y + o.h / 2) * ECART_Y - DIM[b.type].h / 2; }
+    b.x = (b.x + o.w / 2) * ECART_X - dimB(b).w / 2; b.y = (b.y + o.h / 2) * ECART_Y - dimB(b).h / 2; }
   const st = bl.find(b => b.type === "start"), l0 = li.find(l => l.from === st.id), b0 = l0 && bl.find(b => b.id === l0.to);
   if (b0){
     st.x = b0.x + DIM[b0.type].w / 2 - DIM.start.w / 2; st.y = b0.y - DIM.start.h - 120;
@@ -2185,7 +2280,7 @@ function ajusterLigne(face){
 }
 // bloc action sur plusieurs lignes (ex. l'égalité puis l'égalité avec les valeurs) : les signes « = » sont alignés
 function egalitesAlignees(b, t){
-  const lignes = t.split("<br>"); if (b.ligne2) lignes.push(b.ligne2);
+  const lignes = t.split("<br>"); if (b.ligne2) lignes.push(...b.ligne2.split("<br>"));
   const rangs = lignes.map((l, k) => {
     let c = "", pre = "";
     if (k === 0 && b.donc){
@@ -2262,7 +2357,7 @@ function texteBloc(b){
          b.extra.filter(l => !ok(l)).map(l => `<div class="${cl(l)}">${l}</div>`).join("");
 }
 function ports(b){
-  const d = DIM[b.type];
+  const d = dimB(b);
   if (b.type === "start" || b.type === "act") return [{ name:"next", x:d.w/2, y:d.h, dir:[0,1] }];
   if (b.type === "cond")  return [{ name:"oui", x:d.w/2, y:d.h, dir:[0,1], label:"Oui" },
                                   { name:"non", x:d.w, y:d.h/2, dir:[1,0], label:"Non" }];
@@ -2277,11 +2372,12 @@ function rendu(){
   document.querySelectorAll(".pal.start").forEach(p => p.classList.toggle("pris", blocks.some(b => b.type === "start")));
   ws.querySelectorAll(".block").forEach(e => e.remove());
   blocks.forEach(b => {
-    const d = DIM[b.type];
+    const d = dimB(b);
     const el = document.createElement("div");
     el.className = "block " + b.type + (b.id === blocChoisi ? " choisi" : ""); el.dataset.id = b.id;
     el.style.left = b.x + "px"; el.style.top = b.y + "px";
     if (b.type === "start"){ el.style.width = d.w + "px"; el.style.height = d.h + "px"; }
+    if (b.type === "act" && d.h !== DIM.act.h) el.style.height = d.h + "px";
     el.innerHTML = (b.type === "cond" ? '<div class="bord"></div>' : "") +
                    `<div class="face">${texteBloc(b)}</div>`;
     ports(b).forEach(p => {
@@ -2333,15 +2429,15 @@ function cheminFleche(x1, y1, dir, x2, y2, a, t){
       return `M${x1} ${y1} Q${xa} ${y1} ${xa} ${y1 + s*r} L${xa} ${yt - s*r} Q${xa} ${yt} ${xa + r} ${yt} L${x2 - r} ${yt} Q${x2} ${yt} ${x2} ${yt + r} L${x2} ${y2}`;
     }
   }
-  if (y2 < y1 - 20 && dir[1] === 1 && a.x > t.x + DIM[t.type].w){
+  if (y2 < y1 - 20 && dir[1] === 1 && a.x > t.x + dimB(t).w){
     // boucle qui revient d'un bloc placé à droite : on fait le tour par la droite, en angles arrondis
-    const r = 30, yb = y1 + 45, xs = a.x + DIM[a.type].w + 50, yt = y2 - 70;
+    const r = 30, yb = y1 + 45, xs = a.x + dimB(a).w + 50, yt = y2 - 70;
     return `M${x1} ${y1} L${x1} ${yb - r} Q${x1} ${yb} ${x1 + r} ${yb} L${xs - r} ${yb} Q${xs} ${yb} ${xs} ${yb - r} L${xs} ${yt + r} Q${xs} ${yt} ${xs - r} ${yt} L${x2 + r} ${yt} Q${x2} ${yt} ${x2} ${yt + r} L${x2} ${y2}`;
   }
   if (y2 < y1 - 20 && dir[1] === 1){
     // boucle : on passe à gauche, en laissant la place à la bulle de calcul du bloc
     const gauche = Math.min(a.x - (a.type === "act" ? 130 : 0), t.x) - 70;
-    const xs = gauche > 10 ? gauche : Math.max(a.x + DIM[a.type].w, t.x + DIM[t.type].w) + 70;
+    const xs = gauche > 10 ? gauche : Math.max(a.x + dimB(a).w, t.x + dimB(t).w) + 70;
     const ym = (y1 + y2) / 2;
     return `M${x1} ${y1} C${x1} ${y1 + 70}, ${xs} ${y1 + 70}, ${xs} ${ym} C${xs} ${y2 - 70}, ${x2} ${y2 - 70}, ${x2} ${y2}`;
   }
@@ -2356,7 +2452,7 @@ function dessinerLiens(){
     if (!a || !t) return;
     const p = ports(a).find(p => p.name === l.port);
     const x1 = a.x + p.x, y1 = a.y + p.y;
-    const x2 = t.x + DIM[t.type].w/2, y2 = t.y - 12 / Ep - 1;
+    const x2 = t.x + dimB(t).w/2, y2 = t.y - 12 / Ep - 1;
     const dpath = cheminFleche(x1, y1, p.dir, x2, y2, a, t);
     const hit = document.createElementNS("http://www.w3.org/2000/svg", "path");
     hit.setAttribute("d", dpath); hit.setAttribute("class", "hit");
@@ -2392,8 +2488,8 @@ function appliquerEchelle(){
   Ep = Math.max(E, 0.75);
   document.documentElement.style.setProperty("--E", Ep);
   // la zone de dessin (grille) dépasse toujours le logigramme d'une bonne marge, et remplit au moins l'écran
-  const bx = blocks && blocks.length ? Math.max(...blocks.map(b => b.x + DIM[b.type].w)) : 0;
-  const by = blocks && blocks.length ? Math.max(...blocks.map(b => b.y + DIM[b.type].h)) : 0;
+  const bx = blocks && blocks.length ? Math.max(...blocks.map(b => b.x + dimB(b).w)) : 0;
+  const by = blocks && blocks.length ? Math.max(...blocks.map(b => b.y + dimB(b).h)) : 0;
   const W = Math.max(1600, bx + 600, Math.ceil(zone.clientWidth / E)), H = Math.max(1400, by + 600, Math.ceil(zone.clientHeight / E));
   ws.style.width = W + "px"; ws.style.height = H + "px";
   ws.style.transform = `scale(${E})`;
@@ -2408,7 +2504,7 @@ function zoomer(f){
   zone.scrollLeft = cx * E - zone.clientWidth / 2; zone.scrollTop = cy * E - zone.clientHeight / 2;
 }
 function borner(b){
-  const d = DIM[b.type];
+  const d = dimB(b);
   b.x = Math.max(0, Math.min(ws.clientWidth - d.w, b.x));
   b.y = Math.max(12, Math.min(ws.clientHeight - d.h - 12, b.y));
 }
@@ -2550,7 +2646,7 @@ function cibleProche(p){
   let best = null, dmin = 38 / Math.min(1, E);
   blocks.forEach(b => {
     if (b.type === "start" || b.id === selPort.id) return;
-    const d = Math.hypot(p.x - (b.x + DIM[b.type].w/2), p.y - b.y);
+    const d = Math.hypot(p.x - (b.x + dimB(b).w/2), p.y - b.y);
     if (d < dmin){ dmin = d; best = b; }
   });
   return best;
@@ -2566,7 +2662,7 @@ function dessinerTmp(){
   const c = cibleProche(pointeur);
   const k = Math.max(40, Math.min(130, Math.hypot(x2 - x1, y2 - y1) / 2));
   if (c){
-    x2 = c.x + DIM[c.type].w/2; y2 = c.y - 12 / Ep - 1; c2x = x2; c2y = y2 - k;
+    x2 = c.x + dimB(c).w/2; y2 = c.y - 12 / Ep - 1; c2x = x2; c2y = y2 - k;
     ws.querySelector(`.block[data-id="${c.id}"] .port.in`)?.classList.add("vise");
   }
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -2650,7 +2746,7 @@ function placeLibre(type){
   const x1 = Math.min(ws.clientWidth, (zone.scrollLeft + zone.clientWidth) / E) - d.w - 20;
   const y1 = Math.min(ws.clientHeight, (zone.scrollTop + zone.clientHeight) / E) - d.h - 20;
   const libre = (x, y) => blocks.every(b => {
-    const e = DIM[b.type];
+    const e = dimB(b);
     return x + d.w + m < b.x || b.x + e.w + m < x || y + d.h + m < b.y || b.y + e.h + m < y;
   });
   for (let y = y0; y <= Math.max(y0, y1); y += 30)
@@ -2806,14 +2902,15 @@ async function executer(i, vitesse, token){
     if (cur.type === "out"){
       const verdict0 = act.valide ? act.valide(n, v, cur.key) : cur.key === act.attendu(n);
       const sortie = act.sorties.find(x => x.key === cur.key), nuF = act.valeursDansBlocs && (verdict0 === true || verdict0 === "etape") ? numerique(sortie, n) : null;
-      if (nuF) cur.num = nuF.texte;
+      const finNombre = nuF && act.finRacineNombre && act.detailFin ? act.detailFin(n, cur.key) : null;
+      if (nuF) cur.num = finNombre ? finNombre[1] : nuF.texte;   // « AB = √64 » (le calcul est déjà fait dans le bloc d'avant)
       if ((verdict0 === true || verdict0 === "etape") && connecteursActifs() && !act.valeursDansBlocs){
         // réponse juste : « Donc » apparaît, puis la conclusion apparaît en clignotant, puis les calculs, puis la couleur
         cur.donc = "d1"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
         cur.donc = "d2"; majEtats(); await attendre(Math.max(2600 * vitesse / VITESSE, vitesse * 2.6)); if (token !== runToken) return null;
         cur.donc = true; majEtats();
       }
-      if (nuF){
+      if (nuF && !finNombre){
         for (const f of nuF.flash){
           cur.num = f.texte; if (f.cote) start.coteFlash = f.cote; majEtats();
           await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
@@ -2822,7 +2919,7 @@ async function executer(i, vitesse, token){
         cur.num = nuF.texte; majEtats();
       }
       if (act.detailFin){
-        const d0 = act.detailFin(n, cur.key), d = d0 && nuF ? d0.slice(1) : d0;   // la 1re ligne est déjà dans la Fin
+        const d0 = act.detailFin(n, cur.key), d = d0 && nuF ? d0.slice(finNombre ? 2 : 1) : d0;   // les premières lignes sont déjà dans la Fin
         if (d){
           // les étapes du calcul apparaissent une par une, avec un petit clignotement blanc
           await pause(vitesse / 2); if (token !== runToken) return null;
@@ -2860,10 +2957,21 @@ async function executer(i, vitesse, token){
           delete start.coteFlash;
         }
         cur[champ] = nu.premier ?? nu.texte; majEtats();
+        if (nu.suite && a.moins){
+          // les termes qui s'annulent (« + 6² − 6² ») se barrent, puis la deuxième ligne apparaît
+          const barre = cls => (nu.premier ?? nu.texte).replace(/\+ ([^ =<>]+²) − \1/, m => `<span class="${cls}">${m}</span>`);
+          cur.num = barre("barre trace"); majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+          cur.num = barre("barre"); majEtats();
+        }
         if (nu.suite){
           // bloc sur deux lignes : la deuxième égalité apparaît après la première
           cur.ligne2 = nu.suite; cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
           delete cur.ligne2New; majEtats();
+          if (a.calculFinal){
+            // troisième ligne : le calcul (« AB² = 64 »)
+            cur.ligne2 = nu.suite + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+            delete cur.ligne2New; majEtats();
+          }
         }
       }
       const det = nu ? null : detailAction(a, n, avant);

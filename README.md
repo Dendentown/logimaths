@@ -54,10 +54,13 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 
 ### Pythagore : calculer une longueur (⭐ version 1, ⭐⭐ version 2)
 - Activité à part (dans le menu après « Théorème de Pythagore ») ; le bouton ⭐ passe de la version 1 à la version 2 et revient.
-- Version 1 : triangle ABC, rectangle en A ou pas rectangle ; on cherche AB (hypoténuse [BC]). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² », puis un seul bloc de deux lignes « AB² + AC² − AC² = BC² − AC² / AB² = BC² − AC² », Fin « AB = √(BC² − AC²) ». AB en bleu.
+- Version 1 : triangle ABC, rectangle en A ou pas rectangle ; on cherche AB (hypoténuse [BC]). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² », puis un seul bloc « AB² + AC² − AC² = BC² − AC² / AB² = BC² − AC² » (plus haut que les autres) : à la vérification, « + 6² − 6² » se barre, la 2e ligne apparaît, puis une 3e ligne avec le calcul (« AB² = 64 ») ; Fin « AB = √(BC² − AC²) », qui devient « AB = √64 », puis « AB = 8 ». AB en bleu.
 - Version 2 : on cherche l'hypoténuse BC. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² », Fin « BC = √(AB² + AC²) ». BC en bleu.
 - « Donc » seulement devant l'égalité de Pythagore (ni sur la ligne des valeurs, ni dans les autres blocs, ni dans la Fin).
 - Pas de bulles à côté des blocs : les valeurs sont écrites dans les blocs. L'égalité de Pythagore garde sa ligne en lettres, et une deuxième ligne apparaît avec les longueurs connues (« AB² + 6² = 10² ») ; les blocs suivants et la Fin s'écrivent directement avec les valeurs (« AB² + 6² − 6² = 10² − 6² », « AB = √(10² − 6²) », puis « AB = √64 », « AB = 8 »). Chaque longueur connue clignote avec son côté sur la figure (les « − 6² » clignotent ensemble, sans rien sur la figure).
+
+### Théorème de Pythagore (⭐⭐ et ⭐⭐⭐, comme avant)
+- Les deux versions d'avant la nouvelle activité restent dans « Théorème de Pythagore » (normale → ⭐ → ⭐⭐ → ⭐⭐⭐ → normale), avec les bulles à côté des blocs : ⭐⭐ on cherche AB (hypoténuse [BC], trois blocs action : égalité de Pythagore, on enlève AC², AB² = BC² − AC²), ⭐⭐⭐ on cherche l'hypoténuse BC. Mêmes figures et même corrigé que « Pythagore : calculer une longueur », mais sauvegardées à part.
 
 ### Théorème de Pythagore 2 (cachée : c'est la ⭐ version simplifiée de Théorème de Pythagore)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`
