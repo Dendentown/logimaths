@@ -1257,7 +1257,7 @@ const ACTIVITES = [
     termeRouge: angle("BAC"),
     sorties: [
       // la simplification puis le calcul : « BÂC = 180° − 100° », puis « BÂC = 80° »
-      { key: "egal", texte: `${angle("BAC")} = 180° − 2 × ${angle("ABC")}`, calculFinal: t => `${angle("BAC")} = ${180 - 2 * t.B}°` },
+      { key: "egal", texte: `${angle("BAC")} = 180° − 2 × ${angle("ABC")}`, flashEntier: true, calculFinal: t => `${angle("BAC")} = ${180 - 2 * t.B}°` },
       { key: "nc", texte: `On ne peut pas calculer ${angle("BAC")}` }
     ],
     attendu: t => t.iso ? "egal" : "nc",
@@ -1732,7 +1732,7 @@ const ACTIVITES = [
       // on enlève AC² des deux côtés (les « + 6² » et « − 6² » se barrent)
       { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²", moins: "AC", f: e => ({ ...e, moins: e.eq === "BC" }) },
       // le résultat de la simplification, puis le calcul (« AB² = 10² − 6² », puis « AB² = 64 »)
-      { key: "isoleAB", texte: "AB² = BC² − AC²", calculFinal: t => `AB² = ${fr(r2(t.BC * t.BC - t.AC * t.AC))}`,
+      { key: "isoleAB", texte: "AB² = BC² − AC²", flashEntier: true, calculFinal: t => `AB² = ${fr(r2(t.BC * t.BC - t.AC * t.AC))}`,
         f: e => ({ ...e, isoleBC: !!e.moins }) }
     ],
     termeRouge: "AB",
@@ -2681,6 +2681,12 @@ function numeriqueAngles(a, n){
   return { texte: ligne(a.texte), flash: [{ texte: ligne(a.texte, "val"), cote: "angB" }] };
 }
 function numerique(a, n){
+  // valeurs déjà reliées à la figure dans un bloc précédent : l'égalité clignote en entier (pas valeur par valeur), puis le calcul
+  if (a.flashEntier){
+    const r = numerique({ ...a, flashEntier: false }, n); if (!r) return r;
+    const fl = [{ texte: `<span class="segflash">${r.premier ?? r.texte}</span>`, cote: null }];
+    return { ...r, flash: fl, flash1: fl };
+  }
   if (act.numeriqueAngles) return numeriqueAngles(a, n);
   if (!a.texte.includes("=") || !n || Array.isArray(n) || typeof n !== "object") return null;
   const connues = Object.fromEntries(Object.entries(n).filter(([k, v]) => /^(AB|AC|BC|[abc])$/.test(k) && typeof v === "number"));
