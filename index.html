@@ -1196,6 +1196,40 @@ const ACTIVITES = [
               { B: 55, iso: false, dx: 24 }, { B: 35, iso: true, dx: 4 }, { B: 75, iso: false, dx: -3 }, { B: 45, iso: true, dx: -10 }]
   },
   {
+    id: "triangle-isocele-v3",
+    theme: "Géométrie", cachee: true, versionDe: "triangle-isocele", titre: "Triangle isocèle : calculer un angle (version 3)", valeursDansBlocs: true, numeriqueAngles: true,
+    consigne: `Fais un logigramme qui permet de calculer l'angle au sommet ${angle("BAC")} à partir de l'angle ${angle("ABC")} quand c'est possible. (Les figures sont à main levée.)`,
+    entree: "Triangle ABC :",
+    largeurDepart: 400, hauteurDepart: 140,
+    affiche: t => figureIsocele(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t }),
+    suiviTests: true,
+    conditions: [
+      // les deux côtés codés égaux et leur codage clignotent (rien s'il n'y a pas de codage)
+      { key: "iso", texte: "Est-ce que le triangle ABC est isocèle en A\u00a0?", test: e => !!e.t.iso, cote: ["egaux"] }
+    ],
+    actions: [
+      // la deuxième ligne apparaît avec la mesure de l'angle en B, qui clignote avec l'angle sur la figure
+      { key: "somme", texte: `${angle("BAC")} + 2 × ${angle("ABC")} = 180°`, ligneValeurs: true, f: e => ({ ...e, somme: true }) }
+    ],
+    termeRouge: angle("BAC"),
+    sorties: [
+      // comme le 2e bloc de « Pythagore : calculer une longueur » : on enlève 2 × AB̂C des deux côtés (barré), puis BÂC, puis le calcul
+      { key: "egal", texte: `${angle("BAC")} + 2 × ${angle("ABC")} − 2 × ${angle("ABC")} = 180° − 2 × ${angle("ABC")}<br>${angle("BAC")} = 180° − 2 × ${angle("ABC")}`, moins: "B", largeur: 440,
+        calculFinal: t => `${angle("BAC")} = ${180 - 2 * t.B}°` },
+      { key: "nc", texte: `On ne peut pas calculer ${angle("BAC")}` }
+    ],
+    attendu: t => t.iso ? "egal" : "nc",
+    // il manque une étape si on n'a pas vérifié que ABC est isocèle en A, ou pas écrit BÂC + 2 × AB̂C = 180°
+    valide: (t, e, fin) => {
+      if (fin !== (t.iso ? "egal" : "nc")) return false;
+      return fin === "egal" && !((e.tests || []).some(x => x.key === "iso") && e.somme) ? "etape" : true;
+    },
+    nombres: [{ B: 50, iso: true, dx: 0 }, { B: 40, iso: false, dx: 0 }, { B: 70, iso: true, dx: 8 }, { B: 65, iso: true, dx: -6 },
+              { B: 55, iso: false, dx: 24 }, { B: 35, iso: true, dx: 4 }, { B: 75, iso: false, dx: -3 }, { B: 45, iso: true, dx: -10 }]
+  },
+  {
     id: "angles-correspondants",
     theme: "Géométrie", titre: "Angles correspondants : calculer un angle",
     consigne: "Fais un logigramme qui permet de calculer l'angle <b>x</b> à partir de l'angle <b>y</b> quand c'est possible. Ici, x et y sont toujours placés comme des angles correspondants.",
@@ -1871,6 +1905,8 @@ const SOLUTIONS = {
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:20},{from:10,port:"non",to:21}] },
   "triangle-isocele-v2": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"egaux"},{id:11,type:"act",x:310,y:450,key:"iso"},{id:20,type:"out",x:300,y:600,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:20},{from:10,port:"non",to:21}] },
+  "triangle-isocele-v3": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"iso"},{id:11,type:"act",x:310,y:450,key:"somme"},{id:20,type:"out",x:300,y:600,key:"egal"},{id:21,type:"out",x:700,y:420,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:20},{from:10,port:"non",to:21}] },
   "angles-correspondants": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:450,key:"corr"},{id:20,type:"out",x:300,y:700,key:"egal"},{id:21,type:"out",x:760,y:640,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"oui",to:20},{from:10,port:"non",to:21},{from:11,port:"non",to:21}] },
   "angles-paralleles-xy": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"par"},{id:11,type:"cond",x:300,y:460,key:"corr"},{id:12,type:"cond",x:760,y:460,key:"ai"},{id:13,type:"cond",x:1220,y:460,key:"ae"},{id:20,type:"out",x:760,y:780,key:"egal"},{id:21,type:"out",x:1520,y:360,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:10,port:"non",to:21},{from:11,port:"oui",to:20},{from:11,port:"non",to:12},{from:12,port:"oui",to:20},{from:12,port:"non",to:13},{from:13,port:"oui",to:20},{from:13,port:"non",to:21}] },
@@ -2242,14 +2278,14 @@ function figureIsocele(t){
   }
   const nom = (n, dx, dy) => `<text x="${P[n][0] + dx}" y="${P[n][1] + dy}" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="central">${n}</text>`;
   svg += nom("A", 0, -9) + nom("B", -9, 6) + nom("C", 9, 6);
-  const arc = (S, U, V, mes, couleur, R) => {
+  const arc = (S, U, V, mes, couleur, R, cls = "") => {
     const p = P[S], u = P[U], v = P[V], au = Math.atan2(u[1] - p[1], u[0] - p[0]), av = Math.atan2(v[1] - p[1], v[0] - p[0]);
     let d = av - au; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
     const p1 = [p[0] + R * Math.cos(au), p[1] + R * Math.sin(au)], p2 = [p[0] + R * Math.cos(av), p[1] + R * Math.sin(av)], m = au + d / 2, q = [p[0] + (R + 12) * Math.cos(m), p[1] + (R + 12) * Math.sin(m)];
-    return `<path d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 ${d > 0 ? 1 : 0} ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="${couleur}" stroke-width="1.8"/>`
-      + `<text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="800" fill="${couleur}" text-anchor="middle" dominant-baseline="central">${mes}</text>`;
+    return `<path class="${cls ? "arcang " + cls : ""}" d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 ${d > 0 ? 1 : 0} ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="${couleur}" stroke-width="1.8"/>`
+      + `<text class="${cls ? "mesure " + cls : ""}" x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="800" fill="${couleur}" text-anchor="middle" dominant-baseline="central">${mes}</text>`;
   };
-  svg += arc("B", "C", "A", `${t.B}°`, "currentColor", 15) + arc("A", "B", "C", "?", "#3d8bff", 12);
+  svg += arc("B", "C", "A", `${t.B}°`, "currentColor", 15, "cote-angB") + arc("A", "B", "C", "?", "#3d8bff", 12);
   return svg + "</svg>";
 }
 // triangle ABC toujours dessiné pareil (à main levée), avec un arc et la mesure de chaque angle (classes cote-BAC, cote-ABC, cote-ACB)
@@ -2303,7 +2339,11 @@ const Nom = v => { const t = nom(v); return t.charAt(0).toUpperCase() + t.slice(
 
 /* ===================== Dimensions des blocs ===================== */
 // taille d'un bloc posé : celle de son type, sauf une action plus haute (a.hauteur, ex. trois lignes d'égalités)
-const dimB = b => { const d = DIM[b.type], a = b.type === "act" && act && act.actions && act.actions.find(x => x.key === b.key); return a && a.hauteur ? { w: d.w, h: a.hauteur } : d; };
+const dimB = b => {
+  const d = DIM[b.type], a = b.type === "act" && act && act.actions && act.actions.find(x => x.key === b.key);
+  if (b.type === "out"){ const s = act && act.sorties && act.sorties.find(x => x.key === b.key); return s && s.largeur ? { w: s.largeur, h: d.h } : d; }   // Fin plus large (ex. deux égalités)
+  return a && a.hauteur ? { w: d.w, h: a.hauteur } : d;
+};
 const DIM = { act:{w:300,h:84}, start:{w:190,h:60}, cond:{w:340,h:160}, out:{w:300,h:72} };
 // tailles des blocs quand les corrigés ont été placés : on garde les colonnes, en les écartant pour les blocs plus grands
 const DIM_CORRIGES = { act:{w:220,h:62}, cond:{w:240,h:150}, out:{w:240,h:68} }, ECART_X = 1.3, ECART_Y = 1.08;
@@ -2538,7 +2578,20 @@ const connecteursActifs = () => enSeance() ? (typeof Classe === "undefined" || !
 // avec les longueurs connues du triangle à la place de leur nom (« 3² + 4² = BC² ») : il reste celle qu'on cherche
 // une égalité (ou une Fin) avec les longueurs connues du triangle à la place de leur nom : { texte, flash: [{ texte, cote }] }
 // (chaque longueur connue clignote ensuite avec son côté sur la figure ; a.moins : les « − 6² » clignotent, rien sur la figure)
+// version « angles » (triangle isocèle) : AB̂C remplacé par sa mesure ; a.moins : les « − 2 × 50° » clignotent ensemble, rien sur la figure
+function numeriqueAngles(a, n){
+  const A = angle("ABC"); if (!a.texte.includes(A) || !n || typeof n.B !== "number") return null;
+  const v = `${n.B}°`, cl = x => `<span class="unite clignote">${x}</span>`;
+  const ligne = (t, mode) => enRouge((mode === "moins" ? t.split("− 2 × " + A).join(cl("− 2 × " + v)) : t).split(A).join(mode === "val" ? cl(v) : v));
+  if (a.texte.includes("<br>")){
+    const [l1, ...reste] = a.texte.split("<br>"), suite = reste.map(x => ligne(x)).join("<br>"), p = ligne(l1);
+    const fl = [{ texte: a.moins ? ligne(l1, "moins") : ligne(l1, "val"), cote: a.moins ? null : "angB" }];
+    return { texte: p + "<br>" + suite, premier: p, suite, flash: fl, flash1: fl };
+  }
+  return { texte: ligne(a.texte), flash: [{ texte: ligne(a.texte, "val"), cote: "angB" }] };
+}
 function numerique(a, n){
+  if (act.numeriqueAngles) return numeriqueAngles(a, n);
   if (!a.texte.includes("=") || !n || Array.isArray(n) || typeof n !== "object") return null;
   const connues = Object.fromEntries(Object.entries(n).filter(([k, v]) => /^(AB|AC|BC|[abc])$/.test(k) && typeof v === "number"));
   if (!Object.keys(connues).length) return null;
@@ -2655,6 +2708,7 @@ function texteBloc(b){
   }
   let t = act.sorties.find(s => s.key === b.key)?.texte ?? "?";
   if (b.num) t = b.num; else if (b.rouge) t = enRouge(t);
+  if (t.includes("<br>") || b.ligne2) return egalitesAlignees(b, t);
   if (b.donc) t = avecDonc(t, b.donc);
   // lignes de calcul ajoutées quand la machine arrive sur ce bloc de Fin
   if (!b.extra) return `<span>${t}</span>`;
@@ -2692,6 +2746,7 @@ function rendu(){
     el.style.left = b.x + "px"; el.style.top = b.y + "px";
     if (b.type === "start"){ el.style.width = d.w + "px"; el.style.height = d.h + "px"; }
     if (b.type === "act" && d.h !== DIM.act.h) el.style.height = d.h + "px";
+    if (b.type === "out" && d.w !== DIM.out.w) el.style.width = d.w + "px";
     el.innerHTML = (b.type === "cond" ? '<div class="bord"></div>' : "") +
                    `<div class="face">${texteBloc(b)}</div>`;
     ports(b).forEach(p => {
@@ -3181,7 +3236,9 @@ function majEtats(){
       const sl = el.querySelector(".slot");
       if (sl){ let k = -1; sl.innerHTML = [...sl.textContent].map(c => /\d/.test(c) && ++k === b.chiffreFlash ? `<span class="unite clignote">${c}</span>` : c).join(""); }
     }
-    if (b.type === "out") el.classList.toggle("calcul", !!b.extra);
+    const multi = b.type === "out" && (!!b.ligne2 || (act.sorties.find(s => s.key === b.key)?.texte || "").includes("<br>"));
+    if (b.type === "out") el.classList.toggle("calcul", !!b.extra || multi);
+    if (multi) ajusterLigne(el.querySelector(".face"));
     // un bloc qui affiche ses calculs passe devant tous les autres blocs
     el.classList.toggle("abulle", !!b.bulle && !act.valeursDansBlocs);
     el.querySelectorAll(".plabel").forEach(lb => lb.classList.toggle("lit", b.portLit === lb.dataset.port));
@@ -3205,6 +3262,42 @@ async function executer(i, vitesse, token){
   // la machine accélère quand elle repasse plusieurs fois par les mêmes blocs (boucle)
   const delai = b => vitesse * ((visites[b.id] || 0) > 2 ? 0.35 : 1);
   dernierBilan = "";
+  // valeurs écrites dans un bloc (action ou Fin) : lignes qui apparaissent, longueurs ou angles qui clignotent, termes barrés, calcul
+  async function animerValeurs(cur, a, nu){
+        // les valeurs sont écrites dans le bloc : pour l'égalité de Pythagore, sur une deuxième ligne qui apparaît,
+        // sinon à la place des lettres ; puis chaque longueur connue clignote avec son côté sur la figure
+        const champ = a.dapres || a.ligneValeurs ? "ligne2" : "num";
+        if (a.dapres || a.ligneValeurs){ cur.ligne2 = nu.texte; cur.ligne2New = true; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return false; delete cur.ligne2New; }
+        for (const f of (nu.flash1 || nu.flash)){
+          cur[champ] = f.texte; if (f.cote) start.coteFlash = f.cote; majEtats();
+          await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return false;
+          delete start.coteFlash;
+        }
+        cur[champ] = nu.premier ?? nu.texte; majEtats();
+        if (a.dapres && a.calculFinal){
+          // troisième ligne : le carré cherché calculé (« BC² = 25 »)
+          cur.ligne2 = nu.texte + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return false;
+          delete cur.ligne2New; majEtats();
+        }
+        if (nu.suite && a.moins){
+          // les termes qui s'annulent (« + 6² − 6² ») se barrent, puis la deuxième ligne apparaît
+          // chaque terme (« + 6² » et « − 6² ») est barré en diagonale par son propre trait, les deux en même temps
+          const barre = cls => (nu.premier ?? nu.texte).replace(/(\+ (.+?)) (− \2)(?= =)/, (m, t1, x, t2) => `<span class="${cls}">${t1}</span> <span class="${cls}">${t2}</span>`);
+          cur.num = barre("barre trace"); majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return false;
+          cur.num = barre("barre"); majEtats();
+        }
+        if (nu.suite){
+          // bloc sur deux lignes : la deuxième égalité apparaît après la première
+          cur.ligne2 = nu.suite; cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return false;
+          delete cur.ligne2New; majEtats();
+          if (a.calculFinal){
+            // troisième ligne : le calcul (« AB² = 64 »)
+            cur.ligne2 = nu.suite + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return false;
+            delete cur.ligne2New; majEtats();
+          }
+        }
+    return true;
+  }
   cur.lit = true; majEtats(); await attendre(vitesse);
   while (true){
     if (token !== runToken) return null;
@@ -3217,14 +3310,15 @@ async function executer(i, vitesse, token){
       const verdict0 = act.valide ? act.valide(n, v, cur.key) : cur.key === act.attendu(n);
       const sortie = act.sorties.find(x => x.key === cur.key), nuF = act.valeursDansBlocs && (verdict0 === true || verdict0 === "etape") ? numerique(sortie, n) : null;
       const finNombre = nuF && act.finRacineNombre && act.detailFin ? act.detailFin(n, cur.key) : null;
-      if (nuF) cur.num = finNombre ? finNombre[1] : nuF.texte;   // « AB = √64 » (le calcul est déjà fait dans le bloc d'avant)
+      if (nuF) cur.num = finNombre ? finNombre[1] : (nuF.premier ?? nuF.texte);   // « AB = √64 » (le calcul est déjà fait dans le bloc d'avant)
+      if (nuF && sortie.moins && !(await animerValeurs(cur, sortie, nuF))) return null;   // Fin qui fait elle-même le calcul (termes barrés, etc.)
       if ((verdict0 === true || verdict0 === "etape") && connecteursActifs() && !act.valeursDansBlocs){
         // réponse juste : « Donc » apparaît, puis la conclusion apparaît en clignotant, puis les calculs, puis la couleur
         cur.donc = "d1"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
         cur.donc = "d2"; majEtats(); await attendre(Math.max(2600 * vitesse / VITESSE, vitesse * 2.6)); if (token !== runToken) return null;
         cur.donc = true; majEtats();
       }
-      if (nuF && !finNombre){
+      if (nuF && !finNombre && !sortie.moins){
         for (const f of nuF.flash){
           cur.num = f.texte; if (f.cote) start.coteFlash = f.cote; majEtats();
           await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
@@ -3260,40 +3354,7 @@ async function executer(i, vitesse, token){
       if (nv == null){ cur.stuck = true; majEtats(); return "sansvaleur"; }
       v = nv; nbActions++;
       const nu = act.valeursDansBlocs && estDeduction(a) ? numerique(a, n) : null;
-      if (nu){
-        // les valeurs sont écrites dans le bloc : pour l'égalité de Pythagore, sur une deuxième ligne qui apparaît,
-        // sinon à la place des lettres ; puis chaque longueur connue clignote avec son côté sur la figure
-        const champ = a.dapres ? "ligne2" : "num";
-        if (a.dapres){ cur.ligne2 = nu.texte; cur.ligne2New = true; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null; delete cur.ligne2New; }
-        for (const f of (nu.flash1 || nu.flash)){
-          cur[champ] = f.texte; if (f.cote) start.coteFlash = f.cote; majEtats();
-          await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
-          delete start.coteFlash;
-        }
-        cur[champ] = nu.premier ?? nu.texte; majEtats();
-        if (a.dapres && a.calculFinal){
-          // troisième ligne : le carré cherché calculé (« BC² = 25 »)
-          cur.ligne2 = nu.texte + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
-          delete cur.ligne2New; majEtats();
-        }
-        if (nu.suite && a.moins){
-          // les termes qui s'annulent (« + 6² − 6² ») se barrent, puis la deuxième ligne apparaît
-          // chaque terme (« + 6² » et « − 6² ») est barré en diagonale par son propre trait, les deux en même temps
-          const barre = cls => (nu.premier ?? nu.texte).replace(/(\+ ([^ =<>]+²)) (− \2)/, (m, t1, x, t2) => `<span class="${cls}">${t1}</span> <span class="${cls}">${t2}</span>`);
-          cur.num = barre("barre trace"); majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
-          cur.num = barre("barre"); majEtats();
-        }
-        if (nu.suite){
-          // bloc sur deux lignes : la deuxième égalité apparaît après la première
-          cur.ligne2 = nu.suite; cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
-          delete cur.ligne2New; majEtats();
-          if (a.calculFinal){
-            // troisième ligne : le calcul (« AB² = 64 »)
-            cur.ligne2 = nu.suite + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
-            delete cur.ligne2New; majEtats();
-          }
-        }
-      }
+      if (nu && !(await animerValeurs(cur, a, nu))) return null;
       const det = nu ? null : detailAction(a, n, avant);
       if (det){
         // les lignes du calcul apparaissent une par une, en clignotant en blanc
@@ -3457,10 +3518,10 @@ async function executer(i, vitesse, token){
         cur.dapres = true; majEtats();
       }
       if (act.termeRouge) cur.rouge = true;   // le terme (ex. AB) passe en couleur dans ce bloc et y reste
-      if (act.valeursDansBlocs && a0 && estDeduction(a0) && !a0.dapres){ const nu = numerique(a0, n); if (nu) cur.num = nu.premier ?? nu.texte; }   // plusieurs lignes : d'abord la première
+      if (act.valeursDansBlocs && a0 && estDeduction(a0) && !a0.dapres && !a0.ligneValeurs){ const nu = numerique(a0, n); if (nu) cur.num = nu.premier ?? nu.texte; }   // plusieurs lignes : d'abord la première
       // proposition déduite : le bloc s'allume vide ; puis « Donc » apparaît, puis l'égalité apparaît en clignotant
       // (dans « Pythagore : calculer une longueur », « Donc » seulement devant l'égalité de Pythagore)
-      const ded = estDeduction(a0), avecD = ded && connecteursActifs() && (!act.valeursDansBlocs || a0.dapres);
+      const ded = estDeduction(a0), avecD = ded && connecteursActifs() && (!act.valeursDansBlocs || a0.dapres || a0.ligneValeurs);
       if (ded) cur.donc = avecD ? "vide" : "videSans";
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       if (avecD){
