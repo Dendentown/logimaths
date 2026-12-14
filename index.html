@@ -168,6 +168,7 @@ svg#links path.hit:hover + path.vis{stroke:var(--ko)}
 .block .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .25s,color .25s,box-shadow .25s,border-color .25s}
 /* départ */
 .block.start{width:190px;height:60px}
+.block.start .entree{white-space:nowrap}   /* « Triangle ABC : » sur une seule ligne */
 .block.start .face{background:#2d3f73;border:3px solid var(--accent);border-radius:999px;padding:0 28px;font-size:20px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
 /* condition (losange) */
 .block.cond{width:340px;height:160px}
@@ -2677,7 +2678,8 @@ function numeriqueAngles(a, n){
     const fl = [{ texte: a.moins ? ligne(l1, "moins") : ligne(l1, "val"), cote: a.moins ? null : "angB" }];
     return { texte: p + "<br>" + suite, premier: p, suite, flash: fl, flash1: fl };
   }
-  if (dbl && !a.moins) return { texte: ligne(a.texte), flash: [] };   // « BÂC = 180° − 100° » : plus rien à relier à la figure
+  if (dbl && !a.moins) return { texte: ligne(a.texte), flash: [] };
+  if (a.moins) return { texte: ligne(a.texte), flash: [{ texte: ligne(a.texte, "moins"), cote: null }] };   // les « − 100° » clignotent ensemble   // « BÂC = 180° − 100° » : plus rien à relier à la figure
   return { texte: ligne(a.texte), flash: [{ texte: ligne(a.texte, "val"), cote: "angB" }] };
 }
 function numerique(a, n){
@@ -2757,10 +2759,10 @@ function texteBloc(b){
         const h = act.historique && b.hist && b.hist[x] && b.hist[x].length ? `<span class="hist">${b.hist[x].join(" → ")} →</span> ` : "";
         return `<span class="var${val != null ? " change" : ""}${(b.varFlash || []).includes(x) ? " flash" : ""}">${x} = ${h}${txt}</span>`;
       }).join("");
-      return `${act.entree || "n ="} <span class="slot${i != null ? " plein" : ""}">${i != null ? aff(act.nombres[i]) : ""}</span>${vars}`;
+      return `<span class="entree">${act.entree || "n ="}</span> <span class="slot${i != null ? " plein" : ""}">${i != null ? aff(act.nombres[i]) : ""}</span>${vars}`;
     }
     const contenu = b.cur != null ? aff(b.cur) : (i != null ? aff(act.nombres[i]) : "");
-    return `${act.entree || "n ="} <span class="slot${i != null ? " plein" : ""}${b.cur != null && b.cur !== act.nombres[i] ? " change" : ""}">${contenu}</span>`;
+    return `<span class="entree">${act.entree || "n ="}</span> <span class="slot${i != null ? " plein" : ""}${b.cur != null && b.cur !== act.nombres[i] ? " change" : ""}">${contenu}</span>`;
   }
   if (b.type === "cond"){
     const t = texteCondition(act.conditions.find(c => c.key === b.key)?.texte ?? "?");
