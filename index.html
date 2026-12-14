@@ -1367,7 +1367,7 @@ const ACTIVITES = [
   },
   {
     id: "pythagore-hyp",
-    theme: "Géométrie", cachee: true, versionDe: "pythagore-bc", titre: "Pythagore : calculer une longueur (version 2)", valeursDansBlocs: true,
+    theme: "Géométrie", cachee: true, versionDe: "pythagore-bc", titre: "Pythagore : calculer une longueur (version 2)", valeursDansBlocs: true, finRacineNombre: true,
     consigne: "Fais un logigramme qui permet de calculer la longueur <b>BC</b> d'un triangle ABC dont on connaît les longueurs AB et AC. Si le triangle est rectangle, il est toujours rectangle en A.",
     entree: "Le triangle :",
     largeurDepart: 420, hauteurDepart: 146,
@@ -1379,7 +1379,8 @@ const ACTIVITES = [
       { key: "rA", texte: "Est-ce que le triangle ABC est rectangle en A\u00a0?", test: e => !!e.t.droit, sommet: "A" }
     ],
     actions: [
-      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" }
+      { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore", hauteur: 112,
+        calculFinal: t => `BC² = ${fr(r2(t.AB * t.AB + t.AC * t.AC))}` }
     ],
     termeRouge: "BC",
     sorties: [
@@ -2958,6 +2959,11 @@ async function executer(i, vitesse, token){
           delete start.coteFlash;
         }
         cur[champ] = nu.premier ?? nu.texte; majEtats();
+        if (a.dapres && a.calculFinal){
+          // troisième ligne : le carré cherché calculé (« BC² = 25 »)
+          cur.ligne2 = nu.texte + "<br>" + enRouge(a.calculFinal(n)); cur.ligne2New = true; majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
+          delete cur.ligne2New; majEtats();
+        }
         if (nu.suite && a.moins){
           // les termes qui s'annulent (« + 6² − 6² ») se barrent, puis la deuxième ligne apparaît
           // chaque terme (« + 6² » et « − 6² ») est barré en diagonale par son propre trait, les deux en même temps
