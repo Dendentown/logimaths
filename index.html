@@ -2305,9 +2305,9 @@ function dessinerLiens(){
       if (ac && ac.dapres){
         const L = vis.getTotalLength(), q = vis.getPointAtLength(L / 2), d = document.createElement("div");
         d.className = "bulle-fleche"; d.style.left = q.x + "px"; d.style.top = q.y + "px";
-        // d'abord « le théorème de Pythagore » clignote, puis « D'après » apparaît doucement
-        const fl = t.dapres === "flash";
-        d.innerHTML = `<span class="dap${fl ? " cache" : t.dapres === "new" ? " apparait" : ""}">D'après</span><span class="${fl ? "unite clignote" : ""}">${ac.dapres}</span>`;
+        // d'abord « D'après » apparaît doucement (la suite pas encore visible), puis « le théorème de Pythagore » apparaît en clignotant
+        const deb = t.dapres === "new";
+        d.innerHTML = `<span class="dap${deb ? " apparait" : ""}">D'après</span><span class="${deb ? "cache" : t.dapres === "flash" ? "unite clignote" : ""}">${ac.dapres}</span>`;
         ws.appendChild(d);
       }
     }
@@ -2929,9 +2929,9 @@ async function executer(i, vitesse, token){
     else {
       const a0 = cur.type === "act" ? act.actions.find(a => a.key === cur.key) : null;
       if (a0 && a0.dapres){   // « D'après le théorème de Pythagore » reste, même sans les connecteurs
-        // sur la flèche : « le théorème de Pythagore » clignote, puis « D'après » apparaît
-        cur.dapres = "flash"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+        // sur la flèche : « D'après » apparaît, puis « le théorème de Pythagore » clignote
         cur.dapres = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
+        cur.dapres = "flash"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
         cur.dapres = true; majEtats();
       }
       if (act.termeRouge) cur.rouge = true;   // le terme (ex. AB) passe en rouge dans ce bloc et y reste
