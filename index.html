@@ -78,7 +78,11 @@ svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-widt
 .block.lit .rouge{color:#0050d0}
 .apparait{animation:apparait .9s ease-out both}   /* apparaît doucement */
 @keyframes apparait{from{opacity:0}to{opacity:1}}
-.cache{visibility:hidden}   /* garde sa place, pour que le texte ne bouge pas quand il apparaît */
+.cache{visibility:hidden}
+/* apparition douce puis clignotement doux (« le théorème de Pythagore », l'égalité après « Donc ») */
+.clignoteDoux{display:inline-block;color:var(--or);animation:apparait 1s ease-out both,pulseDoux var(--dflash) ease-in-out 1s}
+.segDoux{animation:apparait 1s ease-out both,segBlink var(--dflash) ease-in-out 1s}
+@keyframes pulseDoux{0%,50%,100%{opacity:1}25%,75%{opacity:.45}}   /* garde sa place, pour que le texte ne bouge pas quand il apparaît */
 .bulle-fleche{position:absolute;transform:translate(calc(-100% - 14px),-50%);background:#101a36;border:2px solid #3fc1a5;border-radius:10px;padding:5px 11px;white-space:nowrap;z-index:7;font-weight:700;color:var(--txt);pointer-events:none;font-size:15px}
 .bulle-fleche .dap{display:inline-block;margin-right:.25em}
 @keyframes segBlink{0%,33%,66%,100%{color:#b8860b}16%,50%,83%{color:inherit}}
@@ -2104,6 +2108,9 @@ function avecDonc(t, etat){
   const u = /^[A-ZÀ-Ý][a-zà-ÿ'’]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
   // d'abord la proposition clignote (« Donc » pas encore visible), puis « Donc » apparaît doucement
   if (etat === "flash") return `<span class="donc cache">Donc</span><span class="segflash">${u}</span>`;
+  // bloc action : d'abord « Donc » apparaît (l'égalité pas encore visible), puis l'égalité apparaît en clignotant
+  if (etat === "d1") return `<span class="donc apparait">Donc</span><span class="cache">${u}</span>`;
+  if (etat === "d2") return `<span class="donc">Donc</span><span class="segDoux">${u}</span>`;
   return `<span class="donc${etat === "new" ? " apparait" : ""}">Donc</span>${u}`;
 }
 // les actions sans calcul (une proposition : « AB² + AC² = BC² ») reçoivent « Donc » quand la machine passe dessus
@@ -2317,7 +2324,7 @@ function dessinerLiens(){
         d.className = "bulle-fleche"; d.style.left = q.x + "px"; d.style.top = q.y + "px";
         // d'abord « D'après » apparaît doucement (la suite pas encore visible), puis « le théorème de Pythagore » apparaît en clignotant
         const deb = t.dapres === "new";
-        d.innerHTML = `<span class="dap${deb ? " apparait" : ""}">D'après</span><span class="${deb ? "cache" : t.dapres === "flash" ? "unite clignote" : ""}">${ac.dapres}</span>`;
+        d.innerHTML = `<span class="dap${deb ? " apparait" : ""}">D'après</span><span class="${deb ? "cache" : t.dapres === "flash" ? "clignoteDoux" : ""}">${ac.dapres}</span>`;
         ws.appendChild(d);
       }
     }
@@ -2942,15 +2949,15 @@ async function executer(i, vitesse, token){
       if (a0 && a0.dapres){   // « D'après le théorème de Pythagore » reste, même sans les connecteurs
         // sur la flèche : « D'après » apparaît, puis « le théorème de Pythagore » clignote
         cur.dapres = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
-        cur.dapres = "flash"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+        cur.dapres = "flash"; majEtats(); await attendre(Math.max(2600 * vitesse / VITESSE, vitesse * 2.6)); if (token !== runToken) return null;
         cur.dapres = true; majEtats();
       }
       if (act.termeRouge) cur.rouge = true;   // le terme (ex. AB) passe en rouge dans ce bloc et y reste
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       if (estDeduction(a0) && connecteursActifs()){
-        // proposition déduite : l'égalité clignote, puis « Donc » apparaît dans le bloc et y reste
-        cur.donc = "flash"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
-        cur.donc = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
+        // proposition déduite : « Donc » apparaît dans le bloc, puis l'égalité apparaît en clignotant ; « Donc » y reste
+        cur.donc = "d1"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;
+        cur.donc = "d2"; majEtats(); await attendre(Math.max(2600 * vitesse / VITESSE, vitesse * 2.6)); if (token !== runToken) return null;
         cur.donc = true; majEtats();
       }
     }

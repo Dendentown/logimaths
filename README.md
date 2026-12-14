@@ -134,10 +134,10 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 Sur les figures d'angles, les points sont marqués par une petite croix, avec leur nom juste à côté ; les sommets (O, X, Y) ne sont pas marqués.
 
 ## « Donc » et « D'après »
-- Une action sans calcul (une proposition comme « AB² + AC² = BC² » ou « AB² = BC² − AC² ») : quand la machine passe dessus, la proposition clignote, puis « Donc » apparaît doucement devant elle (même couleur que le texte) et y reste jusqu'à la fin de la vérification. Pas de « Donc » pour « On calcule… » ni pour « k prend la valeur… ».
+- Une action sans calcul (une proposition comme « AB² + AC² = BC² » ou « AB² = BC² − AC² ») : quand la machine passe dessus, « Donc » apparaît doucement (même couleur que le texte), puis la proposition apparaît en clignotant doucement ; « Donc » y reste jusqu'à la fin de la vérification. Pas de « Donc » pour « On calcule… » ni pour « k prend la valeur… ».
 - Une Fin : si la réponse est juste (ou juste mais incomplète), « Donc » apparaît d'abord (« Donc le triangle ABC est constructible »), puis les calculs de la Fin, puis la couleur.
 - Une égalité déduite (« AB² + AC² = BC² », « AB² = BC² − AC² », « a² + b² = c² »…) : une bulle à gauche du bloc reprend l'égalité avec les longueurs connues du triangle à la place de leur nom (« Donc 3² + 4² = BC² ») ; il ne reste que la longueur cherchée. La ligne apparaît, puis chaque longueur connue clignote avec son côté sur la figure (10 avec [BC], puis 6 avec [AC]) ; dans le bloc « AB² + AC² − AC² = BC² − AC² », ce sont les deux « − 6² » qui clignotent ensemble (rien ne clignote sur la figure). « Donc » n'y est que si les connecteurs logiques sont affichés.
-- Les égalités de Pythagore (même quand les connecteurs sont cachés) : avant que le bloc s'allume, une bulle apparaît sur la flèche qui y mène : « D'après » apparaît doucement (même couleur que le texte), puis « le théorème de Pythagore » apparaît en clignotant.
+- Les égalités de Pythagore (même quand les connecteurs sont cachés) : avant que le bloc s'allume, une bulle apparaît sur la flèche qui y mène : « D'après » apparaît doucement (même couleur que le texte), puis « le théorème de Pythagore » apparaît en fondu et clignote doucement.
 
 ## Conditions avec les valeurs
 Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).
