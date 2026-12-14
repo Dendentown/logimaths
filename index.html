@@ -47,7 +47,8 @@ main{flex:1;display:flex;min-height:0}
 .egalBloc > span{white-space:nowrap}
 .egalBloc .g{text-align:right}
 .egalBloc .d{text-align:left}
-.egalBloc .plein{grid-column:1 / -1}   /* une ligne de plus possible : l'égalité avec les valeurs */
+.egalBloc .plein{grid-column:1 / -1}
+.pal.plusieurs{font-size:12.5px;overflow:hidden}   /* une ligne de plus possible : l'égalité avec les valeurs */
 .pal.act{border-color:#3fc1a5;border-radius:4px;font-weight:600}
 .pal.act::before{content:"⚙ ";color:#3fc1a5}
 .var{display:inline-block;margin-left:14px;padding:2px 8px;border-radius:6px;border:2px solid #3fc1a5;font-size:17px;color:#3fc1a5}
@@ -1963,6 +1964,11 @@ function chargerActivite(i){
   if (act.actions){
     if (act.actions.length) pal.insertAdjacentHTML("beforeend", "<h3>Actions</h3>");
     act.actions.forEach(a => pal.appendChild(itemPalette("act", a.key, a.texte)));
+    // un bloc à deux lignes doit tenir dans la colonne : la police rapetisse si besoin
+    requestAnimationFrame(() => pal.querySelectorAll(".pal.plusieurs").forEach(e => {
+      let fs = 12.5; e.style.fontSize = fs + "px";
+      while (e.scrollWidth > e.clientWidth && fs > 8){ fs -= 0.5; e.style.fontSize = fs + "px"; }
+    }));
   }
   pal.insertAdjacentHTML("beforeend", "<h3>Fin</h3>");
   act.sorties.forEach(s => pal.appendChild(itemPalette("out", s.key, s.texte)));
@@ -2103,6 +2109,7 @@ function itemPalette(type, key, texte){
   const d = document.createElement("div");
   d.className = "pal " + type; d.dataset.key = key;
   if (type === "cond") d.innerHTML = `<div class="bord"></div><div class="face">${texteCondition(texte)}</div>`;
+  else if (texte.includes("<br>")){ d.innerHTML = egalitesAlignees({}, texte); d.classList.add("plusieurs"); }   // signes « = » alignés
   else d.innerHTML = texte;
   d.addEventListener("pointerdown", e => dragPalette(e, type, key, texte));
   return d;
