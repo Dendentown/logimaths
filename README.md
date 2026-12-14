@@ -103,6 +103,12 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Condition : « Est-ce que AÔB + BÔC = 180° ? » (ou 90°) ; la bulle montre « 180° = 180° » ou « 170° ≠ 180° » (la somme calculée clignote dans la bulle du calcul), puis « AÔB + BÔC = 180° » / « ≠ ».
 - Fin : « AÔB et BÔC sont supplémentaires » / « ne sont pas supplémentaires » (ou complémentaires). Orange si la question est posée sans avoir calculé la somme avant.
 
+### Angles : supplémentaires ? complémentaires ? (⭐ version 1, ⭐⭐ version 2)
+- Même logigramme que « Supplémentaires ou non ? » (version 1) et « Complémentaires ou non ? » (version 2), mais sans bulles à côté des blocs : le bloc « On calcule AÔB + BÔC » s'écrit avec le calcul (« AÔB + BÔC = 50° + 120° », puis « = 170° », chaque angle clignote avec sa mesure et son arc), et le losange affiche la comparaison sous la question (« 170° ≠ 180° »).
+
+### Triangle : est-il constructible ?
+- Version simplifiée ([AB] toujours le plus grand côté, un seul cas), sans bulles : « On calcule AC + BC » s'écrit « AC + BC = 4 + 4 », « = 8 » dans le bloc, et le losange « Est-ce que AC + BC ≥ AB ? » affiche « 8 < 9 » sous la question (vérification pas à pas comme avant).
+
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
 - Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : d'abord « 9 < 10 » — « ≥ » si c'est vrai, « < » sinon —, puis le 9 clignote avec le résultat du calcul, puis le 10 clignote avec la longueur sur la figure, puis la conclusion « AC + BC < AB »)

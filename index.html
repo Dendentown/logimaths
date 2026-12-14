@@ -48,6 +48,9 @@ main{flex:1;display:flex;min-height:0}
 .egalBloc .g{text-align:right}
 .egalBloc .d{text-align:left}
 .egalBloc .plein{grid-column:1 / -1}
+.valDiamant{display:block;margin-top:4px;font-weight:800;white-space:nowrap}
+.valDiamant.flash{animation:flashLigne var(--dflash) ease-out}
+.egalBloc .calc.flash{animation:flashLigne var(--dflash) ease-out}
 /* termes qui s'annulent : chacun barré par son trait en diagonale « / », tracé d'en bas à gauche vers en haut à droite */
 .barre{position:relative;display:inline-block}
 .barre::after{content:"";position:absolute;inset:0 -1px;background:linear-gradient(to bottom right,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px),currentColor calc(50% + 1.2px),transparent calc(50% + 1.2px))}
@@ -771,6 +774,37 @@ const ACTIVITES = [
     nombres: [[3, 4, 5], [4, 9, 4], [6, 2, 4], [7, 5, 4], [10, 4, 5], [4.5, 6, 3.5], [3, 7, 4], [5, 5, 10], [2.5, 3, 6]]
   },
   {
+    id: "triangle-constructible-fluide",
+    theme: "Géométrie", titre: "Triangle : est-il constructible ?", valeursDansBlocs: true,
+    consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont [AB] est le plus grand côté, est constructible. (Les figures sont à main levée.)",
+    entree: "Triangle ABC :",
+    largeurDepart: 420, hauteurDepart: 132,
+    // chaque valeur est un triangle [AB, AC, BC] où [AB] est toujours le plus grand côté : un seul cas, même dessin pour tous
+    affiche: t => figureMainLeveeAB(t),
+    nomEntree: t => `le triangle n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t, calc: [] }),
+    suiviTests: true,
+    conditions: [
+      { key: "iAB", texte: "Est-ce que AC + BC ≥ AB\u00a0?", test: e => inegalite(e.t[1], e.t[2], e.t[0]), etapes: [{ calc: true }, { cote: "AB" }], valeurs: e => inegaliteValeurs(e.t[1], e.t[2], e.t[0]) }
+    ],
+    actions: [
+      { key: "sACBC", texte: "On calcule AC + BC", f: e => calcule(e, "sACBC"), detail: t => [{ texte: `AC + BC = ${fr(t[1])} + ${fr(t[2])}`, paires: ["AC", "BC"] }, `= ${fr(r2(t[1] + t[2]))}`] }
+    ],
+    sorties: [
+      { key: "oui", texte: "Le triangle ABC est constructible" },
+      { key: "non", texte: "Le triangle ABC n'est pas constructible" }
+    ],
+    attendu: t => attenduConstructible(t),
+    // orange si l'inégalité n'a pas été testée après avoir calculé AC + BC
+    valide: (t, e, fin) => {
+      if (fin !== attenduConstructible(t)) return false;
+      const test = (e.tests || []).find(x => x.key === "iAB");
+      return test && test.calc.includes("sACBC") ? true : "etape";
+    },
+    // constructible, aplati (égalité : constructible), pas constructible
+    nombres: [[5, 3, 4], [9, 4, 4], [10, 5, 5], [7, 4, 5], [12, 5, 6], [6, 2.5, 3.5], [8, 6, 3], [11, 4, 6.5], [6.5, 3, 4]]
+  },
+  {
     id: "triangle-constructible-ab",
     theme: "Géométrie", cachee: true, versionDe: "triangle-constructible", titre: "Triangle constructible (version simplifiée)",
     consigne: "Fais un logigramme qui permet de savoir si un triangle ABC, dont [AB] est le plus grand côté, est constructible. (Les figures sont à main levée.)",
@@ -800,6 +834,74 @@ const ACTIVITES = [
     },
     // constructible, aplati (égalité : constructible), pas constructible
     nombres: [[5, 3, 4], [9, 4, 4], [10, 5, 5], [7, 4, 5], [12, 5, 6], [6, 2.5, 3.5], [8, 6, 3], [11, 4, 6.5], [6.5, 3, 4]]
+  },
+  {
+    id: "angles-sommes",
+    theme: "Géométrie", titre: "Angles : supplémentaires ? complémentaires ?", versionsNumerotees: true, valeursDansBlocs: true,
+    consigne: `Fais un logigramme qui permet de savoir si les angles ${angle("AOB")} et ${angle("BOC")} sont supplémentaires. (Les figures sont à main levée.)`,
+    entree: "La figure :",
+    largeurDepart: 380, hauteurDepart: 150,
+    // chaque valeur : a = AÔB, b = BÔC (mesures écrites), vu = angle AÔC dessiné (figure à main levée : elle ne donne pas la réponse), rot
+    affiche: t => figureDeuxAngles(t),
+    nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t, calc: [] }),
+    suiviTests: true,
+    conditions: [
+      { key: "s180", texte: `Est-ce que ${angle("AOB")} + ${angle("BOC")} = 180°\u00a0?`, test: e => e.t.a + e.t.b === 180,
+        valeurs: e => `${e.t.a + e.t.b}° ${e.t.a + e.t.b === 180 ? "=" : "≠"} 180°` }
+    ],
+    actions: [
+      // la ligne apparaît, puis chaque angle clignote avec sa mesure, ici et sur la figure ; puis le résultat
+      { key: "somme", texte: `On calcule ${angle("AOB")} + ${angle("BOC")}`, f: e => calcule(e, "somme"),
+        detail: t => [{ texte: `${angle("AOB")} + ${angle("BOC")} = ${t.a}° + ${t.b}°`, paires: ["AOB", "BOC"] }, `= ${t.a + t.b}°`] }
+    ],
+    sorties: [
+      { key: "oui", texte: `${angle("AOB")} et ${angle("BOC")} sont supplémentaires` },
+      { key: "non", texte: `${angle("AOB")} et ${angle("BOC")} ne sont pas supplémentaires` }
+    ],
+    attendu: t => t.a + t.b === 180 ? "oui" : "non",
+    // bonne fin : jamais en rouge ; orange si la question n'a pas été posée après avoir calculé la somme
+    valide: (t, e, fin) => {
+      if (fin !== (t.a + t.b === 180 ? "oui" : "non")) return false;
+      const test = (e.tests || []).find(x => x.key === "s180");
+      return test && test.calc.includes("somme") ? true : "etape";
+    },
+    nombres: [{ a: 35, b: 145, vu: 160, rot: 0 }, { a: 50, b: 120, vu: 180, rot: 0 }, { a: 120, b: 60, vu: 196, rot: 0 }, { a: 100, b: 85, vu: 180, rot: -6 },
+              { a: 90, b: 90, vu: 168, rot: -4 }, { a: 65, b: 105, vu: 176, rot: 0 }, { a: 72, b: 108, vu: 190, rot: 4 }, { a: 30, b: 140, vu: 184, rot: -8 }]
+  },
+  {
+    id: "angles-sommes-comp",
+    theme: "Géométrie", cachee: true, versionDe: "angles-sommes", titre: "Angles : supplémentaires ? complémentaires ? (version 2)", valeursDansBlocs: true,
+    consigne: `Fais un logigramme qui permet de savoir si les angles ${angle("AOB")} et ${angle("BOC")} sont complémentaires. (Les figures sont à main levée.)`,
+    entree: "La figure :",
+    largeurDepart: 380, hauteurDepart: 150,
+    // chaque valeur : a = AÔB, b = BÔC (mesures écrites), vu = angle AÔC dessiné (figure à main levée : elle ne donne pas la réponse), rot
+    affiche: t => figureDeuxAngles(t),
+    nomEntree: t => `la figure n°${act.nombres.indexOf(t) + 1}`,
+    etatInitial: t => ({ t, calc: [] }),
+    suiviTests: true,
+    conditions: [
+      { key: "s90", texte: `Est-ce que ${angle("AOB")} + ${angle("BOC")} = 90°\u00a0?`, test: e => e.t.a + e.t.b === 90,
+        valeurs: e => `${e.t.a + e.t.b}° ${e.t.a + e.t.b === 90 ? "=" : "≠"} 90°` }
+    ],
+    actions: [
+      // la ligne apparaît, puis chaque angle clignote avec sa mesure, ici et sur la figure ; puis le résultat
+      { key: "somme", texte: `On calcule ${angle("AOB")} + ${angle("BOC")}`, f: e => calcule(e, "somme"),
+        detail: t => [{ texte: `${angle("AOB")} + ${angle("BOC")} = ${t.a}° + ${t.b}°`, paires: ["AOB", "BOC"] }, `= ${t.a + t.b}°`] }
+    ],
+    sorties: [
+      { key: "oui", texte: `${angle("AOB")} et ${angle("BOC")} sont complémentaires` },
+      { key: "non", texte: `${angle("AOB")} et ${angle("BOC")} ne sont pas complémentaires` }
+    ],
+    attendu: t => t.a + t.b === 90 ? "oui" : "non",
+    // bonne fin : jamais en rouge ; orange si la question n'a pas été posée après avoir calculé la somme
+    valide: (t, e, fin) => {
+      if (fin !== (t.a + t.b === 90 ? "oui" : "non")) return false;
+      const test = (e.tests || []).find(x => x.key === "s90");
+      return test && test.calc.includes("somme") ? true : "etape";
+    },
+    nombres: [{ a: 35, b: 55, vu: 80, rot: 0 }, { a: 40, b: 45, vu: 90, rot: 10 }, { a: 60, b: 30, vu: 100, rot: 5 }, { a: 50, b: 45, vu: 90, rot: 0 },
+              { a: 45, b: 45, vu: 82, rot: 15 }, { a: 30, b: 55, vu: 94, rot: 8 }, { a: 22, b: 68, vu: 97, rot: 0 }, { a: 25, b: 70, vu: 87, rot: 20 }]
   },
   {
     id: "angles-supp-verif",
@@ -1618,7 +1720,7 @@ const MODELES = {
 // angle noté avec un chapeau qui couvre toutes les lettres (ex. ACB)
 function angle(l){ return `<span class="angle">${l}</span>`; }
 // ordre des activités de géométrie dans le menu
-const ORDRE_GEO = ["angles-supp-verif", "angles-supplementaires", "angles-comp-verif", "angles-complementaires", "angles-paralleles", "triangle-constructible", "pythagore-segments", "pythagore-bc", "pythagore-calculs"];
+const ORDRE_GEO = ["angles-supp-verif", "angles-supplementaires", "angles-comp-verif", "angles-complementaires", "angles-sommes", "angles-paralleles", "triangle-constructible", "triangle-constructible-fluide", "pythagore-segments", "pythagore-bc", "pythagore-calculs"];
 const rangGeo = a => { const r = ORDRE_GEO.indexOf(a.id); return r < 0 ? 99 : r; };
 // logigrammes corrigés (bouton « Résolution »)
 const SOLUTIONS = {
@@ -1639,6 +1741,12 @@ const SOLUTIONS = {
   "angles-comp-verif": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"somme"},{id:11,type:"cond",x:300,y:340,key:"s90"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },
   "triangle-constructible-ab": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"sACBC"},{id:11,type:"cond",x:300,y:340,key:"iAB"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },
+  "angles-sommes": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"somme"},{id:11,type:"cond",x:300,y:340,key:"s180"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },
+  "angles-sommes-comp": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"somme"},{id:11,type:"cond",x:300,y:340,key:"s90"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },
+  "triangle-constructible-fluide": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"act",x:310,y:200,key:"sACBC"},{id:11,type:"cond",x:300,y:340,key:"iAB"},{id:12,type:"out",x:300,y:560,key:"oui"},{id:13,type:"out",x:640,y:520,key:"non"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"next",to:11},{from:11,port:"oui",to:12},{from:11,port:"non",to:13}] },
   "triangle-constructible": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"sABAC"},{id:12,type:"cond",x:300,y:610,key:"iBC"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"sABBC"},{id:22,type:"cond",x:760,y:610,key:"iAC"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"sACBC"},{id:32,type:"cond",x:1220,y:610,key:"iAB"},{id:98,type:"out",x:760,y:920,key:"oui"},{id:99,type:"out",x:1520,y:780,key:"non"},{id:97,type:"out",x:1520,y:420,key:"absurde"}], links: [{from:30,port:"non",to:97},{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"oui",to:98},{from:12,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"oui",to:98},{from:22,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"oui",to:98},{from:32,port:"non",to:99}] },
   "pythagore-reciproque-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:11,type:"act",x:310,y:200,key:"cBC"},{id:12,type:"act",x:310,y:340,key:"sABAC"},{id:13,type:"cond",x:300,y:490,key:"egalA"},{id:14,type:"out",x:300,y:760,key:"rectA"},{id:99,type:"out",x:640,y:700,key:"nonrect"}],
@@ -2319,7 +2427,12 @@ function texteBloc(b){
     const t = texteCondition(act.conditions.find(c => c.key === b.key)?.texte ?? "?");
     // le segment (ou le côté) de la question clignote en même temps que sur la figure
     // (le tout dans un seul span : la face est en colonne, sinon le segment partirait sur sa propre ligne)
-    return b.motFlash ? `<span>${t.replace(b.motFlash, `<span class="segflash">${b.motFlash}</span>`)}</span>` : t;
+    const q = b.motFlash ? `<span>${t.replace(b.motFlash, `<span class="segflash">${b.motFlash}</span>`)}</span>` : t;
+    if (act.valeursDansBlocs && b.valLigne){
+      const l = (b.valLignes || [b.valLigne])[0];
+      return `${q}<span class="valDiamant${b.valFlash && !(b.valLignes && b.valLignes.length > 1) ? " flash" : ""}">${l}</span>`;
+    }
+    return q;
   }
   if (b.type === "act"){
     let t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
@@ -2332,6 +2445,15 @@ function texteBloc(b){
       return `<span>${t}</span><span class="${b.ligne2New ? "apparait" : ""}">${l2}</span>`;
     }
     if (!b.bulle) return `<span>${t}</span>`;
+    if (act.valeursDansBlocs){
+      const rangs = b.bulle.map((l, k) => {
+        const fl = k === b.bulleNew || (b.bulleFlash || []).includes(k) ? " flash" : "";
+        const m = /^(.*?)\s*= (.*)$/.exec(l);
+        if (!m) return `<span class="plein calc${fl}">${l}</span>`;
+        return `<span class="g calc${fl}">${m[1]}</span><span class="calc${fl}">=</span><span class="d calc${fl}">${m[2]}</span>`;
+      }).join("");
+      return `<span class="egalBloc">${rangs}</span>`;
+    }
     // bulle à droite du bloc : les lignes du calcul, alignées sur le signe égal
     const lignes = b.bulle.map((l, k) => {
       const m = /^(.*?)\s*= (.*)$/.exec(l), fl = k === b.bulleNew || (b.bulleFlash || []).includes(k) ? " flash" : "";
@@ -2849,11 +2971,11 @@ function majEtats(){
     if (b.type === "cond"){
       // bulle à gauche du losange : la comparaison des valeurs (ex. « 60,84 ≠ 61 »)
       let bu = el.querySelector(":scope > .bulle");
-      if (b.valLigne){
+      if (b.valLigne && !act.valeursDansBlocs){
         if (!bu){ bu = document.createElement("div"); bu.className = "bulle bulle-cond"; el.appendChild(bu); }
         bu.innerHTML = (b.valLignes || [b.valLigne]).map((l, k, t) => `<div class="valcond${b.valFlash && k === t.length - 1 ? " flash" : ""}">${l}</div>`).join("");
       } else if (bu) bu.remove();
-      el.classList.toggle("abulle", !!b.valLigne);
+      el.classList.toggle("abulle", !!b.valLigne && !act.valeursDansBlocs);
     }
     // bulle à gauche du bloc ; s'il n'y a pas la place (bloc collé au bord gauche), elle passe à droite
     el.querySelectorAll(".bulle").forEach(bu => bu.classList.toggle("adroite", b.x < bu.offsetWidth + 24));
@@ -2871,7 +2993,7 @@ function majEtats(){
     }
     if (b.type === "out") el.classList.toggle("calcul", !!b.extra);
     // un bloc qui affiche ses calculs passe devant tous les autres blocs
-    el.classList.toggle("abulle", !!b.bulle);
+    el.classList.toggle("abulle", !!b.bulle && !act.valeursDansBlocs);
     el.querySelectorAll(".plabel").forEach(lb => lb.classList.toggle("lit", b.portLit === lb.dataset.port));
   });
   dessinerLiens();
