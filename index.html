@@ -73,8 +73,9 @@ svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-widt
 .segflash{animation:segBlink var(--dflash) ease-in-out}
 /* « Donc » dans un bloc (action sans calcul, Fin juste) ; « D'après … » sur la flèche avant un bloc */
 .donc{display:inline-block;margin-right:.28em}
-.rouge{color:#ff4d4d;font-weight:800}
-.block.lit .rouge{color:#e0001b}
+/* terme suivi pendant le calcul (AB) : en bleu, comme le « ? » de la figure (classe « rouge » gardée pour le code) */
+.rouge{color:#5aa2ff;font-weight:800}
+.block.lit .rouge{color:#0050d0}
 .apparait{animation:apparait .9s ease-out both}   /* apparaît doucement */
 @keyframes apparait{from{opacity:0}to{opacity:1}}
 .cache{visibility:hidden}   /* garde sa place, pour que le texte ne bouge pas quand il apparaît */
@@ -1235,7 +1236,7 @@ const ACTIVITES = [
     ],
     actions: [
       { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
-      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²", f: e => ({ ...e, moins: e.eq === "BC" }) },
+      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²", moins: "AC", f: e => ({ ...e, moins: e.eq === "BC" }) },
       { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" && !!e.moins }) }
     ],
     termeRouge: "AB",
@@ -1838,7 +1839,7 @@ function figureLongueur(t){
   const P = sommets(a, t.b, t.c);
   // l'angle droit est en face de l'hypoténuse
   const droit = ({ a: "A", b: "B", c: "C" })[t.hyp] || null;
-  return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, droit, sansSommets: true, W: 150, H: 112, pad: 28, ecart: 13,
+  return dessinTriangle(P, { rot: ROTATIONS[i % 8], numero: i + 1, droit, sansSommets: true, W: 150, H: 112, pad: 28, ecart: 13, alias: { AB: "c", AC: "b", BC: "a" },
     longueurs: [["B","C", "a=?", "#3d8bff"], ["A","C", "b=" + fr(t.b)], ["A","B", "c=" + fr(t.c)]] });
 }
 // triangle ABC dont on cherche AB (« ? » en bleu) ; AC et BC sont connus
@@ -2118,10 +2119,26 @@ function detailAction(a, n, avant){
   if (!estDeduction(a) || !a.texte.includes("=") || !n || Array.isArray(n) || typeof n !== "object") return null;
   const connues = Object.fromEntries(Object.entries(n).filter(([k, v]) => /^(AB|AC|BC|[abc])$/.test(k) && typeof v === "number"));
   if (!Object.keys(connues).length) return null;
-  const ligne = a.texte.replace(/(AB|AC|BC|\b[abc])²/g, (m, k) => !(k in connues) ? m : k === act.termeRouge ? `<span class="rouge">${fr(connues[k])}</span>²` : fr(connues[k]) + "²");
-  if (ligne === a.texte) return null;
-  const l2 = enRouge(ligne);
-  return [connecteursActifs() ? `<span class="donc">Donc</span>${l2}` : l2];
+  // une version de la ligne où les longueurs du côté k clignotent (k = null : aucune)
+  // moins = true : ce sont les termes soustraits « − 6² » (signe et carré compris) qui clignotent
+  const rendre = (flash, moins) => {
+    const l = a.texte.replace(/(− )?(AB|AC|BC|\b[abc])²/g, (m, mo, k) => {
+      if (!(k in connues)) return m;
+      let nb = fr(connues[k]);
+      if (k === flash && !moins) nb = `<span class="unite clignote">${nb}</span>`;
+      if (k === act.termeRouge) nb = `<span class="rouge">${nb}</span>`;
+      const terme = (mo || "") + nb + "²";
+      return k === flash && moins && mo ? `<span class="unite clignote">${terme}</span>` : terme;
+    });
+    const l2 = enRouge(l);
+    return connecteursActifs() ? `<span class="donc">Donc</span>${l2}` : l2;
+  };
+  const cotes = [...new Set([...a.texte.matchAll(/(AB|AC|BC|\b[abc])²/g)].map(m => m[1]).filter(k => k in connues))];
+  if (!cotes.length) return null;
+  // la ligne apparaît, puis chaque longueur connue clignote avec son côté sur la figure (10 avec [BC], puis 6 avec [AC]…)
+  // bloc où l'on soustrait des deux côtés (a.moins = côté soustrait) : seuls les « − 6² » des deux membres clignotent
+  if (a.moins && a.moins in connues) return [{ texte: rendre(null), flash: [{ texte: rendre(a.moins, true), cote: a.moins }] }];
+  return [{ texte: rendre(null), flash: cotes.map(k => ({ texte: rendre(k), cote: k })) }];
 }
 const estDeduction = a => a && !/^On |prend la valeur/.test(a.texte);
 function texteBloc(b){
@@ -2760,6 +2777,18 @@ async function executer(i, vitesse, token){
         // les lignes du calcul apparaissent une par une, en clignotant en blanc
         cur.bulle = [];
         for (const l of det){
+          if (typeof l === "object" && l.flash){
+            cur.bulle.push(l.texte); cur.bulleNew = cur.bulle.length - 1; majEtats();
+            await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.3)); if (token !== runToken) return null;
+            delete cur.bulleNew;
+            for (const f of l.flash){
+              cur.bulle[cur.bulle.length - 1] = f.texte; start.coteFlash = f.cote; majEtats();
+              await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
+              delete start.coteFlash;
+            }
+            cur.bulle[cur.bulle.length - 1] = l.texte; majEtats();
+            continue;
+          }
           if (typeof l === "object" && l.paires){
             // ligne avec des longueurs : elle apparaît, puis chaque côté clignote avec son nombre,
             // ici et sur la figure du Début (AB avec 5 et le segment [AB], puis AC avec 6…)
@@ -2899,7 +2928,7 @@ async function executer(i, vitesse, token){
     if (cur.type === "cond"){ await pause(delai(cur) / 2); if (token !== runToken) return null; }
     else {
       const a0 = cur.type === "act" ? act.actions.find(a => a.key === cur.key) : null;
-      if (a0 && a0.dapres && connecteursActifs()){
+      if (a0 && a0.dapres){   // « D'après le théorème de Pythagore » reste, même sans les connecteurs
         // sur la flèche : « le théorème de Pythagore » clignote, puis « D'après » apparaît
         cur.dapres = "flash"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
         cur.dapres = "new"; majEtats(); await attendre(Math.max(1000 * vitesse / VITESSE, vitesse * 1.1)); if (token !== runToken) return null;

@@ -56,13 +56,13 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Troisième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ version simplifiée → ⭐⭐ encore plus simplifiée → normale).
 - Triangle ABC ; s'il est rectangle, l'hypoténuse est toujours [BC] : un seul cas. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), « AB² = BC² − AC² », Fin « AB = √(BC² − AC²) » ou « On ne peut pas utiliser le théorème de Pythagore ».
 
-- ⭐⭐ : entre « AB² + AC² = BC² » et « AB² = BC² − AC² », un bloc « AB² + AC² − AC² = BC² − AC² » (on enlève AC² des deux côtés ; sans lui, la réponse est orange). Pendant la vérification, AB (les lettres seulement, pas le carré ; ou sa longueur dans les bulles et le calcul de la Fin) s'écrit en rouge dès que le bloc s'allume, et le reste.
+- ⭐⭐ : entre « AB² + AC² = BC² » et « AB² = BC² − AC² », un bloc « AB² + AC² − AC² = BC² − AC² » (on enlève AC² des deux côtés ; sans lui, la réponse est orange). Pendant la vérification, AB (les lettres seulement, pas le carré ; ou sa longueur dans les bulles et le calcul de la Fin) s'écrit en bleu dès que le bloc s'allume, et le reste.
 
 ### Théorème de Pythagore (⭐⭐⭐ calculer l'hypoténuse)
 - Quatrième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ → ⭐⭐ → ⭐⭐⭐ → normale).
 - Triangle ABC, rectangle en A ou pas rectangle ; on connaît AB et AC et on cherche l'hypoténuse BC (« ? » en bleu). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), Fin « BC = √(AB² + AC²) » (puis le calcul) ou « On ne peut pas utiliser le théorème de Pythagore ».
 
-- AB (ou sa longueur, sans le carré) s'écrit en rouge pendant la vérification, comme en ⭐⭐.
+- AB (ou sa longueur, sans le carré) s'écrit en bleu pendant la vérification, comme en ⭐⭐.
 
 ### Théorème de Pythagore 2 (cachée : c'est la ⭐ version simplifiée de Théorème de Pythagore)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`
@@ -136,8 +136,8 @@ Sur les figures d'angles, les points sont marqués par une petite croix, avec le
 ## « Donc » et « D'après »
 - Une action sans calcul (une proposition comme « AB² + AC² = BC² » ou « AB² = BC² − AC² ») : quand la machine passe dessus, la proposition clignote, puis « Donc » apparaît doucement devant elle (même couleur que le texte) et y reste jusqu'à la fin de la vérification. Pas de « Donc » pour « On calcule… » ni pour « k prend la valeur… ».
 - Une Fin : si la réponse est juste (ou juste mais incomplète), « Donc » apparaît d'abord (« Donc le triangle ABC est constructible »), puis les calculs de la Fin, puis la couleur.
-- Une égalité déduite (« AB² + AC² = BC² », « AB² = BC² − AC² », « a² + b² = c² »…) : une bulle à gauche du bloc reprend l'égalité avec les longueurs connues du triangle à la place de leur nom (« Donc 3² + 4² = BC² ») ; il ne reste que la longueur cherchée. « Donc » n'y est que si les connecteurs logiques sont affichés.
-- Les égalités de Pythagore : avant que le bloc s'allume, une bulle apparaît sur la flèche qui y mène : « le théorème de Pythagore » clignote, puis « D'après » apparaît doucement devant (même couleur que le texte).
+- Une égalité déduite (« AB² + AC² = BC² », « AB² = BC² − AC² », « a² + b² = c² »…) : une bulle à gauche du bloc reprend l'égalité avec les longueurs connues du triangle à la place de leur nom (« Donc 3² + 4² = BC² ») ; il ne reste que la longueur cherchée. La ligne apparaît, puis chaque longueur connue clignote avec son côté sur la figure (10 avec [BC], puis 6 avec [AC]) ; dans le bloc « AB² + AC² − AC² = BC² − AC² », ce sont les deux « − 6² » qui clignotent ensemble, avec [AC]. « Donc » n'y est que si les connecteurs logiques sont affichés.
+- Les égalités de Pythagore (même quand les connecteurs sont cachés) : avant que le bloc s'allume, une bulle apparaît sur la flèche qui y mène : « le théorème de Pythagore » clignote, puis « D'après » apparaît doucement devant (même couleur que le texte).
 
 ## Conditions avec les valeurs
 Toutes les conditions sont des questions : « Est-ce que le triangle est rectangle ? », « Est-ce que BC² = AB² + AC² ? » (l'égalité est écrite sur une seule ligne, sous « Est-ce que »).
