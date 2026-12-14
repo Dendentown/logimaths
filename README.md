@@ -52,17 +52,11 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Conditions : « Le triangle ABC est rectangle en A », « Le triangle ABC est rectangle en B », « Le triangle ABC est rectangle en C »
 - Fin : « BC² = AB² + AC² », « AC² = AB² + BC² », « AB² = AC² + BC² », « On ne peut pas conclure avec le théorème de Pythagore »
 
-### Théorème de Pythagore (⭐⭐ encore plus simplifiée)
-- Troisième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ version simplifiée → ⭐⭐ encore plus simplifiée → normale).
-- Triangle ABC ; s'il est rectangle, l'hypoténuse est toujours [BC] : un seul cas. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), « AB² = BC² − AC² », Fin « AB = √(BC² − AC²) » ou « On ne peut pas utiliser le théorème de Pythagore ».
-
-- ⭐⭐ : entre « AB² + AC² = BC² » et « AB² = BC² − AC² », un bloc « AB² + AC² − AC² = BC² − AC² » (on enlève AC² des deux côtés ; sans lui, la réponse est orange). Pendant la vérification, AB (les lettres seulement, pas le carré ; ou sa longueur dans les bulles et le calcul de la Fin) s'écrit en bleu dès que le bloc s'allume, et le reste.
-
-### Théorème de Pythagore (⭐⭐⭐ calculer l'hypoténuse)
-- Quatrième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ → ⭐⭐ → ⭐⭐⭐ → normale).
-- Triangle ABC, rectangle en A ou pas rectangle ; on connaît AB et AC et on cherche l'hypoténuse BC (« ? » en bleu). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), Fin « BC = √(AB² + AC²) » (puis le calcul) ou « On ne peut pas utiliser le théorème de Pythagore ».
-
-- BC, la longueur cherchée (les lettres, sans le carré), s'écrit en bleu pendant la vérification.
+### Pythagore : calculer une longueur (⭐ version 1, ⭐⭐ version 2)
+- Activité à part (dans le menu après « Théorème de Pythagore ») ; le bouton ⭐ passe de la version 1 à la version 2 et revient.
+- Version 1 : triangle ABC, rectangle en A ou pas rectangle ; on cherche AB (hypoténuse [BC]). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² », « AB² + AC² − AC² = BC² − AC² », « AB² = BC² − AC² », Fin « AB = √(BC² − AC²) ». AB en bleu.
+- Version 2 : on cherche l'hypoténuse BC. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² », Fin « BC = √(AB² + AC²) ». BC en bleu.
+- Pas de bulles à côté des blocs : les valeurs sont écrites dans les blocs. L'égalité de Pythagore garde sa ligne en lettres, et une deuxième ligne apparaît avec les longueurs connues (« Donc AB² + 6² = 10² ») ; les blocs suivants et la Fin s'écrivent directement avec les valeurs (« Donc AB² + 6² − 6² = 10² − 6² », « Donc AB = √(10² − 6²) », puis « AB = √64 », « AB = 8 »). Chaque longueur connue clignote avec son côté sur la figure (les « − 6² » clignotent ensemble, sans rien sur la figure).
 
 ### Théorème de Pythagore 2 (cachée : c'est la ⭐ version simplifiée de Théorème de Pythagore)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`
