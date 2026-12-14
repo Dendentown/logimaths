@@ -806,7 +806,7 @@ const ACTIVITES = [
   },
   {
     id: "triangle-angles",
-    theme: "Géométrie", titre: "Triangle constructible : somme des angles", valeursDansBlocs: true,
+    theme: "Géométrie", titre: "Triangle constructible : somme des angles", valeursDansBlocs: true, bulleConditions: true,
     consigne: `Fais un logigramme qui permet de savoir si un triangle ABC, dont on connaît les mesures des trois angles ${angle("BAC")}, ${angle("ABC")} et ${angle("ACB")}, est constructible. (Les figures sont à main levée.)`,
     entree: "Triangle ABC :",
     largeurDepart: 420, hauteurDepart: 140,
@@ -2520,7 +2520,7 @@ function texteBloc(b){
     // le segment (ou le côté) de la question clignote en même temps que sur la figure
     // (le tout dans un seul span : la face est en colonne, sinon le segment partirait sur sa propre ligne)
     const q = b.motFlash ? `<span>${t.replace(b.motFlash, `<span class="segflash">${b.motFlash}</span>`)}</span>` : t;
-    if (act.valeursDansBlocs && b.valLigne){
+    if (act.valeursDansBlocs && !act.bulleConditions && b.valLigne){
       const l = (b.valLignes || [b.valLigne])[0];
       return `${q}<span class="valDiamant${b.valFlash && !(b.valLignes && b.valLignes.length > 1) ? " flash" : ""}">${l}</span>`;
     }
@@ -3063,11 +3063,11 @@ function majEtats(){
     if (b.type === "cond"){
       // bulle à gauche du losange : la comparaison des valeurs (ex. « 60,84 ≠ 61 »)
       let bu = el.querySelector(":scope > .bulle");
-      if (b.valLigne && !act.valeursDansBlocs){
+      if (b.valLigne && (!act.valeursDansBlocs || act.bulleConditions)){   // act.bulleConditions : la comparaison reste dans une bulle à côté du losange
         if (!bu){ bu = document.createElement("div"); bu.className = "bulle bulle-cond"; el.appendChild(bu); }
         bu.innerHTML = (b.valLignes || [b.valLigne]).map((l, k, t) => `<div class="valcond${b.valFlash && k === t.length - 1 ? " flash" : ""}">${l}</div>`).join("");
       } else if (bu) bu.remove();
-      el.classList.toggle("abulle", !!b.valLigne && !act.valeursDansBlocs);
+      el.classList.toggle("abulle", !!b.valLigne && (!act.valeursDansBlocs || act.bulleConditions));
     }
     // bulle à gauche du bloc ; s'il n'y a pas la place (bloc collé au bord gauche), elle passe à droite
     el.querySelectorAll(".bulle").forEach(bu => bu.classList.toggle("adroite", b.x < bu.offsetWidth + 24));
