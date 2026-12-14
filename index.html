@@ -1133,7 +1133,7 @@ const ACTIVITES = [
   {
     id: "triangle-isocele",
     theme: "Géométrie", titre: "Triangle isocèle : calculer un angle",
-    consigne: `Fais un logigramme qui permet de calculer l'angle ${angle("ACB")} à partir de l'angle ${angle("ABC")} quand c'est possible. (Les figures sont à main levée.)`,
+    consigne: `Fais un logigramme qui permet de calculer l'angle au sommet ${angle("BAC")} à partir de l'angle ${angle("ABC")} quand c'est possible. (Les figures sont à main levée.)`,
     entree: "Triangle ABC :",
     largeurDepart: 400, hauteurDepart: 140,
     // chaque valeur : B = mesure de l'angle en B, iso = codé isocèle en A (AB = AC), dx = décalage du sommet A (figure à main levée)
@@ -1147,16 +1147,16 @@ const ACTIVITES = [
     ],
     actions: [],
     sorties: [
-      { key: "egal", texte: `${angle("ACB")} = ${angle("ABC")}` },
-      { key: "nc", texte: `On ne peut pas calculer ${angle("ACB")}` }
+      { key: "egal", texte: `${angle("BAC")} = 180° − 2 × ${angle("ABC")}` },
+      { key: "nc", texte: `On ne peut pas calculer ${angle("BAC")}` }
     ],
     attendu: t => t.iso ? "egal" : "nc",
-    // bonne fin sans avoir vérifié que le triangle est isocèle : il manque une étape (orange)
+    // isocèle en A : BÂC = 180° − 2 × AB̂C ; bonne fin sans avoir vérifié que le triangle est isocèle : il manque une étape (orange)
     valide: (t, e, fin) => {
       if (fin !== (t.iso ? "egal" : "nc")) return false;
       return fin === "egal" && !(e.tests || []).some(x => x.key === "iso") ? "etape" : true;
     },
-    detailFin: (t, fin) => fin === "egal" ? [`${angle("ACB")} = ${t.B}°`] : null,
+    detailFin: (t, fin) => fin === "egal" ? [`${angle("BAC")} = 180° − 2 × ${t.B}°`, `${angle("BAC")} = ${180 - 2 * t.B}°`] : null,
     // isocèles : 5 ; pas isocèles : 3 (dont 2 qui en ont l'air)
     nombres: [{ B: 50, iso: true, dx: 0 }, { B: 40, iso: false, dx: 0 }, { B: 70, iso: true, dx: 8 }, { B: 65, iso: true, dx: -6 },
               { B: 55, iso: false, dx: 24 }, { B: 35, iso: true, dx: 4 }, { B: 75, iso: false, dx: -3 }, { B: 45, iso: true, dx: -10 }]
@@ -2188,7 +2188,7 @@ function figureSegments(t){
 const FORMES = [[5, 4.2, 3.6], [4.6, 5, 3.4], [5, 3.6, 4.4]];
 // à main levée, toujours le même dessin : [AB] en bas (le plus long), C au-dessus
 // triangle ABC (à main levée) : sommet A en haut, base [BC] ; codage AB = AC s'il est isocèle en A ;
-// angle en B : arc blanc et sa mesure ; angle en C (cherché) : arc bleu et « ? »
+// angle en B : arc blanc et sa mesure ; angle au sommet A (cherché) : arc bleu et « ? »
 function figureIsocele(t){
   const i = act.nombres.indexOf(t), W = 190, H = 124, f = v => v.toFixed(1);
   const P = { B: [28, 106], C: [162, 106] }, h = Math.min(82, Math.max(34, Math.tan(t.B * Math.PI / 180) * 67));
@@ -2213,7 +2213,7 @@ function figureIsocele(t){
     return `<path d="M${f(p1[0])} ${f(p1[1])} A${R} ${R} 0 0 ${d > 0 ? 1 : 0} ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="${couleur}" stroke-width="1.8"/>`
       + `<text x="${f(q[0])}" y="${f(q[1])}" font-size="10" font-weight="800" fill="${couleur}" text-anchor="middle" dominant-baseline="central">${mes}</text>`;
   };
-  svg += arc("B", "C", "A", `${t.B}°`, "currentColor", 15) + arc("C", "A", "B", "?", "#3d8bff", 15);
+  svg += arc("B", "C", "A", `${t.B}°`, "currentColor", 15) + arc("A", "B", "C", "?", "#3d8bff", 12);
   return svg + "</svg>";
 }
 // triangle ABC toujours dessiné pareil (à main levée), avec un arc et la mesure de chaque angle (classes cote-BAC, cote-ABC, cote-ACB)
