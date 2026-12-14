@@ -56,9 +56,13 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 - Troisième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ version simplifiée → ⭐⭐ encore plus simplifiée → normale).
 - Triangle ABC ; s'il est rectangle, l'hypoténuse est toujours [BC] : un seul cas. « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), « AB² = BC² − AC² », Fin « AB = √(BC² − AC²) » ou « On ne peut pas utiliser le théorème de Pythagore ».
 
+- ⭐⭐ : entre « AB² + AC² = BC² » et « AB² = BC² − AC² », un bloc « AB² + AC² − AC² = BC² − AC² » (on enlève AC² des deux côtés ; sans lui, la réponse est orange). Pendant la vérification, AC² (et sa longueur dans les bulles et le calcul de la Fin) s'écrit en rouge dès que le bloc s'allume, et le reste.
+
 ### Théorème de Pythagore (⭐⭐⭐ calculer l'hypoténuse)
 - Quatrième appui sur ⭐ dans « Théorème de Pythagore » (normale → ⭐ → ⭐⭐ → ⭐⭐⭐ → normale).
 - Triangle ABC, rectangle en A ou pas rectangle ; on connaît AB et AC et on cherche l'hypoténuse BC (« ? » en bleu). « Est-ce que le triangle ABC est rectangle en A ? », « AB² + AC² = BC² » (« D'après le théorème de Pythagore » sur la flèche), Fin « BC = √(AB² + AC²) » (puis le calcul) ou « On ne peut pas utiliser le théorème de Pythagore ».
+
+- AC² (et sa longueur dans les bulles et le calcul de la Fin) s'écrit en rouge pendant la vérification, comme en ⭐⭐.
 
 ### Théorème de Pythagore 2 (cachée : c'est la ⭐ version simplifiée de Théorème de Pythagore)
 - Les côtés sont notés a, b, c ; on connaît b et c, a = ? (en bleu sur la figure). Entrée : `Le triangle : [   ]`

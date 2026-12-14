@@ -75,6 +75,8 @@ svg .cote.clignote{animation:clignoteAngle var(--dflash) ease-in-out;stroke-widt
 .donc{display:inline-block;font-style:italic;font-weight:800;color:var(--accent);margin-right:.28em}
 .block.lit .donc{color:#8a5d00}
 .block .bulle .donc,.block.lit .bulle .donc{color:var(--accent)}
+.rouge{color:#ff4d4d;font-weight:800}
+.block.lit .rouge{color:#e0001b}
 .block.out.ok .donc,.block.out.etape .donc{color:inherit}
 .apparait{animation:apparait .7s ease-out}
 @keyframes apparait{0%{opacity:0;transform:scale(1.7)}60%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
@@ -1235,8 +1237,10 @@ const ACTIVITES = [
     ],
     actions: [
       { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
-      { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" }) }
+      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²", f: e => ({ ...e, moins: e.eq === "BC" }) },
+      { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" && !!e.moins }) }
     ],
+    termeRouge: "AC",
     sorties: [
       { key: "fBC", texte: "AB = " + rac("BC² − AC²") },
       { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
@@ -1247,7 +1251,12 @@ const ACTIVITES = [
       if (fin === "fBC" && !(e.eq === "BC" && e.isoleBC)) return "etape";
       return true;
     },
-    detailFin: (t, fin) => ACTIVITES.find(a => a.id === "pythagore-segments").detailFin(t, fin),
+    // comme la version normale, avec la longueur AC en rouge
+    detailFin: (t, fin) => {
+      if (fin !== "fBC") return null;
+      const sq = t.BC * t.BC - t.AC * t.AC, ab = Math.sqrt(sq);
+      return ["AB = " + rac(`${fr(t.BC)}² − <span class="rouge">${fr(t.AC)}²</span>`), "AB = " + rac(fr(r2(sq))), Number.isInteger(ab) ? `AB = ${ab}` : `AB ≈ ${fr(r2(ab))}`];
+    },
     bilan: (t, e) => ACTIVITES.find(a => a.id === "pythagore-segments").bilan(t, e),
     nombres: [{ AC: 6, BC: 10, hyp: "BC" }, { AC: 5, BC: 13, hyp: "BC" }, { AC: 4, BC: 6, hyp: null, ABdessin: 5 }, { AC: 8, BC: 17, hyp: "BC" },
               { AC: 3, BC: 5, hyp: "BC" }, { AC: 5, BC: 7, hyp: null, ABdessin: 6.2 }, { AC: 9, BC: 15, hyp: "BC" }, { AC: 12, BC: 13, hyp: "BC" }]
@@ -1268,6 +1277,7 @@ const ACTIVITES = [
     actions: [
       { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" }
     ],
+    termeRouge: "AC",
     sorties: [
       { key: "fBC", texte: "BC = " + rac("AB² + AC²") },
       { key: "nc", texte: "On ne peut pas utiliser le théorème de Pythagore" }
@@ -1281,7 +1291,7 @@ const ACTIVITES = [
     detailFin: (t, fin) => {
       if (fin !== "fBC") return null;
       const sq = t.AB * t.AB + t.AC * t.AC, bc = Math.sqrt(sq);
-      return ["BC = " + rac(`${fr(t.AB)}² + ${fr(t.AC)}²`), "BC = " + rac(fr(r2(sq))), Number.isInteger(bc) ? `BC = ${bc}` : `BC ≈ ${fr(r2(bc))}`];
+      return ["BC = " + rac(`${fr(t.AB)}² + <span class="rouge">${fr(t.AC)}²</span>`), "BC = " + rac(fr(r2(sq))), Number.isInteger(bc) ? `BC = ${bc}` : `BC ≈ ${fr(r2(bc))}`];
     },
     bilan: t => {
       if (!t.droit) return "Le triangle ABC n'est pas rectangle : on ne peut pas utiliser le théorème de Pythagore.";
@@ -1531,8 +1541,8 @@ const SOLUTIONS = {
   "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
-  "pythagore-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
-    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:99}] },
+  "pythagore-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:13,type:"act",x:310,y:590,key:"moinsAC"},{id:12,type:"act",x:310,y:730,key:"isoBC"},{id:15,type:"out",x:300,y:870,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:13},{from:13,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-hyp": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:15,type:"out",x:300,y:600,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
@@ -1900,7 +1910,7 @@ function etatInitial(){
   blocks = []; links = []; nextId = 1;
 }
 // états de la vérification en cours (lumières, bulles, clignotements) : jamais enregistrés
-const TRANSITOIRES = ["donc", "dapres", "lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
+const TRANSITOIRES = ["rouge", "donc", "dapres", "lit", "res", "stuck", "portLit", "val", "cur", "extra", "extraNew", "revele", "valLigne", "valLignes", "valFlash", "bulleFlash", "varFlash", "figFlash", "uniteFlash", "coteFlash", "bulle", "bulleNew", "bulleChiffre", "chiffreFlash", "chiffreVar", "hist", "angleFlash", "motFlash"];
 function sauver(){
   if (typeof Classe !== "undefined" && Classe.lecture) return;   // on regarde un autre logigramme : rien à enregistrer
   if (typeof Classe !== "undefined") Classe.envoyerLogi();
@@ -2086,6 +2096,8 @@ function itemPalette(type, key, texte){
 
 /* ===================== Rendu ===================== */
 // « Donc » devant la proposition (« Le triangle… » devient « Donc le triangle… ») ; il apparaît en grossissant
+// le terme suivi pendant le calcul (act.termeRouge, ex. « AC² ») écrit en rouge
+const enRouge = t => act.termeRouge ? t.split(act.termeRouge + "²").join(`<span class="rouge">${act.termeRouge}²</span>`) : t;
 function avecDonc(t, etat){
   const u = /^[A-ZÀ-Ý][a-zà-ÿ'’]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
   return `<span class="donc${etat === "new" ? " apparait" : ""}">Donc</span>${u}`;
@@ -2104,7 +2116,7 @@ function detailAction(a, n, avant){
   if (!estDeduction(a) || !a.texte.includes("=") || !n || Array.isArray(n) || typeof n !== "object") return null;
   const connues = Object.fromEntries(Object.entries(n).filter(([k, v]) => /^(AB|AC|BC|[abc])$/.test(k) && typeof v === "number"));
   if (!Object.keys(connues).length) return null;
-  const ligne = a.texte.replace(/(AB|AC|BC|\b[abc])²/g, (m, k) => k in connues ? fr(connues[k]) + "²" : m);
+  const ligne = a.texte.replace(/(AB|AC|BC|\b[abc])²/g, (m, k) => !(k in connues) ? m : k === act.termeRouge ? `<span class="rouge">${fr(connues[k])}²</span>` : fr(connues[k]) + "²");
   if (ligne === a.texte) return null;
   return [connecteursActifs() ? `<span class="donc">Donc</span>${ligne}` : ligne];
 }
@@ -2135,6 +2147,7 @@ function texteBloc(b){
   }
   if (b.type === "act"){
     let t = (act.actions || []).find(a => a.key === b.key)?.texte ?? "?";
+    if (b.rouge) t = enRouge(t);
     if (b.donc) t = avecDonc(t, b.donc);
     if (!b.bulle) return `<span>${t}</span>`;
     // bulle à droite du bloc : les lignes du calcul, alignées sur le signe égal
@@ -2147,6 +2160,7 @@ function texteBloc(b){
     return `<span>${t}</span><div class="bulle"><div class="egal">${lignes}</div></div>`;
   }
   let t = act.sorties.find(s => s.key === b.key)?.texte ?? "?";
+  if (b.rouge) t = enRouge(t);
   if (b.donc) t = avecDonc(t, b.donc);
   // lignes de calcul ajoutées quand la machine arrive sur ce bloc de Fin
   if (!b.extra) return `<span>${t}</span>`;
@@ -2678,7 +2692,7 @@ function majEtats(){
   dessinerLiens();
 }
 function reinitLumieres(){
-  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; delete b.motFlash; delete b.donc; delete b.dapres; });
+  blocks.forEach(b => { delete b.lit; delete b.res; delete b.stuck; delete b.portLit; delete b.cur; delete b.extra; delete b.extraNew; delete b.revele; delete b.bulle; delete b.bulleNew; delete b.valLigne; delete b.valLignes; delete b.valFlash; delete b.bulleFlash; delete b.varFlash; delete b.figFlash; delete b.uniteFlash; delete b.coteFlash; delete b.bulleChiffre; delete b.chiffreFlash; delete b.chiffreVar; delete b.hist; delete b.angleFlash; delete b.motFlash; delete b.donc; delete b.dapres; delete b.rouge; });
   links.forEach(l => delete l.lit);
 }
 
@@ -2885,6 +2899,7 @@ async function executer(i, vitesse, token){
         cur.dapres = "new"; majEtats(); await attendre(Math.max(1600 * vitesse / VITESSE, vitesse * 1.6)); if (token !== runToken) return null;
         cur.dapres = true; majEtats();
       }
+      if (act.termeRouge) cur.rouge = true;   // le terme (ex. AC²) passe en rouge dans ce bloc et y reste
       cur.lit = true; majEtats(); await attendre(delai(cur)); if (token !== runToken) return null;
       if (estDeduction(a0) && connecteursActifs()){
         // proposition déduite : « Donc » apparaît dans le bloc et y reste
