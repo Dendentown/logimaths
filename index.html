@@ -1244,8 +1244,8 @@ const ACTIVITES = [
     ],
     actions: [
       { key: "eqBC", texte: "AB² + AC² = BC²", f: e => ({ ...e, eq: "BC" }), dapres: "le théorème de Pythagore" },
-      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²", moins: "AC", f: e => ({ ...e, moins: e.eq === "BC" }) },
-      { key: "isoBC", texte: "AB² = BC² − AC²", f: e => ({ ...e, isoleBC: e.eq === "BC" && !!e.moins }) }
+      // un seul bloc : on enlève AC² des deux côtés, et on obtient AB² (deux lignes)
+      { key: "moinsAC", texte: "AB² + AC² − AC² = BC² − AC²<br>AB² = BC² − AC²", moins: "AC", f: e => ({ ...e, moins: e.eq === "BC", isoleBC: e.eq === "BC" }) }
     ],
     termeRouge: "AB",
     sorties: [
@@ -1550,8 +1550,8 @@ const SOLUTIONS = {
   "pythagore-reciproque-abc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"gBC"},{id:11,type:"act",x:310,y:460,key:"cBC"},{id:12,type:"act",x:310,y:600,key:"sABAC"},{id:13,type:"cond",x:300,y:750,key:"egalA"},{id:20,type:"cond",x:760,y:200,key:"gAC"},{id:21,type:"act",x:770,y:460,key:"cAC"},{id:22,type:"act",x:770,y:600,key:"sABBC"},{id:23,type:"cond",x:760,y:750,key:"egalB"},{id:24,type:"out",x:760,y:1030,key:"rect"},{id:30,type:"cond",x:1220,y:200,key:"gAB"},{id:31,type:"act",x:1230,y:460,key:"cAB"},{id:32,type:"act",x:1230,y:600,key:"sACBC"},{id:33,type:"cond",x:1220,y:750,key:"egalC"},{id:98,type:"out",x:1560,y:360,key:"absurde"},{id:99,type:"out",x:1420,y:1200,key:"nonrect"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:13},{from:13,port:"oui",to:24},{from:13,port:"non",to:99},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:23},{from:23,port:"oui",to:24},{from:23,port:"non",to:99},{from:20,port:"non",to:30},{from:30,port:"non",to:98},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:33},{from:33,port:"oui",to:24},{from:33,port:"non",to:99}] },
   "pythagore-rc": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"egalA"},{id:5,type:"out",x:300,y:500,key:"rectA"},{id:3,type:"cond",x:760,y:200,key:"egalB"},{id:6,type:"out",x:760,y:500,key:"rectB"},{id:4,type:"cond",x:1220,y:200,key:"egalC"},{id:7,type:"out",x:1220,y:500,key:"rectC"},{id:8,type:"out",x:1420,y:680,key:"nonrect"}], links: [{from:1,port:"next",to:2},{from:2,port:"oui",to:5},{from:2,port:"non",to:3},{from:3,port:"oui",to:6},{from:3,port:"non",to:4},{from:4,port:"oui",to:7},{from:4,port:"non",to:8}] },
   "pythagore-longueur": { blocks: [{id:1,type:"start",x:0,y:0},{id:2,type:"cond",x:300,y:200,key:"rect"},{id:3,type:"out",x:820,y:400,key:"nc"},{id:10,type:"cond",x:300,y:600,key:"ahyp"},{id:11,type:"act",x:310,y:850,key:"eqA"},{id:15,type:"out",x:300,y:990,key:"plus"},{id:20,type:"cond",x:760,y:600,key:"chyp"},{id:21,type:"act",x:770,y:850,key:"eqC"},{id:22,type:"act",x:770,y:990,key:"isole"},{id:25,type:"out",x:760,y:1130,key:"moins"},{id:30,type:"cond",x:1220,y:600,key:"bhyp"},{id:31,type:"act",x:1230,y:850,key:"eqB"},{id:32,type:"act",x:1230,y:990,key:"isoleB"},{id:35,type:"out",x:1220,y:1130,key:"moinsB"},{id:99,type:"out",x:1500,y:850,key:"absurde"}], links: [{from:1,port:"next",to:2},{from:2,port:"non",to:3},{from:2,port:"oui",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:32},{from:32,port:"next",to:35},{from:30,port:"non",to:99}] },
-  "pythagore-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:13,type:"act",x:310,y:590,key:"moinsAC"},{id:12,type:"act",x:310,y:730,key:"isoBC"},{id:15,type:"out",x:300,y:870,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
-    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:13},{from:13,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:99}] },
+  "pythagore-bc": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:13,type:"act",x:310,y:590,key:"moinsAC"},{id:15,type:"out",x:300,y:740,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
+    links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:13},{from:13,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-hyp": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:15,type:"out",x:300,y:600,key:"fBC"},{id:99,type:"out",x:640,y:440,key:"nc"}],
     links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:15},{from:10,port:"non",to:99}] },
   "pythagore-segments": { blocks: [{id:1,type:"start",x:0,y:0},{id:10,type:"cond",x:300,y:200,key:"rA"},{id:11,type:"act",x:310,y:450,key:"eqBC"},{id:12,type:"act",x:310,y:590,key:"isoBC"},{id:15,type:"out",x:300,y:730,key:"fBC"},{id:20,type:"cond",x:760,y:200,key:"rB"},{id:21,type:"act",x:770,y:450,key:"eqAC"},{id:22,type:"act",x:770,y:590,key:"isoAC"},{id:25,type:"out",x:760,y:730,key:"fAC"},{id:30,type:"cond",x:1220,y:200,key:"rC"},{id:31,type:"act",x:1230,y:450,key:"eqAB"},{id:35,type:"out",x:1220,y:590,key:"fAB"},{id:99,type:"out",x:1480,y:620,key:"nc"}], links: [{from:1,port:"next",to:10},{from:10,port:"oui",to:11},{from:11,port:"next",to:12},{from:12,port:"next",to:15},{from:10,port:"non",to:20},{from:20,port:"oui",to:21},{from:21,port:"next",to:22},{from:22,port:"next",to:25},{from:20,port:"non",to:30},{from:30,port:"oui",to:31},{from:31,port:"next",to:35},{from:30,port:"non",to:99}] },
@@ -2142,6 +2142,12 @@ function numerique(a, n){
   }));
   const cotes = [...new Set([...a.texte.matchAll(/(AB|AC|BC|\b[abc])²/g)].map(m => m[1]).filter(k => k in connues))];
   if (!cotes.length) return null;
+  if (a.texte.includes("<br>")){
+    // plusieurs lignes : seule la première clignote, les suivantes sont écrites avec les valeurs
+    const [l1, ...reste] = a.texte.split("<br>"), suite = reste.map(x => numerique({ ...a, texte: x }, n)?.texte ?? enRouge(x)).join("<br>");
+    const p = numerique({ ...a, texte: l1 }, n); if (!p) return null;
+    return { texte: p.texte + "<br>" + suite, flash: p.flash.map(f => ({ texte: f.texte + "<br>" + suite, cote: f.cote })) };
+  }
   if (a.moins && a.moins in connues) return { texte: rendre(null), flash: [{ texte: rendre(a.moins, true), cote: null }] };
   return { texte: rendre(null), flash: cotes.map(k => ({ texte: rendre(k), cote: k })) };
 }
