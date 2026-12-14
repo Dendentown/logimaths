@@ -109,6 +109,9 @@ On glisse un nombre dans la case vide de `n = [   ]`, puis on clique sur **Lance
 ### Triangle : est-il constructible ?
 - Version simplifiée ([AB] toujours le plus grand côté, un seul cas), sans bulles : « On calcule AC + BC » s'écrit « AC + BC = 4 + 4 », « = 8 » dans le bloc, et le losange « Est-ce que AC + BC ≥ AB ? » affiche « 8 < 9 » sous la question (vérification pas à pas comme avant).
 
+### Triangle constructible : somme des angles
+- Toujours le même triangle ABC (à main levée), avec la mesure de ses trois angles. Un seul chemin, sans bulles : « On calcule BÂC + AB̂C + AĈB » (dans le bloc : « … = 50° + 60° + 80° », chaque angle clignote avec sa mesure et son arc, puis « = 190° »), « Est-ce que BÂC + AB̂C + AĈB = 180° ? » (le losange affiche « 190° ≠ 180° »), Fin « Le triangle ABC est constructible » / « n'est pas constructible ». Orange si la question est posée sans avoir calculé la somme.
+
 ### Triangle constructible
 - Entrée : un triangle ABC donné par ses trois longueurs ; la figure est **à main levée** (même allure pour tous, pas à l'échelle), pour ne pas donner la réponse
 - Conditions : « Est-ce que [AB] / [AC] / [BC] est le plus grand côté ? » (le côté clignote), puis l'inégalité triangulaire **large** : « Est-ce que AC + BC ≥ AB ? », « Est-ce que AB + BC ≥ AC ? », « Est-ce que AB + AC ≥ BC ? » (bulle : d'abord « 9 < 10 » — « ≥ » si c'est vrai, « < » sinon —, puis le 9 clignote avec le résultat du calcul, puis le 10 clignote avec la longueur sur la figure, puis la conclusion « AC + BC < AB »)
