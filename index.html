@@ -48,10 +48,11 @@ main{flex:1;display:flex;min-height:0}
 .egalBloc .g{text-align:right}
 .egalBloc .d{text-align:left}
 .egalBloc .plein{grid-column:1 / -1}
-/* termes qui s'annulent : un trait les barre (il se trace de gauche à droite) */
-.barre{background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/100% 2px}
-.barre.trace{animation:barreTrace 1s ease-out both}
-@keyframes barreTrace{from{background-size:0% 2px}to{background-size:100% 2px}}
+/* termes qui s'annulent : chacun barré par son trait en diagonale « / », tracé d'en bas à gauche vers en haut à droite */
+.barre{position:relative;display:inline-block}
+.barre::after{content:"";position:absolute;inset:0 -1px;background:linear-gradient(to bottom right,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px),currentColor calc(50% + 1.2px),transparent calc(50% + 1.2px))}
+.barre.trace::after{animation:barreTrace 1s ease-out both}
+@keyframes barreTrace{from{clip-path:inset(100% 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .pal.plusieurs{font-size:12.5px;overflow:hidden}   /* une ligne de plus possible : l'égalité avec les valeurs */
 .pal.act{border-color:#3fc1a5;border-radius:4px;font-weight:600}
 .pal.act::before{content:"⚙ ";color:#3fc1a5}
@@ -2959,7 +2960,8 @@ async function executer(i, vitesse, token){
         cur[champ] = nu.premier ?? nu.texte; majEtats();
         if (nu.suite && a.moins){
           // les termes qui s'annulent (« + 6² − 6² ») se barrent, puis la deuxième ligne apparaît
-          const barre = cls => (nu.premier ?? nu.texte).replace(/\+ ([^ =<>]+²) − \1/, m => `<span class="${cls}">${m}</span>`);
+          // chaque terme (« + 6² » et « − 6² ») est barré en diagonale par son propre trait, les deux en même temps
+          const barre = cls => (nu.premier ?? nu.texte).replace(/(\+ ([^ =<>]+²)) (− \2)/, (m, t1, x, t2) => `<span class="${cls}">${t1}</span> <span class="${cls}">${t2}</span>`);
           cur.num = barre("barre trace"); majEtats(); await attendre(Math.max(1300 * vitesse / VITESSE, vitesse * 1.4)); if (token !== runToken) return null;
           cur.num = barre("barre"); majEtats();
         }
