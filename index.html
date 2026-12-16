@@ -4092,12 +4092,32 @@ const THEMES = [
   { nom: "Algèbre",      c: "#3fc1a5", icone: '<svg viewBox="0 0 24 24"><path d="M6 6.5c2.6-1.6 4 .2 5 3.3l2 4.6c1 3.1 2.4 4.9 5 3.3"/><path d="M17.5 6.2c-3 .4-6.5 6-8.3 9.6-.9 1.8-2.2 2.4-3.7 1.8"/></svg>' },
   { nom: "Géométrie",    c: "#5fa8ff", icone: '<svg viewBox="0 0 24 24"><path d="M5 19.5V4.5l14 15z" stroke-linejoin="round"/><path d="M5 15.5h4v4" stroke-width="1.6"/><circle cx="5" cy="4.5" r="1.7" class="p"/><circle cx="19" cy="19.5" r="1.7" class="p"/><circle cx="5" cy="19.5" r="1.7" class="p"/></svg>' }
 ];
-const themeDe = a => THEMES.find(t => t.nom === a.theme) || THEMES[0];
+// deux modes : la version normale (adresse habituelle) ne propose que les 4 exercices de l'expérimentation ;
+// la version dev (adresse terminée par ?dev) garde toutes les activités et leurs versions (bouton ⭐)
+const DEV = /[?&]dev\b/.test(location.search) || /#dev\b/.test(location.hash);
+const EXERCICES = [
+  { nom: "Test initial", c: "#ffc94d", liste: [["triangle-angles", "Exercice 1"], ["triangle-isocele-v4", "Exercice 2"]] },
+  { nom: "Expérience",   c: "#5fa8ff", liste: [["pythagore-hyp", "Exercice 1"], ["pythagore-ab-etapes", "Exercice 2"]] }
+];
+if (!DEV){
+  // le menu ne montre plus que ces deux sections ; chaque activité garde ses blocs, son corrigé et sa sauvegarde
+  THEMES.length = 0;
+  EXERCICES.forEach(ex => {
+    const th = { nom: ex.nom, c: ex.c, icone: ex.nom === "Test initial"
+      ? '<svg viewBox="0 0 24 24"><path d="M7 3.5h10v17H7z" stroke-linejoin="round"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M5 19.5V4.5l14 15z" stroke-linejoin="round"/><path d="M5 15.5h4v4" stroke-width="1.6"/></svg>' };
+    ex.liste.forEach(([id, nom]) => { const a = ACTIVITES.find(b => b.id === id); a.titreNormal = nom; a.sectionNormale = th; });
+    THEMES.push(th);
+  });
+}
+const titreDe = a => DEV || !a.titreNormal ? a.titre : `${a.sectionNormale.nom} – ${a.titreNormal}`;
+const themeDe = a => (!DEV && a.sectionNormale) || THEMES.find(t => t.nom === a.theme) || THEMES[0];
 THEMES.forEach(th => {
   const g = document.createElement("optgroup"); g.label = th.nom;
-  th.activites = ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th.nom && !a.cachee)   // « cachee » : gardée dans le fichier, mais plus proposée
+  th.activites = !DEV ? EXERCICES.find(ex => ex.nom === th.nom).liste.map(([id]) => { const i = ACTIVITES.findIndex(b => b.id === id); return [ACTIVITES[i], i]; })
+    : ACTIVITES.map((a, i) => [a, i]).filter(([a]) => a.theme === th.nom && !a.cachee)   // « cachee » : gardée dans le fichier, mais plus proposée
     .sort(([a], [b]) => th.nom === "Arithmétique" ? 0 : th.nom === "Géométrie" ? rangGeo(a) - rangGeo(b) : a.titre.localeCompare(b.titre, "fr", { numeric: true }));
-  th.activites.forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = a.titre; g.appendChild(o); });
+  th.activites.forEach(([a, i]) => { const o = document.createElement("option"); o.value = i; o.textContent = titreDe(a); g.appendChild(o); });
   $("#choixAct").appendChild(g);
 });
 // version simplifiée : l'activité « parente » et sa version simplifiée (champ versionDe)
@@ -4106,7 +4126,7 @@ const versionsDe = a => { const base = a.versionDe ? ACTIVITES.find(b => b.id ==
 const versionSimple = a => ACTIVITES.find(b => b.versionDe === a.id);
 function majBoutonSimple(){
   const bt = $("#btnSimple"), vs = versionsDe(act), niv = vs.indexOf(act);
-  bt.classList.toggle("visible", vs.length > 1); bt.classList.toggle("actif", niv > 0);
+  bt.classList.toggle("visible", DEV && vs.length > 1); bt.classList.toggle("actif", niv > 0);   // version normale : une seule version par exercice
   bt.innerHTML = vs[0].versionsNumerotees ? "⭐".repeat(niv + 1) + `<span class="txt"> Version ${niv + 1}</span>`
     : "⭐".repeat(Math.max(1, niv)) + `<span class="txt"> ${niv >= 2 ? "Encore plus simplifiée" : "Version simplifiée"}</span>`;
   const suiv = vs[(niv + 1) % vs.length];
@@ -4120,7 +4140,7 @@ function majBoutonAct(){
   majBoutonSimple();
   const th = themeDe(act), tg = $("#actTag");
   tg.innerHTML = th.icone; tg.style.setProperty("--c", th.c); tg.title = th.nom;
-  $("#actTitre").textContent = act.titre;
+  $("#actTitre").textContent = titreDe(act);
 }
 function ouvrirMenuAct(){
   if (Classe.eleve) return;     // en séance, c'est le professeur qui choisit l'activité
@@ -4132,7 +4152,7 @@ function ouvrirMenuAct(){
     th.activites.forEach(([a, i]) => {
       const t = document.createElement("button"); t.className = "tuile" + (a === act || act.versionDe === a.id ? " actuelle" : "");
       t.innerHTML = `${a === act || act.versionDe === a.id ? '<span class="etat">▶ en cours</span>' : ""}<b></b>`;
-      t.querySelector("b").textContent = a.titre;
+      t.querySelector("b").textContent = DEV ? a.titre : a.titreNormal;
       t.onclick = () => { fermerMenuAct(); if (a !== act){ $("#choixAct").value = i; $("#choixAct").dispatchEvent(new Event("change")); } };
       sec.querySelector(".tuiles").appendChild(t);
     });
@@ -4179,7 +4199,7 @@ $("#btnVider").onclick = () => {
 };
 $("#btnFermer").onclick = () => { $("#bravo").style.display = "none"; };
 appliquerEchelle();
-chargerActivite(0);
+chargerActivite(DEV ? 0 : THEMES[0].activites[0][1]);
 Classe.demarrer();
 </script>
 </body>

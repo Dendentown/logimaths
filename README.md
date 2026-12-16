@@ -2,6 +2,14 @@
 
 Jeu de logique : l'élève construit une **machine de vérification** sous forme de logigramme, puis la teste avec des nombres.
 
+
+## Deux versions du jeu
+- **Version normale** (https://dendentown.github.io/logimaths/) : seulement les 4 exercices de l'expérimentation, une seule version par exercice (pas de bouton ⭐).
+  - Test initial – Exercice 1 : « Triangle constructible : somme des angles ».
+  - Test initial – Exercice 2 : « Triangle isocèle : calculer un angle », version 4.
+  - Expérience – Exercice 1 : « Pythagore : calculer une longueur », version 2 (on calcule l'hypoténuse BC).
+  - Expérience – Exercice 2 : « Pythagore : calculer une longueur », version 3 (on calcule le petit côté AB).
+- **Version dev** (https://dendentown.github.io/logimaths/?dev) : toutes les activités et toutes leurs versions, comme avant.
 ## Arithmétique
 
 ### Multiple de 10
