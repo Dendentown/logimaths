@@ -6,7 +6,9 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<script>/* version dev (adresse terminée par ?dev, comme Opdivers) : appli installable à part, nom « Logimaths DEV » */
+if (/[?&]dev\b/.test(location.search)) { document.getElementById('mf').href = 'manifest-dev.webmanifest'; document.title = 'Logimaths DEV'; }</script>
 <meta name="theme-color" content="#141d3d">
 <title>Logimaths</title>
 <style>
@@ -22,6 +24,7 @@ html,body{height:100%}
 body{margin:0;height:100vh;height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 h1{margin:0;font-size:24px;letter-spacing:1px;font-weight:800}
+#devtag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#ff8a8a;margin-left:6px;vertical-align:super}
 h1 b{color:var(--accent)}
 #titreAct{font-weight:700;font-size:15px}
 #consigne{flex:1;min-width:260px;font-size:14px;color:var(--muted);line-height:1.35}
@@ -422,7 +425,7 @@ footer > .ligne:first-child{min-width:0;max-width:100%}
 </head>
 <body>
 <header>
-  <h1>Logi<b>maths</b></h1>
+  <h1>Logi<b>maths</b><span id="devtag"></span></h1>
   <div id="boiteAct">
     <button class="btn" id="btnAct" title="Choisir une activité"><span id="actTag" class="tag"></span><span id="actTitre"></span><span class="chev">▾</span></button>
     <select id="choixAct" hidden></select>
@@ -4094,7 +4097,7 @@ const THEMES = [
 ];
 // deux modes : la version normale (adresse habituelle) ne propose que les 4 exercices de l'expérimentation ;
 // la version dev (adresse terminée par ?dev) garde toutes les activités et leurs versions (bouton ⭐)
-const DEV = /[?&]dev\b/.test(location.search) || /#dev\b/.test(location.hash);
+const DEV = /[?&]dev\b/.test(location.search); if (DEV) $("#devtag").textContent = " DEV";
 const EXERCICES = [
   { nom: "Test initial", c: "#ffc94d", liste: [["triangle-angles", "Exercice 1"], ["triangle-isocele-v4", "Exercice 2"]] },
   { nom: "Expérience",   c: "#5fa8ff", liste: [["pythagore-hyp", "Exercice 1"], ["pythagore-ab-etapes", "Exercice 2"]] }

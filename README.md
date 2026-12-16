@@ -9,7 +9,7 @@ Jeu de logique : l'élève construit une **machine de vérification** sous forme
   - Test initial – Exercice 2 : « Triangle isocèle : calculer un angle », version 4.
   - Expérience – Exercice 1 : « Pythagore : calculer une longueur », version 2 (on calcule l'hypoténuse BC).
   - Expérience – Exercice 2 : « Pythagore : calculer une longueur », version 3 (on calcule le petit côté AB).
-- **Version dev** (https://dendentown.github.io/logimaths/?dev) : toutes les activités et toutes leurs versions, comme avant.
+- **Version dev** (https://dendentown.github.io/logimaths/?dev) : toutes les activités et toutes leurs versions, comme avant. Elle n'apparaît pas dans le menu, comme pour Opdivers : « DEV » s'affiche à côté du titre, et elle s'installe comme une appli à part (« Logimaths DEV »).
 ## Arithmétique
 
 ### Multiple de 10
