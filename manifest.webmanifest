@@ -1,7 +1,7 @@
 {
   "name": "Logimaths",
   "short_name": "Logimaths",
-  "start_url": "./",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#141d3d",
   "theme_color": "#141d3d",
@@ -17,5 +17,6 @@
       "type": "image/png"
     }
   ],
-  "id": "logimaths"
+  "id": "logimaths",
+  "scope": "index.html"
 }
