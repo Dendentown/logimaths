@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest" id="mf">
-<script>/* version dev (adresse terminée par ?dev, comme Opdivers) : appli installable à part, nom « Logimaths DEV » */
-if (/[?&]dev\b/.test(location.search)) { document.getElementById('mf').href = 'manifest-dev.webmanifest'; document.title = 'Logimaths DEV'; }</script>
+<script>/* version dev : elle s'installe à part depuis /Repbot/dev/logimaths/, qui affiche cette page avec ?dev */
+if (top === self && /[?&]dev\b/.test(location.search) && /^http/.test(location.protocol)) location.replace('/Repbot/dev/logimaths/');</script>
 <meta name="theme-color" content="#141d3d">
 <title>Logimaths</title>
 <style>
